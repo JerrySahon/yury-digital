@@ -34,12 +34,14 @@ ul { list-style: none; padding: 0; }
 .topbar .header-audit { border: 1px solid #637367; padding: 8px 12px; border-radius: 2px; white-space: nowrap; }
 .hero { background: radial-gradient(ellipse at 81% 70%, #b0c0b48f, transparent 55%), linear-gradient(122deg, #e8e5d7, #d2d8ce); }
 .hero-inner { display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); gap: clamp(30px, 6.4vw, 96px); align-items: center; padding-block: clamp(48px, 7vw, 104px); }
-.identity-top { display: flex; align-items: end; gap: clamp(14px, 2vw, 27px); }
-.portrait { width: clamp(68px, 8.1vw, 120px); height: auto; flex: 0 0 auto; border: 1px solid #6e7668; box-shadow: 5px 5px 0 #7785773d; border-radius: 2px; }
+.identity-top { display: flex; align-items: center; gap: clamp(14px, 2vw, 27px); }
+.portrait { width: clamp(57px, 5.2vw, 77px); height: auto; flex: 0 0 auto; border: 1px solid #6e7668; box-shadow: 5px 5px 0 #7785773d; border-radius: 2px; }
 .identity-label { margin-bottom: 10px; }
-.hero h1 { font: 700 clamp(46px, 6.1vw, 91px)/.9 var(--sans); letter-spacing: -.065em; }
-.thesis { font: 400 clamp(40px, 5.1vw, 76px)/.94 var(--serif); letter-spacing: -.025em; margin-top: 23px; }
+#name { font: 700 clamp(26px, 3.2vw, 49px)/.98 var(--sans); letter-spacing: -.055em; }
+.thesis { font: 400 clamp(43px, 5.15vw, 76px)/.94 var(--serif); letter-spacing: -.025em; margin-top: 22px; max-width: 17ch; }
 .bio { margin-top: 15px; max-width: 51ch; font-size: clamp(16px, 1.35vw, 21px); color: var(--ink-light); }
+.audit-promise { max-width: 54ch; margin-top: 11px; color: var(--ink-light); }
+.audit-promise strong { color: var(--ink); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
 .button {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 11px; min-height: 47px;
@@ -74,6 +76,15 @@ ul { list-style: none; padding: 0; }
 .card-label strong { font-size: clamp(12px,1.24vw,18px); line-height: 1.15; }
 .card-label small { grid-column: 1; color: var(--ink-light); font-size: clamp(11px,.86vw,13px); line-height: 1.25; }
 .card-label > span { grid-row: 1; grid-column: 2; color: var(--accent); }
+.examples { background: #eee9da; border-top: 1px solid var(--line); padding-block: clamp(23px, 3.1vw, 42px); }
+.examples-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 17px; }
+.examples-heading h2 { font-size: clamp(22px, 2vw, 30px); letter-spacing: -.035em; line-height: 1.15; }
+.examples-heading > p, .example-grid p { color: var(--ink-light); font-size: 15px; }
+.example-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 13px; }
+.example-grid li { border: 1px solid var(--line); padding: 12px 14px; background: #f7f1e4; }
+.example-grid li:target { outline: 2px solid var(--accent); outline-offset: 2px; }
+.example-grid h3 { font-size: 16px; margin-bottom: 3px; }
+.example-grid .source-link { display: inline-block; margin-top: 7px; }
 .section { padding-block: clamp(38px,6vw,82px); border-top: 1px solid var(--line); }
 .work { background: linear-gradient(140deg,#bccec4,#dcdcc9 69%,#c4d2c5); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px 22px; flex-wrap: wrap; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
@@ -98,12 +109,13 @@ ul { list-style: none; padding: 0; }
 .mac-bezel { border-radius: 13px; padding: 8px; background: linear-gradient(145deg,#675e4d,#a89577 36%,#eadbc0); }
 .crt { border-radius: 9px; overflow: hidden; border: 1px solid #253027; background: #24372f; color: #f4ede0; }
 .crt-title { display: flex; justify-content: space-between; gap: 10px; font: 500 11px/1.4 var(--mono); padding: 6px 9px; }
-.crt img { width: 100%; height: auto; aspect-ratio: 2.16; object-fit: cover; object-position: center top; }
+.crt img { width: 100%; height: auto; aspect-ratio: 1400 / 788; }
 .mac-caption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; padding-top: 7px; font-size: 14px; }
 .mac-caption b { font-size: 19px; letter-spacing: -.05em; }
 .case-grid, .bundle-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .case { background: #f6efe1; border: 1px solid #aaa894; border-radius: 3px; overflow: hidden; }
 .case img { width: 100%; height: auto; aspect-ratio: 2.25; object-fit: cover; object-position: center 44%; }
+.case img.paper-image { object-position: center top; }
 .case img.emozu-image { object-fit: contain; background: radial-gradient(at 24% 19%, #efe1cb, #b2bfb1); }
 .case-copy, .bundle, .intake { padding: clamp(14px,2vw,24px); }
 .case h3, .bundle h3, .tools h3 { font: 700 clamp(23px,2.7vw,39px)/1 var(--sans); letter-spacing: -.055em; margin-top: 6px; }
@@ -139,12 +151,10 @@ ul { list-style: none; padding: 0; }
 .footer { display: flex; justify-content: space-between; gap: 15px; padding-block: 15px; font: 400 12px/1.4 var(--mono); }
 @media (max-width: 1040px) {
   .hero-inner { gap: 30px; }
-  .hero h1 { font-size: clamp(37px,5.9vw,72px); }
 }
 @media (max-width: 760px) {
   .hero-inner, .feature-case, .contact-inner { grid-template-columns: minmax(0,1fr); }
   .hero-inner { padding-block: 33px; gap: 24px; }
-  .hero h1 { font-size: clamp(44px,8.25vw,70px); }
   .shelf { padding-top: 0; }
   .shelf-title { margin-bottom: 11px; }
   .cards { max-width: 535px; }
@@ -156,15 +166,15 @@ ul { list-style: none; padding: 0; }
   .topbar .wrap { min-height: 58px; }
   .topbar nav a:not(.header-audit) { display: none; }
   .topbar .header-audit { font-size: 14px; }
-  .hero h1 { font-size: clamp(32px,10.7vw,53px); }
   .identity-label { font-size: 10px; margin-bottom: 7px; }
-  .thesis { margin-top: 13px; font-size: clamp(34px,9.5vw,47px); }
+  .thesis { margin-top: 13px; font-size: clamp(39px,10.6vw,54px); }
+  .audit-promise { font-size: 14px; }
   .bio { font-size: 16px; margin-top: 9px; }
   .hero-actions { margin-top: 14px; }
   .hero-actions .button { padding-inline: 9px; font-size: 13px; }
   .card-label > span { display: none; }
   .card-label strong { font-size: 12px; }
-  .case-grid, .bundle-options { grid-template-columns: 1fr; }
+  .case-grid, .bundle-options, .example-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
