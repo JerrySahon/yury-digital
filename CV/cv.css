@@ -94,8 +94,9 @@ img { display: block; max-width: 100%; }
 .entry h3, .project h3 { font-size: 1.2rem; line-height: 1.28; font-weight: 700; color: var(--ink); }
 .roleline, .period { font-size: .875rem; color: var(--muted); }
 .period { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.entry p { font-size: 1rem; line-height: 1.56; }
-.entry p + p { margin-top: 7px; }
+.entry-points, .project ul { display: grid; gap: 8px; padding-inline-start: 1.12em; }
+.entry-points li { font-size: 1rem; line-height: 1.5; }
+.entry-points li::marker, .project li::marker { color: var(--green); }
 .entry strong, .project strong { font-weight: 700; }
 
 .case-links { display: flex; flex-wrap: wrap; gap: 3px 17px; margin-top: 9px; }
@@ -109,11 +110,11 @@ img { display: block; max-width: 100%; }
 .project .case-visual { margin-top: 16px; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .project { padding: 16px 18px; border: 1px solid var(--rule); background: #f1f0e4; border-radius: 4px; break-inside: avoid; }
-.project ul { padding: 0; list-style: none; display: grid; gap: 9px; margin-top: 10px; }
+.project ul { margin-top: 10px; }
 .project li { font-size: 1rem; line-height: 1.52; color: var(--muted); }
 .project strong { color: var(--ink); }
 .project-grid .project:last-child { grid-column: 1 / -1; }
-.project:last-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 20px; }
+.project:last-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 26px; }
 .bottom { margin: 16px 0 38px; font-size: .86rem; color: var(--muted); }
 
 @media (max-width: 710px) {
@@ -159,6 +160,7 @@ img { display: block; max-width: 100%; }
   .section h2 { font-size: 19pt; margin-bottom: 8px; break-after: avoid; }
   .entry { padding: 6px 0 8px; }
   .entry h3, .project h3 { font-size: 11pt; }
-  .entry p, .project li { font-size: 9.6pt; line-height: 1.4; }
+  .entry-points, .project ul { gap: 4px; }
+  .entry-points li, .project li { font-size: 9.6pt; line-height: 1.4; }
   .entry-head { margin-bottom: 4px; }
 }

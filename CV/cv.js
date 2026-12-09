@@ -13,11 +13,12 @@ function plainBrief() {
   ];
   const sections = Array.from(document.querySelectorAll("#brief .section")).map(section => {
     const blocks = [section.querySelector("h2").innerText];
+    const intro = section.querySelector(".section-intro");
+    if (intro) blocks.push(intro.innerText);
     for (const article of section.querySelectorAll("article")) {
       const title = article.querySelector("h3").innerText;
       const meta = Array.from(article.querySelectorAll(".roleline,.period")).map(item => item.innerText);
       const lines = [ [title,...meta].join(" · ") ];
-      for (const paragraph of article.querySelectorAll("p")) lines.push(paragraph.innerText);
       for (const entry of article.querySelectorAll("li")) {
         const link = entry.querySelector("a");
         lines.push("• " + entry.innerText + (link ? " — " + link.href : ""));
