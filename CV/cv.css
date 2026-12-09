@@ -71,6 +71,7 @@ img { display: block; max-width: 100%; }
 .button.secondary { background: var(--paper); color: var(--ink); }
 .button.secondary:hover { background: #fffdf3; }
 .contact { padding: 8px; font-size: .88rem; font-weight: 700; }
+.contact img { display: inline-block; margin-inline-end: 5px; vertical-align: -3px; }
 .print-contact { display: none; }
 .notice { position: absolute; color: var(--green); font-size: .78rem; margin-top: 3px; }
 .portrait { justify-self: end; width: 100%; padding: 10px; background: var(--paper); border: 1px solid var(--rule); box-shadow: 8px 9px 0 #cad1bf; }
