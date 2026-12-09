@@ -8,7 +8,7 @@ function plainBrief() {
   const header = [
     profile.querySelector("h1").innerText,
     profile.querySelector(".role").innerText,
-    "Yerevan, Armenia · https://www.linkedin.com/in/yu-ry/",
+    "Yerevan, Armenia · https://www.linkedin.com/in/yu-ry/ · https://yury.digital/CV",
     profile.querySelector(".intro").innerText
   ];
   const sections = Array.from(document.querySelectorAll("#brief .section")).map(section => {
@@ -18,7 +18,11 @@ function plainBrief() {
       const meta = Array.from(article.querySelectorAll(".roleline,.period")).map(item => item.innerText);
       const lines = [ [title,...meta].join(" · ") ];
       for (const paragraph of article.querySelectorAll("p")) lines.push(paragraph.innerText);
-      for (const entry of article.querySelectorAll("li")) lines.push("• " + entry.innerText);
+      for (const entry of article.querySelectorAll("li")) {
+        const link = entry.querySelector("a");
+        lines.push("• " + entry.innerText + (link ? " — " + link.href : ""));
+      }
+      for (const link of article.querySelectorAll(".case-links a")) lines.push(link.innerText + " — " + link.href);
       blocks.push(lines.join("\n"));
     }
     return blocks.join("\n\n");
