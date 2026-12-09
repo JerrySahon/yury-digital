@@ -1,0 +1,7 @@
+.case-back { font-weight: 650; }
+.case-page { width: min(720px,calc(100% - 32px)); margin-block: clamp(20px,5vw,64px); border-top: 3px solid var(--green); }
+.case-page h1 { font-size: clamp(2rem,6vw,3.1rem); line-height: 1.1; letter-spacing: -.045em; margin-bottom: 7px; }
+.case-lead { font-size: 1.125rem; margin-top: 20px; max-width: 62ch; }
+.case-body { margin-top: 25px; }
+.case-page .case-body h2 { font-size: 1.2rem; margin-bottom: 9px; letter-spacing: -.02em; }
+.case-page .case-links { margin-top: 19px; }

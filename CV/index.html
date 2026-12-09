@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://yury.digital/img/workbench-portrait.webp">
   <meta name="theme-color" content="#e8e8dd">
   <link rel="preload" href="fonts/geist-regular-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="cv.css?v=experience-bullets">
-  <script src="cv.js?v=experience-bullets" defer></script>
+  <link rel="stylesheet" href="cv.css?v=share-links">
+  <script src="cv.js?v=share-links" defer></script>
 </head>
 <body>
   <a class="skip" href="#experience">Skip to experience</a>
@@ -36,12 +36,12 @@
         <p class="role">AI Product Leader <span>· Founder &amp; Consultant</span></p>
         <p class="intro">I co-founded Pearch, an AI people-search product. Now I help teams work out what’s worth building, make a first version with vibe coding and get it into daily use</p>
         <div class="hero-actions">
-          <button class="button primary" id="print" type="button">Print CV</button>
-          <button class="button secondary" id="copy" type="button">Copy CV</button>
+          <button class="button primary" id="share" type="button" hidden>Copy CV link</button>
+          <a class="button secondary" href="Yury-Sahonchik-CV.pdf" download>Download PDF</a>
           <a class="contact" href="https://www.linkedin.com/in/yu-ry/" target="_blank" rel="noopener"><img src="linkedin-in.png" width="19" height="16" alt="">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
-        <span class="notice" id="copy-result" role="status"></span>
-        <p class="print-contact">yury.digital/CV · linkedin.com/in/yu-ry</p>
+        <span class="notice" id="share-result" role="status"></span>
+        <p class="print-contact"><a href="https://yury.digital/CV">yury.digital/CV</a> · <a href="https://www.linkedin.com/in/yu-ry/">linkedin.com/in/yu-ry</a></p>
       </div>
       <div class="portrait">
         <img src="../img/workbench-portrait.webp" width="420" height="500" alt="Yury Sahonchik at the helm of a sailboat" fetchpriority="high">
@@ -49,7 +49,7 @@
     </section>
 
   <section class="copy-panel" id="copy-panel" hidden>
-    <label for="brief-text">Recruiter brief</label>
+    <label for="brief-text" id="copy-label">CV text</label>
     <p>Select and copy the text below.</p>
     <textarea id="brief-text" readonly></textarea>
     <button class="button secondary" id="close-copy" type="button">Close</button>
@@ -69,7 +69,7 @@
             <li>Built a Partner Success Agent that used API activity and account history to spot who needed onboarding, who was stuck and who was ready to expand</li>
             <li>Co-authored our <strong>2025 sourcing benchmark</strong>. Pearch placed <strong>first out of four tools</strong> by Elo for candidate relevance, ahead of Exa, Juicebox and LinkedIn Recruiter in both recruiter and LLM evaluations</li>
           </ul>
-          <div class="case-links"><a href="https://arxiv.org/html/2504.02463v1#S6">Benchmark results</a><a href="https://github.com/Pearch-ai/ai-sourcing-benchmark">Code &amp; data</a></div>
+          <div class="case-links"><a href="https://yury.digital/p/pearch.html">Pearch case study</a><a href="https://yury.digital/p/pearch.html#partner-success">Partner Success Agent</a><a href="https://arxiv.org/html/2504.02463v1#S6">Benchmark results</a><a href="https://github.com/Pearch-ai/ai-sourcing-benchmark">Code &amp; data</a></div>
         </div>
         <figure class="case-visual">
           <a href="https://arxiv.org/abs/2504.02463" target="_blank" rel="noopener" aria-label="Read the benchmark preprint on arXiv"><img src="/img/paper.jpg" width="700" height="466" loading="lazy" alt="First page of the sourcing benchmark preprint, listing Yury Sakhonchyk as co-author"></a>
@@ -102,7 +102,7 @@
             <li>Our platform supported <strong>100+ events for 30+ companies</strong>, with 5,000+ participants and 15,000+ conversations</li>
             <li>Led US market research with <strong>20+ in-depth interviews</strong> and a <strong>survey of 1,000+ people</strong>. Our team went on to build Pearch</li>
           </ul>
-          <div class="case-links"><a href="https://yury.digital/p/b4.html">Portfolio case</a></div>
+          <div class="case-links"><a href="https://yury.digital/p/b4.html">b4 case study</a></div>
         </article>
 
         <article class="entry" data-cases="emozu-research emozu-outreach">
@@ -112,7 +112,7 @@
             <li>Built outreach to experts and investors. One campaign got <strong>37 replies from 289 contacts reached (12.8%)</strong></li>
             <li>Reviewed <strong>30 call recordings</strong>, of which <strong>23</strong> were substantive conversations</li>
           </ul>
-          <div class="case-links"><a href="https://emozu.kids/">Emozu website</a></div>
+          <div class="case-links"><a href="https://yury.digital/p/emozu.html">Emozu case study</a><a href="https://yury.digital/p/emozu.html#outreach">Outreach results</a><a href="https://emozu.kids/">Emozu website</a></div>
         </article>
       </div>
     </section>
@@ -124,11 +124,11 @@
         <article class="project">
           <h3>Product discovery &amp; agent workflows</h3>
           <ul>
-            <li data-cases="simulation"><strong>Audience simulations.</strong> Built simulations to see where a pitch or product idea might lose people, then turned the objections into questions for real interviews</li>
-            <li data-cases="synthius"><strong>Synthius.</strong> Advised on the product and built apps on its long-term memory platform for AI agents <a href="https://synthius.ai/">Platform</a></li>
-            <li data-cases="review"><strong>Jerry Review and Loop Engine.</strong> Built review tools I used on a website and a pitch deck. I gave each round clear criteria and checked what changed</li>
-            <li data-cases="frontier"><strong>Frontier Map.</strong> Broke complex tasks into smaller pieces and looked for existing tools. Found solutions for <strong>43 of 53 components</strong> across six runs</li>
-            <li data-cases="nevod"><strong>Nevod.</strong> Turned <strong>162 screenshots into six rules</strong> for the AI agents I work with <a href="https://yury.digital/p/nevod.html">Portfolio case</a></li>
+            <li data-cases="simulation"><a class="project-link" href="https://yury.digital/p/audience-simulations.html">Audience simulations</a>. Built simulations to see where a pitch or product idea might lose people, then turned the objections into questions for real interviews</li>
+            <li data-cases="synthius"><a class="project-link" href="https://yury.digital/p/synthius.html">Synthius</a>. Advised on the product and built apps on its long-term memory platform for AI agents <a href="https://synthius.ai/">Platform</a></li>
+            <li data-cases="review"><a class="project-link" href="https://yury.digital/p/review-tools.html">Jerry Review and Loop Engine</a>. Built review tools I used on a website and a pitch deck. I gave each round clear criteria and checked what changed</li>
+            <li data-cases="frontier"><a class="project-link" href="https://yury.digital/p/frontier.html">Frontier Map</a>. Broke complex tasks into smaller pieces and looked for existing tools. Found solutions for <strong>43 of 53 components</strong> across six runs</li>
+            <li data-cases="nevod"><a class="project-link" href="https://yury.digital/p/nevod.html">Nevod</a>. Turned <strong>162 screenshots into six rules</strong> for the AI agents I work with</li>
           </ul>
           <figure class="case-visual">
             <a href="/img/synthius-site.jpg" target="_blank" rel="noopener" aria-label="Open the Synthius screenshot at full size"><img src="/img/synthius-site.jpg" width="1440" height="900" loading="lazy" alt="Synthius public homepage for the long-term AI memory platform"></a>
@@ -139,11 +139,11 @@
         <article class="project">
           <h3>Applied AI &amp; media</h3>
           <ul>
-            <li data-cases="clips"><strong>Twitch-to-Shorts pipeline.</strong> Automated transcription, highlight selection and vertical edits with subtitles. Published <strong>48 Shorts</strong> with about <strong>19,500 views</strong> by December 7, 2026. The top clip reached 4,100 <a href="https://www.youtube.com/@Mr.Yu_ry/shorts">Watch the Shorts</a></li>
-            <li data-cases="call-posts"><strong>Call-to-content workflow.</strong> Built a workflow that turns feedback and decisions from calls into LinkedIn drafts in the author’s voice. It produced <strong>19 drafts for Emozu</strong></li>
-            <li data-cases="ground"><strong>GroundTruth.</strong> Built and submitted a prototype that compares satellite images to spot changes in the land at Firebird Build in Yerevan, September 2026 <a href="https://yury.digital/p/sat.html">Hackathon project</a></li>
-            <li data-cases="finbro"><strong>FinBro.</strong> Piloted a chat assistant that reads bank statements, sorts expenses and answers spending questions</li>
-            <li data-cases="highlights"><strong>Padel Highlights Cropper.</strong> Built a prototype that picks rallies from match footage and cuts them into clips <a href="https://yury.digital/p/cropper.html">Portfolio case</a></li>
+            <li data-cases="clips"><a class="project-link" href="https://yury.digital/p/stream-highlights.html">Twitch-to-Shorts pipeline</a>. Automated transcription, highlight selection and vertical edits with subtitles. Published <strong>48 Shorts</strong> with about <strong>19,500 views</strong> by December 7, 2026. The top clip reached 4,100 <a href="https://www.youtube.com/@Mr.Yu_ry/shorts">Watch the Shorts</a></li>
+            <li data-cases="call-posts"><a class="project-link" href="https://yury.digital/p/call-to-content.html">Call-to-content workflow</a>. Built a workflow that turns feedback and decisions from calls into LinkedIn drafts in the author’s voice. It produced <strong>19 drafts for Emozu</strong></li>
+            <li data-cases="ground"><a class="project-link" href="https://yury.digital/p/sat.html">GroundTruth</a>. Built and submitted a prototype that compares satellite images to spot changes in the land at Firebird Build in Yerevan, September 2026</li>
+            <li data-cases="finbro"><a class="project-link" href="https://yury.digital/p/finbro.html">FinBro</a>. Piloted a chat assistant that reads bank statements, sorts expenses and answers spending questions</li>
+            <li data-cases="highlights"><a class="project-link" href="https://yury.digital/p/cropper.html">Padel Highlights Cropper</a>. Built a prototype that picks rallies from match footage and cuts them into clips</li>
           </ul>
           <figure class="case-visual">
             <a href="/img/groundtruth.webp" target="_blank" rel="noopener" aria-label="Open the GroundTruth screenshot at full size"><img src="/img/groundtruth.webp" width="1400" height="800" loading="lazy" alt="GroundTruth prototype with side-by-side satellite images"></a>
@@ -154,10 +154,10 @@
         <article class="project">
           <h3>Personal products &amp; prototypes</h3>
           <ul>
-            <li data-cases="wardrobe"><strong>Digital wardrobe.</strong> Used video and Claude to catalogue <strong>66 items</strong> in my wardrobe</li>
-            <li data-cases="kettle"><strong>Kettlebell Technique Advisor.</strong> Built a prototype that watches a kettlebell clip and suggests what to change in the movement <a href="https://yury.digital/p/kettle.html">Portfolio case</a></li>
-            <li data-cases="english"><strong>English Tutor.</strong> Built the interface and curriculum for my own English-learning tool <a href="https://yury.digital/p/english.html">Portfolio case</a></li>
-            <li data-cases="calendar"><strong>Personal calendar.</strong> Built a calendar around the way I plan my time</li>
+            <li data-cases="wardrobe"><a class="project-link" href="https://yury.digital/p/digital-wardrobe.html">Digital wardrobe</a>. Used video and Claude to catalogue <strong>66 items</strong> in my wardrobe</li>
+            <li data-cases="kettle"><a class="project-link" href="https://yury.digital/p/kettle.html">Kettlebell Technique Advisor</a>. Built a prototype that watches a kettlebell clip and suggests what to change in the movement</li>
+            <li data-cases="english"><a class="project-link" href="https://yury.digital/p/english.html">English Tutor</a>. Built the interface and curriculum for my own English-learning tool</li>
+            <li data-cases="calendar"><a class="project-link" href="https://yury.digital/p/personal-calendar.html">Personal calendar</a>. Built a calendar around the way I plan my time</li>
           </ul>
         </article>
       </div>
@@ -169,18 +169,20 @@
         <article class="entry" data-cases="construction clinic">
           <header class="entry-head"><h3>Construction business</h3><span class="roleline">Business partner</span></header>
           <ul class="entry-points">
-            <li>Ran the business with my partner. I handled suppliers, paperwork, negotiations with city officials and commissioning. We reported <strong>RUB 350M in 2022 turnover (about US$5.2M)</strong></li>
-            <li>Helped deliver a children’s outpatient clinic in Moscow, a <strong>RUB 76.58M</strong> project</li>
-            <li>Worked on ventilation and cooling at the Krymsky national-team training center in Alushta, a <strong>RUB 82.98M</strong> project</li>
+            <li>Ran the business with my partner. I handled suppliers, paperwork, negotiations with city officials and commissioning. We reported <strong>about US$5.2M in 2022 turnover</strong></li>
+            <li>Helped deliver a children’s outpatient clinic in Moscow, a 2021 project worth <strong>about US$1.04M</strong></li>
+            <li>Worked on ventilation and cooling at the Krymsky national-team training center in Alushta</li>
           </ul>
+          <div class="case-links"><a href="https://yury.digital/p/construction.html">Construction case study</a><a href="https://yury.digital/p/construction.html#projects">Project details</a></div>
         </article>
 
         <article class="entry" data-cases="wnm">
           <header class="entry-head"><h3>WNM Digital</h3><span class="roleline">Senior Account Manager</span><span class="period">Sep 2018–Nov 2019</span></header>
           <ul class="entry-points">
             <li>Ran <strong>18 projects</strong> from client brief to delivery, including work for <strong>Disney, EA Games and Epic Games</strong></li>
-            <li>Managed projects with budgets of <strong>RUB 3–10M</strong>. The biggest shoot had a 30-person crew</li>
+            <li>Managed projects with budgets of <strong>about US$46K–$153K</strong>. The biggest shoot had a 30-person crew</li>
           </ul>
+          <div class="case-links"><a href="https://yury.digital/p/wnm.html">WNM Digital case study</a></div>
         </article>
 
         <article class="entry" data-cases="underarmour">
@@ -198,6 +200,7 @@
             <li>Launched my own T-shirt and home décor brand and designed its retail displays</li>
             <li>Developed short runs of steel tables and planters</li>
           </ul>
+          <div class="case-links"><a href="https://yury.digital/p/yourussia.html">YouRussia collection</a></div>
         </article>
       </div>
     </section>
@@ -206,6 +209,10 @@
 
     <footer class="bottom">
       <a href="/">yury.digital</a>
+      <div class="footer-copy">
+        <button class="copy-text" id="copy" type="button" hidden>Copy CV text</button>
+        <span id="copy-result" role="status"></span>
+      </div>
       <a href="https://www.linkedin.com/in/yu-ry/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
     </footer>
   </div>
