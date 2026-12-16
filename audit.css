@@ -185,3 +185,12 @@ ul { list-style: none; padding: 0; }
 .case-result { margin-top: 10px; }
 .case-result strong { color: var(--ink); }
 #cal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.proof { margin-top: 12px; max-width: 54ch; color: var(--ink-light); }
+.proof strong { color: var(--ink); }
+.company-note { margin-top: 18px; }
+.more-tools summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
+.first-step { margin-top: 18px; padding: 18px 20px; border: 2px solid var(--ink); border-radius: 12px; }
+.first-step h3 { margin: 4px 0 6px; }
+.first-step .button { margin-top: 12px; }
+.after-label { margin-top: 22px; font-size: 14px; color: var(--ink-light); text-transform: uppercase; letter-spacing: .05em; }
+.after-audit { opacity: .82; font-size: 95%; }
