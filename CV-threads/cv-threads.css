@@ -511,3 +511,29 @@ details p { margin-top: .25rem; }
 @media (min-width: 48.01rem) and (max-width: 62rem) {
   .source-groups { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Padel Club OS map: sources in → OS → club touchpoints out (from the Padel Club OS site, CV palette) */
+.os-map { display: grid; gap: .3rem; margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--line); font-size: .7rem; line-height: 1.25; }
+.os-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+.os-row > span { display: grid; align-content: start; gap: .1rem; min-width: 0; padding: .3rem .35rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; overflow-wrap: anywhere; }
+.os-row b { font-weight: 660; }
+.os-row i { font-style: normal; color: var(--muted); }
+.os-in > span { border-style: dashed; background: transparent; }
+.os-core { position: relative; display: flex; align-items: center; justify-content: center; gap: .4rem; padding: .28rem .5rem; border-radius: 999px; background: var(--ink); color: var(--canvas); font-weight: 680; font-size: .78rem; }
+.os-core img { width: 1.25rem; height: 1.25rem; border-radius: 50%; }
+.os-core::before, .os-core::after { content: ""; position: absolute; left: 50%; width: 1px; height: .3rem; background: #9fae9a; }
+.os-core::before { bottom: 100%; }
+.os-core::after { top: 100%; }
+
+/* Threads outreach pass: language note, footer link, Padel card first on phones */
+.lang-note { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+.page-footer { padding-block: 2rem 2.5rem; border-top: 1px solid var(--line); margin-top: 2rem; }
+.page-footer a { font-weight: 600; }
+@media (max-width: 48rem) {
+  .featured { order: 1; }
+  .agent { order: 2; }
+}
+
+/* Yury edits 15.12: AI projects block collapsed by default */
+.projects-fold > summary { cursor: pointer; font-weight: 600; padding: .6rem 0; color: var(--ink); }
+.projects-fold[open] > summary { margin-bottom: .4rem; }
