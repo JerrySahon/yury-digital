@@ -180,3 +180,8 @@ ul { list-style: none; padding: 0; }
   :root { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+.availability { margin-top: 12px; font-size: 14px; color: var(--ink-light); }
+.case-result { margin-top: 10px; }
+.case-result strong { color: var(--ink); }
+#cal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
