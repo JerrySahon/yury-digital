@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · yury.digital</title>
+  <script>
+    (function () {
+      var p = location.pathname, low = p.toLowerCase();
+      var routes = { "/cv-threads": "/CV-threads", "/cv": "/CV" };
+      for (var k in routes) {
+        if (low === k || low.indexOf(k + "/") === 0) {
+          var rest = p.slice(k.length);
+          if (p.slice(0, k.length) !== routes[k]) { location.replace(routes[k] + (rest || "/") + location.search + location.hash); return; }
+        }
+      }
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 17px/1.5 system-ui, sans-serif; background: #fafaf7; color: #111; padding: 0 16px; }
+    @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } a { color: #9cf; } }
+  </style>
+</head>
+<body>
+  <main><h1>Page not found</h1><p><a href="/">yury.digital</a> · <a href="/CV-threads/">CV</a></p></main>
+</body>
+</html>
