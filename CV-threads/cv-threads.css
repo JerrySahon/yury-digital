@@ -545,3 +545,5 @@ details p { margin-top: .25rem; }
 .sim-step em { display: block; font-style: normal; font-weight: 400; color: var(--muted); }
 .sim-step + .sim-step::before { content: ""; position: absolute; left: 1.2rem; top: -.4rem; height: .4rem; border-left: 1px solid var(--muted); }
 .sim-out { border-color: var(--ink); background: #fff; }
+
+.closing { margin-top: 2.5rem; padding: 1.5rem 0 .5rem; border-top: 1px solid var(--line, #e4e2dc); display: grid; gap: .6rem; justify-items: start; }
