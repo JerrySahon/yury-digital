@@ -1,0 +1,158 @@
+<!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23174435'/%3E%3Ctext y='47' x='7' font-family='Arial' font-size='43' font-weight='bold' fill='%23ffdc91'%3E14%3C/text%3E%3C/svg%3E"><title>Борисов • Двор четырнадцатого</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}body{margin:0;background:#191d1f;color:#fff8e8;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow:hidden;touch-action:none}
+#screen,#boot,main{position:fixed;inset:0;width:100%;height:100%}#screen{cursor:grab}#screen:active{cursor:grabbing}
+main{pointer-events:none;background:radial-gradient(ellipse at center,transparent 56%,#1c150f31);text-shadow:0 1px 6px #17140495}
+#boot{z-index:20;display:grid;place-content:center;text-align:center;background:#1b2827}
+h1,h2,p{margin:0}h1{font-weight:850;font-size:clamp(32px,6vw,68px);letter-spacing:-.055em;line-height:1.05}
+#boot p{margin-top:14px;color:#f4ce88}
+button,summary,a{cursor:pointer;pointer-events:auto;color:inherit;font:inherit}
+button{border:none;min-height:44px;background:#14201fdf;border-radius:12px;padding:10px 15px;font-weight:650}
+button:hover,button:focus-visible{background:#46504b}button:active{transform:scale(.96)}
+[hidden]{display:none!important}#head,#tools,#bottom,#legend,#stick,#go,#use,#msg,#fight{position:absolute}
+#head{top:20px;left:22px;background:linear-gradient(105deg,#17211ff0,#17211fbe);padding:12px 17px;border-radius:14px;box-shadow:0 4px 22px #16140012}
+small{display:block;letter-spacing:.12em;font-size:10px;color:#f5d291;font-weight:750;text-transform:uppercase}
+#place{font-size:19px;font-weight:750;letter-spacing:-.45px;line-height:1.45}
+#tools{display:flex;right:20px;top:20px;gap:7px}
+#bottom{bottom:20px;left:20px;background:#202823de;border:2px solid #f3e7cb8c;border-radius:50%;padding:0;width:152px;height:152px;overflow:hidden;box-shadow:0 3px 20px #15130030}
+#mini{width:100%;height:100%;display:block}
+#legend,#msg,#use,#fight{left:50%;transform:translateX(-50%);background:#15211fd9;border-radius:12px;padding:10px 15px;text-align:center;font-size:14px}
+#legend{bottom:20px;white-space:nowrap}#msg{top:102px;max-width:460px;width:max-content;max-width:min(90%,460px)}
+#use{bottom:80px;font-size:16px}#fight{top:20px}
+#use,.gold,.gold:hover{background:#f4cb82;color:#261f16;text-shadow:none}#use:active{transform:translateX(-50%) scale(.97)}
+#stick,#go{display:none;pointer-events:auto;bottom:20px}
+#stick{left:18px;width:111px;height:111px;border-radius:50%;border:2px solid #fff9;background:#17211f50}
+#nub{margin:32px;border-radius:50%;background:#fff8e8ba;width:43px;height:43px}
+#go{right:22px;border-radius:50%;height:70px;width:70px}
+#menu{position:fixed;inset:0;display:grid;place-items:center;pointer-events:auto;background:#0d1715a0;z-index:5;padding:12px}
+section{width:min(650px,100%);max-height:96vh;max-height:94dvh;background:#1d2c2a;border:1px solid #f5d2913b;border-radius:20px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:20px 24px;box-shadow:0 18px 80px #0006}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+#large{width:100%;border-radius:10px;display:block;margin-top:12px;max-height:34vh;object-fit:contain;background:#313f36}
+#close{margin-left:auto;background:#ffffff18}h2{letter-spacing:-.04em;font-size:25px}p{margin:9px 0;color:#e1e1d5}summary,a{color:#efd095}details{margin-top:13px;font-size:14px}section button{background:#344340}
+#screen{display:block}main,section,body{font-style:normal}
+#use{bottom:69px}#legend{padding:8px 13px}
+#flame{position:absolute;inset:0;box-shadow:inset 0 0 88px #990e07;opacity:0}
+@media(pointer:coarse),(max-width:820px),(max-height:520px){
+ #head{left:10px;top:10px;padding:8px 11px;max-width:62%}#place{font-size:15px}small{font-size:9px;letter-spacing:.06em}#tools{top:10px;right:10px}#tools button{padding:8px 11px}
+ #bottom{width:87px;height:87px;right:11px;top:63px;left:auto}
+ #stick,#go{display:block}#legend,#audio,.keyhint{display:none}#msg{top:82px;font-size:13px;left:10px;max-width:calc(100% - 114px);transform:none;text-align:left}
+ #use{bottom:130px;white-space:nowrap;padding:9px 12px}#fight{top:auto;bottom:10px;font-size:12px}
+ section{padding:12px 15px;font-size:14px}.row{margin:8px 0}
+}
+@media(max-height:490px){#use{bottom:32px}#bottom{height:72px;width:72px}#msg{top:74px}#fight{left:auto;bottom:100px;top:auto;right:10px;transform:none}}
+#ride,#weapons,#reticle,#quick,#mission{position:absolute}
+#mission{top:18px;left:50%;transform:translateX(-50%);background:#192b29e8;border:1px solid #edcd9166;border-radius:10px;font-size:14px;padding:10px 12px;font-weight:650;color:#ffda9a;white-space:nowrap}
+@media (max-width:900px){#mission{left:10px;transform:none;top:72px;font-size:12px;padding:7px}#mission:not([hidden])~#msg{top:115px}#mission:not([hidden])~#ride{top:auto;bottom:104px;left:126px;right:auto}}
+
+#ride,#quick{border-radius:12px;background:#14201fe8;font-weight:700;color:#fae0b2;bottom:20px}
+#ride{right:22px;padding:12px 18px;font-variant-numeric:tabular-nums}
+#quick{right:22px;border:1px solid #f4cb8250}
+#weapons{right:20px;bottom:24px;display:flex;gap:6px}
+#reticle{width:24px;height:24px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 3px #000;display:grid;place-items:center}
+#reticle:after{content:"";height:4px;width:4px;border-radius:50%;background:#fff}
+#reticle.lock{border-color:#ff7853}#reticle.lock:after{background:#ff7853}
+#use{bottom:58px}#legend{font-size:13px}
+#jumps,#play{display:grid;grid-template-columns:repeat(3,1fr)}
+#play button{background:#ead09d;color:#1c2922}#play button:hover{background:#ffdfad}
+#jumps button,#play button{padding:8px 9px;line-height:1.16;font-size:14px}
+#large{max-height:29vh}
+#stamp{margin:12px 0 6px}
+@media(max-width:1050px){#legend{display:none}}
+@media(pointer:coarse),(max-width:820px),(max-height:520px){
+ #quick{bottom:108px;right:11px;font-size:13px;padding:6px 8px}
+ #ride{bottom:auto;top:70px;left:10px;right:auto;padding:7px 10px;font-size:13px}
+ #ride:not([hidden])~#msg{top:120px}
+ #use{bottom:138px;font-size:14px}
+ #weapons{bottom:65px;left:50%;right:auto;transform:translateX(-50%);font-size:12px}
+ #weapons button{padding:7px 9px;font-size:12px}
+ #weapons:not([hidden])~#go{display:none}
+ #fight{top:75px;bottom:auto}
+ #fight:not([hidden])~#msg{top:122px}
+ #play button,#jumps button{font-size:13px}
+}
+@media(max-height:490px){#use{bottom:19px}#fight{top:12px}#weapons{right:12px;bottom:14px;left:auto;transform:none}#quick{bottom:102px}}
+@media(max-width:590px){
+ main:has(#bottles:not([hidden])) #head{max-width:46%}
+ main:has(#bottles:not([hidden])) #audio{display:none}
+ main:has(#bottles:not([hidden])) #date{display:none}
+ #fight{white-space:nowrap;font-size:12px}
+ #weapons{left:140px;right:12px;bottom:max(20px,env(safe-area-inset-bottom));transform:none;justify-content:flex-end}
+ #weapons button{white-space:nowrap;min-height:43px;padding:9px 11px}
+ #weapons:not([hidden])~#use{left:auto;right:12px;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 54px);min-height:55px;min-width:105px;transform:none;font-size:16px}
+ #weapons:not([hidden])~#use:active{transform:scale(.96)}
+}
+@media(max-width:360px){
+ #weapons{left:134px;right:8px;gap:4px}
+ #weapons button{padding:7px 5px;font-size:11px}
+ #weapons:not([hidden])~#stick{left:10px}
+}
+@media(min-width:591px) and (max-height:490px){
+ #weapons:not([hidden])~#use{bottom:79px;right:14px;left:auto;transform:none}
+}
+#evade{position:absolute;right:22px;bottom:85px}
+@media(max-width:820px),(pointer:coarse){#evade{right:12px;bottom:142px}#bottles{position:fixed;right:10px;bottom:196px}#head{max-width:47%}#tools{gap:4px}#tools button{font-size:13px}}
+dialog{max-width:min(90vw,370px);background:#1d2c2a;border:1px solid #f5d2913b;border-radius:20px;color:white;touch-action:pan-y}dialog::backdrop{background:#080f10ba}#crop{display:block;margin:14px auto 8px;max-height:42vh;max-width:100%;cursor:move;touch-action:none}input[type=range]{accent-color:#f4cb82;touch-action:none}#zoom,#invite{width:100%}#invite{padding:10px;background:#152421;color:white;border:none;user-select:text}#network{color:#ffd498}#duo{color:#80f0de}
+#watch{pointer-events:auto;position:absolute;top:80px;right:18px;width:min(292px,94%);background:#17211ff8;border-radius:14px;padding:9px 14px;z-index:4}
+#watch button{float:right;padding:2px 10px}#watch strong{color:#f4cb82;padding-left:12px}#hour{display:block;width:100%;height:33px;margin:4px 0 0}
+@media(max-width:820px),(pointer:coarse){#time{position:fixed;right:11px;top:160px}#watch{top:205px;right:10px}#tools{max-width:49%}}
+@media(max-width:820px),(pointer:coarse){
+ #bottles,#time{min-height:38px}#tools{max-width:52%}
+ #fight{left:10px;transform:none}#head{max-width:44%}#place{font-size:14px}
+ #evade{bottom:max(146px,calc(env(safe-area-inset-bottom) + 124px))}
+ #bottles{bottom:max(204px,calc(env(safe-area-inset-bottom) + 178px))}
+}
+@media(max-height:490px){#fight{left:12px;right:auto;top:80px;bottom:auto}#msg{top:126px}#time,#bottles{top:12px;bottom:auto;right:177px}#watch{top:64px;right:112px}#evade{right:138px;bottom:85px}}
+@media(max-width:362px){#fight{font-size:10px}#head{padding:8px}#tools button{font-size:12px;padding:7px 9px}}
+</style></head>
+<body><canvas tabindex="0" id="screen" style="outline:none"></canvas>
+<main>
+<div id="flame"></div>
+<div id="head"><small id="duo" hidden>Вдвоём · в сети</small><small id="date">Борисов　 /　 28 мая 2006</small><div id="place">Нормандия-Неман, 14</div></div>
+<div id="watch" hidden><label for="hour" id="timeHint">Время суток</label><strong id="stampTime">10:00</strong><button aria-label="Скрыть часы" id="watchClose">×</button><input type="range" id="hour" min="0" max="23.75" step=".25" value="10"></div>
+<div id="tools"><button id="time" title="Время суток · T">10:00　◷</button><button id="brawl" title="Схватка на месте · B">Схватка</button><button id="bottles" hidden>Этикетки</button><button id="audio" aria-label="Звук">Звук выкл</button><button id="map">Карта<span class="keyhint">　М</span></button></div>
+<button id="bottom" aria-label="Открыть карту"><canvas id="mini" width="340" height="340"></canvas></button>
+<div id="legend">WASD · шаг　 Shift · бег　 E · действие　 C · лицо　 М · карта</div>
+<div id="mission" hidden></div><div id="ride" hidden></div><button id="evade" hidden>Уклон</button><button id="quick">Занятия</button><div id="fight" hidden></div><div id="msg" hidden></div>
+<div id="weapons" hidden><button id="mode">2 · Пистолет</button><button id="reload">Зарядить<span class="keyhint"> · R</span></button></div><div id="reticle" hidden></div>
+<div id="stick"><div id="nub"></div></div><button id="go">Бег</button>
+<button id="use" hidden></button>
+</main>
+<div id="menu" hidden><section>
+<div class="row" style="margin-top:0"><h2>Борисов, 2006</h2><button id="close">В игру　×</button></div>
+<div class="row" id="play"><button id="quest">После уроков</button><button id="race">Велогонка · 13 ворот</button><button id="battle">Схватка во дворе</button></div>
+<div class="row"><button id="friends">Играть вдвоём</button><button id="copy" class="gold" hidden>Скопировать ссылку</button><button id="leave" hidden>Отключиться</button><button id="facePick">Своё фото</button><input id="file" hidden type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
+<input id="invite" readonly aria-label="Ссылка на комнату" hidden><p id="network" hidden></p>
+<details><summary>Лицо и приватность</summary><p>Фото остаётся в браузере. Чтобы друг видел лицо в комнате, разреши передать ему обрезанный портрет. Для связи используется WebRTC через PeerJS. Открывай приглашения только от знакомых</p>
+<div class="row"><label><input type="checkbox" id="shareFace"> Показывать портрет второму игроку</label><button id="eraseFace">Удалить фото</button></div></details>
+<small>Район и транспорт</small>
+<canvas id="large" width="1060" height="575"></canvas>
+<div class="row" id="jumps"><button data-id="0">Дом №14</button><button data-id="1">Велосипед</button><button data-id="5">За руль · Opel</button><button data-id="2">Гимназия</button><button data-id="3">Стадион</button><button data-id="4">ТП 375</button><button data-id="6">Турник</button><button data-id="7">Берег Схи</button><button id="opel">Осмотреть Opel</button></div>
+<small id="performance"></small><div id="stamp"></div>
+<p>«После уроков» начинается с записки в подъезде. Следуй за стрелкой или выбирай места на карте. Тяни картинку, чтобы оглядеться. WASD или левый круг для движения. Shift для бега, E для действия, V меняет вид. На поле пробел бьёт по мячу</p>
+<div class="row"><button id="portrait">Камера на себя · C</button><button id="view">От первого лица</button><button id="quality">Графика · Авто</button><button id="music">Звук выкл</button><button id="dance">Танцевать · G</button><button id="kit" hidden>Майка №14</button></div>
+<details><summary>Управление транспортом и оружием</summary>
+<p>Велосипед и машина доступны с карты и во дворе. W и S для разгона и заднего хода, A и D для руля. Пробел тормозит, H подаёт сигнал. E оставляет транспорт на месте. Переход к дому с карты возвращает транспорт на стоянку. В гонке обойди двух соперников и проезжай через жёлтые ворота. Форма Opel Rekord E2 собрана по <a target="_blank" rel="noopener" href="https://autocatalogarchive.com/wp-content/uploads/2019/04/Opel-Rekord-1984-NL.pdf">каталогу 1984 года</a>. Номера придуманы. Лучшее время сохраняется на этом устройстве</p>
+<p>Нажми B на улице. Трое противников бросают бутылки, двое бьют по ногам. Пробел — уклон. За машинами можно укрыться. 1 — автомат, 2 — пистолет, 3 — нож, 4 — бутылка, 5 — дробовик. На экране жми название оружия для смены. I открывает этикетки. Уклоняйся от бросков соперников. Наводись поворотом камеры. Нажми F, левую кнопку мыши или кнопку на экране, чтобы атаковать. R перезаряжает пистолет. B завершает схватку на месте</p></details>
+<details><summary>Карта и источники</summary>
+<p>Утро после первой победы БАТЭ в <a href="https://mmc.wildstat.com/p/2802/ch/BLR_CUP_2005_2006/stg/all/tour/all/club1/BLR_BATE_Borisov" target="_blank" rel="noopener">финале Кубка Беларуси</a>. Вчера было 3:1 после дополнительного времени</p>
+<p>Контуры, проезды, поле и этажи по <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/way/55684049">OpenStreetMap</a>. В <a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">Esri Wayback</a> сверены крыши и дворы. Самый ранний подробный кадр здесь от 28 августа 2011. Облик 2006 года восстановлен приблизительно</p>
+<p>Ракурс со стороны подъездов, кирпич, ограда и парковка сверены по <a href="https://yandex.com/maps/21193/borisov/?l=stv%2Csta&amp;ll=28.513026%2C54.241405&amp;panorama%5Bdirection%5D=275%2C-2&amp;panorama%5Bpoint%5D=28.513026%2C54.241405&amp;panorama%5Bspan%5D=108%2C60&amp;z=18" target="_blank" rel="noopener">панорамам Яндекса</a> за 2023 и 2026 годы. Для игры отдельно созданы текстуры окон, деревьев и старого асфальта</p>
+<p>ТП №375 сверена с панорамами. Место грядок, содержимое ящиков и надписи условны. Задание, диалоги и гонка придуманы для игры. Жители вымышлены. Для одежды ориентиром служили <a href="https://www.gs.by/2026/06/01/den-detstva-v-slonime-arhivnye-kadry-2006-goda/" target="_blank" rel="noopener">белорусские фотографии 2006 года</a></p>
+<p>Проёмы, крыльцо и ограду сверял по <a href="https://yandex.com/maps/org/guo_belorusskoyazychnaya_gimnaziya_2/1117970333/gallery/" target="_blank" rel="noopener">фотографиям гимназии</a>. По умолчанию герой вымышленный. Можно выбрать фото на своём устройстве. Анимация героя на основе <a href="https://github.com/Kinemiq/free-game-animations" target="_blank" rel="noopener">Quaternius и KinemIQ</a> · CC0 · <a target="_blank" rel="noopener" href="./licenses.txt">Лицензии</a></p>
+<p>Во дворе №14 по нескольким ракурсам восстановлены лоджии, рамы, синие поручни, углы ограды и низкие посадки. Тип домофона, высота травы, положение отдельных деревьев и глубина 14 выбоин оценены на глаз. При движении рельеф под ногами и колёсами совпадает с поверхностью дороги</p>
+<p>Русло <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/way/635386120">Схи</a> и <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/way/1178795609">площадка южнее домов</a> взяты с карты. Качели, турник, камыши и деревья у кромки воды расставлены приблизительно</p>
+<p>Рисунок этикеток в «Схватке» сделан по более поздним образцам из каталога 2012 года — <a target="_blank" rel="noopener" href="https://belbeer.com/index.html%3Fp=924.html">Аливария</a>, <a target="_blank" rel="noopener" href="https://belbeer.com/index.html%3Fp=880.html">Крыніца</a> и <a target="_blank" rel="noopener" href="https://belbeer.com/index.html%3Fp=632.html">Лидское</a>. В бою нажми I для крупного плана</p>
+<p>© OpenStreetMap contributors · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>. Babylon.js · Apache 2.0 · Three.js и PeerJS · MIT. Земля, асфальт, небо © <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a> · CC0</p>
+</details>
+<details><summary>План детализации</summary>
+<p><b>1　Геометрия квартала</b><br>Один метр в сцене соответствует метру на местности. На первом проходе сверены 11 жилых зданий, гимназия и поле. Для дома №14 сохранены пять этажей, материал стен по <a target="_blank" rel="noopener" href="https://re.kufar.by/vi/borisov/kupit/kvartiru/1083400929">описанию квартиры</a> и форма из <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/way/55684049/history">истории дома на карте</a></p>
+<p>В архивных выпусках 2014 и 2016 один снимок. Участок западнее 20 к1 пустует. На снимке из выпуска 2018 там стройка, на современном уже стоит дом. В игре место оставлено открытым</p>
+<p><b>2　Узнаваемость</b><br>Если не совпадает путь от подъезда к гимназии, сначала правим геометрию по воспоминаниям или фото. Если узнаётся двор, но не дом, сверяем шаг окон, лоджии, отделку и козырьки. Точнее всего сравнивать по снимку со стороны входов</p>
+<p><b>3　Крупный план</b><br>Если теряется глубина, добавляем объём поручням, рамам и дверям. Если силуэт верный, но поверхности выглядят новыми, усиливаем рельеф кладки и следы износа. Уже есть рельеф кирпича, таблички, ржавчина и рисунки мелом</p>
+<p><b>4　Плавность</b><br>Два замера ниже 25 кадров в секунду включают упрощённые деревья и освещение в режиме «Авто». На слабом устройстве выбери «Лёгкая». Одиночная игра в меню ставится на паузу. При игре вдвоём держи вкладку открытой</p>
+<p><b>5　Люди и движение</b><br>При касании прохожего оба отклоняются, при торможении герой переносит вес, после прыжка сгибает колени. Дыхание и взгляд зависят от позы. Для главного героя смешиваются позы покоя, ходьбы, бега и спринта. У прохожих пока более простые модели. Схватка начинается на месте. Прохожие продолжают свой путь. Вдвоём вы играете против одной группы</p>
+</details>
+</section></div>
+<dialog id="editor"><h2>Лицо героя</h2><p>Двигай фото пальцем или мышью. Глаза по пунктиру, подбородок внизу овала</p><canvas id="crop" width="270" height="354"></canvas><input aria-label="Масштаб" id="zoom" type="range" min="1" max="10" step=".01" value="1"><div class="row"><button id="saveFace" class="gold">Примерить и сохранить</button><button id="cancelFace">Отмена</button></div><small>Только на этом устройстве</small></dialog><div id="boot"><h1>Борисов</h1><p id="progress">28 мая 2006　 /　 Загружаю двор</p></div>
+<script>window.addEventListener('error',e=>document.getElementById('progress').textContent='Ошибка запуска · '+e.message)</script>
+<script src="./yard-75PBWH3C.js"></script></body></html>
