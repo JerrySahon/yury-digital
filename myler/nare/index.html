@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1929">
+<meta name="robots" content="noindex">
+<meta name="description" content="Путь от проката к шестиместной креселке. Запись из игры для macOS">
+<meta property="og:image" content="https://yury.digital/myler/nare/cover.jpg">
+<title>Nare’s Express · Myler</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+body{margin:0;color:#fff;background:linear-gradient(160deg,#182f49,#081421 75%)}
+main{width:min(100%,max(920px,calc((100dvh - 142px)*1.777)));margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+header{display:flex;gap:12px;align-items:center;padding:15px 17px}
+h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:-.034em}
+header span{margin-left:auto;font-size:14px;color:#cfdfed}
+svg{color:#ff8658;flex-shrink:0}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:100dvh;object-fit:contain;background:#081523}
+nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:16px 8px 10px}
+button{font:inherit;font-weight:550;font-size:14px;cursor:pointer;min-height:39px;border-radius:30px;padding:0 18px;background:#182b3e;color:#e3edf9;border:1px solid #394e64}
+button:hover{border-color:#c1d6ef}
+button[aria-current=true]{background:#ff8958;color:#0a1928;border-color:transparent}
+footer{text-align:center;font-size:11px;line-height:1.65;color:#adbed1;padding:0 13px 9px}
+@media (orientation:portrait){
+ main{padding:4svh 0}
+ header{display:grid;grid-template-columns:34px 1fr;gap:6px 13px;margin:0 0 2svh;padding:0 6vw 12px}
+ header span{grid-column:1/-1;margin:4px 0 0;font-size:14px}
+ h1{font-size:clamp(26px,7.6vw,54px)}
+ nav{justify-content:flex-start;padding:0 6vw;margin:3.5svh 0}
+ button{min-height:44px;padding:0 15px}
+ footer{padding:0 6vw;text-align:left;font-size:12px}
+}
+@media (max-height:560px) and (orientation:landscape){header,footer,nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><svg width="34" height="20" viewBox="0 0 64 34" aria-hidden="true"><path d="M2 32 25 3 41 25 50 13 63 32" stroke="currentColor" stroke-width="4" fill="none"/></svg><h1>Nare’s Express</h1><span>Myler · Проход к креселке · 36 секунд</span></header>
+<video aria-label="От проката к креселке" autoplay muted loop playsinline controls preload="auto" poster="cover.jpg" src="myler.mp4"></video>
+<nav aria-label="Перейти к месту в записи">
+<button data-t="0">Станция</button><button data-t="2.9">Вид сверху</button><button data-t="6">Прокат</button><button data-t="8.7">Кафе</button><button data-t="13.9">К подъёмнику</button><button data-t="23.3">Турникеты</button><button data-t="29.1">Посадка</button>
+</nav>
+<footer>Запись до обновления рельефа и физики снега · Вывески кафе и реклама вымышлены<br>© OpenStreetMap contributors · NASA SRTM · Contains modified Copernicus Sentinel data (2026)</footer>
+</main>
+<script>
+const movie=document.querySelector('video'),chapters=[...document.querySelectorAll('button')];
+for(const b of chapters)b.addEventListener('click',()=>{movie.currentTime=+b.dataset.t;movie.play().catch(()=>{})});
+function index(){
+ const current=chapters.filter(b=>Number(b.dataset.t)<=movie.currentTime).pop();
+ for(const b of chapters)b.setAttribute('aria-current',String(b===current));
+}
+movie.addEventListener('timeupdate',index);index();
+</script>
+</body>
+</html>
