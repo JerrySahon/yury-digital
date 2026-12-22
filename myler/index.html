@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1727">
+<meta name="robots" content="noindex">
+<meta name="description" content="Myler в Армении. 41 секунда из игры для Mac. Неофициальная 3D-реконструкция курорта">
+<meta property="og:image" content="https://yury.digital/myler/cover.jpg">
+<title>Myler · Запись из игры</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;background:#0a1727;color:#fbfbff}
+main{display:grid;min-height:100vh;min-height:100dvh;place-content:center;overflow:hidden}
+video{display:block;width:100vw;height:100vh;height:100dvh;object-fit:contain;background:#060d17}
+header,footer,nav{display:none}
+@media (orientation:portrait){
+ main{background:linear-gradient(170deg,#1c3650,#081424 70%);padding:5svh 0}
+ header,footer{display:block;padding:0 6vw}
+ header{margin:0 0 3.8svh}
+ h1{font-size:clamp(48px,13vw,78px);line-height:1;margin:12px 0 8px;letter-spacing:-.04em}
+ header span{font-size:15px;color:#dae6f2}
+ p{font-size:12px;letter-spacing:.17em;font-weight:700;line-height:1.7;margin:0;text-transform:uppercase;color:#bed3e6}
+ svg{vertical-align:middle;margin:-5px 10px 0 0;color:#ff8852}
+ video{height:auto;aspect-ratio:1360/766}
+ nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 6vw;margin:3svh 0}
+ button{font-weight:600;line-height:1.3;font-family:inherit;font-size:14px;letter-spacing:.01em;min-height:44px;border-radius:30px;padding:0 15px;background:#1b3045;color:#eef6ff;border:1px solid #41566b}
+ button[aria-current=true]{background:#ff8b56;color:#0a1928;border-color:transparent}
+ footer{font-size:13px;line-height:1.65;color:#b2c7da}
+ small{font-size:11px;color:#a3b8cc}
+}
+</style>
+</head>
+<body>
+<main>
+<header><p><svg width="36" height="20" viewBox="0 0 64 34" aria-hidden="true"><path d="M2 32 25 3 41 25 50 13 63 32" stroke="currentColor" stroke-width="4" fill="none"/></svg>Армения · Арагацотн</p><h1>Myler</h1><span>Запись из игры для Mac · 41 секунда</span></header>
+<video aria-label="Три спуска и прогулка по Myler" autoplay muted loop playsinline controls preload="auto" poster="cover.jpg" src="myler.mp4"></video>
+<nav aria-label="Перейти к месту в записи">
+<button data-t="0">Velvet</button><button data-t="2.55">Карта</button><button data-t="5.55">Pegasus</button><button data-t="10.05">Pablo</button>
+<button data-t="13.05">Saturn</button><button data-t="18.05">Angeline 2</button><button data-t="21.55">Amnesia</button><button data-t="24.75">Mars</button>
+<button data-t="29.55">Качели</button><button data-t="32.15">Nare’s</button><button data-t="35.22">Gustav</button><button data-t="37.75">Ярмарка</button>
+</nav>
+<footer>Неофициальная 3D-реконструкция · Godot 4.8<br><small>© OpenStreetMap contributors · NASA SRTM<br>Contains modified Copernicus Sentinel data (2026)</small></footer>
+</main>
+<script>
+const movie=document.querySelector('video'),chapters=[...document.querySelectorAll('button')];
+for(const b of chapters)b.addEventListener('click',()=>{movie.currentTime=+b.dataset.t;movie.play().catch(()=>{})});
+function index(){
+ const current=chapters.filter(b=>Number(b.dataset.t)<=movie.currentTime).pop();
+ for(const b of chapters)b.setAttribute('aria-current',String(b===current));
+}
+movie.addEventListener('timeupdate',index);index();
+</script>
+</body>
+</html>
