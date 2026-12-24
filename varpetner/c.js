@@ -1,0 +1,7 @@
+const F=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0'),QS=new URLSearchParams(location.search);
+const ST={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const VI=/^(st-|sit$|kat$)/,V0=(ST.get('vpV')||''),V1=(QS.get('v')||''),V=(V1&&!(VI.test(V1)&&V0&&!VI.test(V0))?V1:V0).replace(/[^\w-]/g,'').slice(0,40);if(V)ST.set('vpV',V);
+const HIT=(e,once)=>{if(/bot|crawl|spider|headless/i.test(navigator.userAgent)||location.protocol=='file:')return;const d=new Date().toISOString().slice(0,10);if(once){try{if(sessionStorage['h'+e])return;sessionStorage['h'+e]=1}catch{}}for(const k of[e+'--'+d].concat(V?[e+'--v-'+V]:[]))fetch('https://abacus.jasoncameron.dev/hit/varpetner-yd1224/'+k,{keepalive:true}).catch(()=>{})};
+HIT('visit',1);
+document.addEventListener('DOMContentLoaded',()=>{const q=ST.get('vpQ'),h=document.documentElement.lang=='hy';if(!q||!q.sum||/quiz|moy/.test(document.body.dataset.p))return;try{if(sessionStorage.nb)return}catch{}
+const d=document.createElement('div');d.className='back';d.innerHTML=`<span></span><a class="bt" href="${document.body.dataset.r}moy/?l=${h?'hy':'ru'}">${h?'Բացել':'Открыть'}</a><button class="x" aria-label="${h?'Փակել':'Закрыть'}">×</button>`;d.querySelector('span').textContent=(h?'Ձեր հաշվարկը՝ ':'Ваш расчёт: ')+q.sum;d.querySelector('.x').onclick=()=>{d.remove();try{sessionStorage.nb=1}catch{}};document.body.append(d)});
