@@ -1,7 +1,7 @@
 :root{color-scheme:light;--ink:#1e2d36;--wood:#fff4e5;--red:#a63522;--fire:#ff805f;--snow:#f3f9ff;--blue:#193247;--edge:#cabad0;--safe-top:max(16px,env(safe-area-inset-top));--safe-bottom:max(16px,env(safe-area-inset-bottom))}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font:500 16px/1.42 system-ui,-apple-system,Segoe UI,sans-serif;color:white;background:#1c3650 url("assets/dawn.jpg") center 40%/cover no-repeat}
+body{font:500 16px/1.42 system-ui,-apple-system,Segoe UI,sans-serif;color:white;background:#1c3650 url("assets/myler-alpine.webp") center 40%/cover no-repeat}
 button,input,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
