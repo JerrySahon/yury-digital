@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://yury.digital/myler/play/assets/axper-lodge.webp">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Myler · Powder Club</title>
-<link rel="stylesheet" href="club.css?v=b38f2d9d9024">
-<script type="module" src="club.js?v=2ff06e2e8a77"></script>
+<link rel="stylesheet" href="club.css?v=e1fadc6fb9a9">
+<script type="module" src="club.js?v=a46f8903324c"></script>
 </head>
 <body>
 <canvas id="world" aria-label="Трёхмерный склон Майлера" tabindex="-1"></canvas>
@@ -19,6 +19,7 @@
   <header class="top">
     <a class="brand" href="./"><span class="mark" aria-hidden="true">⋀⋀</span><span>MYLER<span class="brand-sub">POWDER CLUB</span></span></a>
     <nav aria-label="Клуб">
+      <button type="button" data-open="resort-map">Карта</button>
       <button type="button" data-open="ranking">Лидеры</button>
       <button type="button" class="profile-button" data-open="profile" id="profile-nav">Войти</button>
     </nav>
@@ -32,6 +33,7 @@
         <button class="primary" type="button" id="ride">На склон <span aria-hidden="true">↗</span></button>
         <button class="secondary" type="button" data-open="gear">Axper Prokat</button>
       </div>
+      <div class="route-choice"><span id="entry-caption">Сатурн</span><button type="button" data-open="resort-map">Сменить старт</button></div>
       <div class="mission"><span class="mission-icon" aria-hidden="true">◆</span><div><strong>Линия дня</strong><span id="mission-copy"></span></div></div>
       <p class="challenge" id="challenge" hidden></p>
       <p id="game-status" class="game-status" role="status"></p>
@@ -62,6 +64,14 @@
   <div class="gear-foot"><p id="equipped" role="status"></p><button type="button" id="gear-ride" class="primary">На склон <span aria-hidden="true">↗</span></button></div></div>
 </dialog>
 
+<dialog id="resort-map" class="panel route-panel">
+  <button type="button" class="close" data-close aria-label="Закрыть карту">×</button>
+  <h2>Карта Майлера</h2>
+  <canvas id="trail-map" aria-label="Три старта с общим финишем у Nare"></canvas>
+  <div id="map-routes" aria-label="Стартовые точки"></div>
+  <button type="button" id="map-ride" class="primary">На склон ↗</button>
+</dialog>
+
 <dialog id="ranking" class="panel">
   <button type="button" class="close" data-close aria-label="Закрыть список лидеров">×</button>
   <p class="eyebrow">MYLER CLUB</p><h2>Лидеры</h2>
@@ -79,6 +89,7 @@
     <p class="note">После подтверждения бот передаст игре Telegram ID, имя и @username, если он задан. В таблице виден только выбранный тобой ник</p>
     <button type="button" class="primary" id="login">Войти через Telegram</button>
     <a id="login-link" target="_blank" rel="noopener noreferrer" class="primary" hidden>Открыть бота ↗</a>
+    <button id="login-copy" type="button" class="secondary" hidden>Скопировать команду</button>
   </div>
   <div id="logged-in" hidden>
     <p id="identity"></p>
@@ -111,7 +122,7 @@
   <h2 id="finish-title">Линия пройдена</h2>
   <div id="finish-result" class="finish-number"></div>
   <div id="finish-stats" class="result-stats"></div>
-  <p id="finish-unlock" class="unlock" hidden></p>
+  <div id="finish-unlock" class="unlock" hidden><canvas id="reward-deck" aria-hidden="true"></canvas><span id="reward-copy"></span></div>
   <p id="finish-sync" class="note" role="status"></p>
   <div class="finish-actions"><button type="button" id="again" class="primary">Ещё спуск</button><button type="button" data-open="gear" class="secondary">В прокат</button><button type="button" id="share" class="secondary">Бросить вызов</button></div>
   <p id="share-status" class="note" role="status"></p><button type="button" id="finish-signin" class="text-btn" data-open="profile">Сохранить в Telegram ↗</button>
