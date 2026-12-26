@@ -14,6 +14,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans
 main{display:grid;min-height:100vh;min-height:100dvh;place-content:center;overflow:hidden}
 video{display:block;width:100vw;height:100vh;height:100dvh;object-fit:contain;background:#060d17}
 header,footer,nav{display:none}
+.play{position:fixed;z-index:2;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:inline-flex;align-items:center;min-height:44px;padding:10px 17px;border-radius:28px;background:#ff926e;color:#271b18;text-decoration:none;font-weight:750;box-shadow:0 3px 16px #04131f85}
 @media (orientation:portrait){
  main{background:linear-gradient(170deg,#1c3650,#081424 70%);padding:5svh 0}
  header,footer{display:block;padding:0 6vw}
@@ -33,6 +34,7 @@ header,footer,nav{display:none}
 </head>
 <body>
 <main>
+<a class="play" href="play/">Играть в браузере ↗</a>
 <header><p><svg width="36" height="20" viewBox="0 0 64 34" aria-hidden="true"><path d="M2 32 25 3 41 25 50 13 63 32" stroke="currentColor" stroke-width="4" fill="none"/></svg>Армения · Арагацотн</p><h1>Myler</h1><span>Запись из игры для Mac · 41 секунда</span></header>
 <video aria-label="Три спуска и прогулка по Myler" autoplay muted loop playsinline controls preload="auto" poster="cover.jpg" src="myler.mp4"></video>
 <nav aria-label="Перейти к месту в записи">
