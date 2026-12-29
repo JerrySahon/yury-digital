@@ -120,6 +120,13 @@ def screen(name, path, part, part_w, at=(W // 2, H // 2), width=1040, dim=.6, bl
     save(bg, name)
 
 
+def backdrop(tone, at=(W // 2, H // 2)):
+    yy, xx = np.mgrid[0:H, 0:W]
+    d = np.sqrt(((xx - at[0]) / 640) ** 2 + ((yy - at[1]) / 430) ** 2)
+    k = np.clip(1 - (d - .55) * .42, .55, 1)[..., None]
+    return Image.fromarray((np.array(tone, float) * k).clip(0, 255).astype("uint8"))
+
+
 def studio(name, path, size, tone, at=(W // 2, H // 2), alpha=True):
     """A single object, whole, in a pool of light."""
     yy, xx = np.mgrid[0:H, 0:W]
@@ -146,11 +153,10 @@ def studio(name, path, size, tone, at=(W // 2, H // 2), alpha=True):
 
 
 def yury():
-    # the whole head, both hands and the wheel; the square crop keeps the man complete
+    # the real photo across the full width: cap, face and both hands on the wheel, nothing added
     src = rgb("_og/src/yury-helm.webp")
-    w = 1110
-    box = (-62, -262, w)
-    im = extend(src, box, 40, "symmetric", 7)
+    box = (0, -304, W)
+    im = extend(src, box)
     save(light(im, place_mask(Image.open("_og/masks/yury-helm.png").convert("L"), box), .78, .95, 80, .5), "yury")
 
 
@@ -160,7 +166,7 @@ def tv():
     box = (-2, -304, 1250)
     im = extend(src, box)
     m = poly([(196, 304), (922, 295), (885, 696), (232, 673)], box, src.width)
-    save(light(im, m, .5, .7, 60, .3), "club-tv")
+    save(light(im, m, .78, .85, 60, .3), "club-tv")
 
 
 def courts():
@@ -169,7 +175,7 @@ def courts():
     box = (round(600 - 884 * k), round(315 - 452 * k), round(src.width * k))
     im = extend(src, box)
     m = poly([(618, 390), (678, 390), (678, 318), (1108, 318), (1108, 584), (678, 584), (618, 570)], box, src.width)
-    save(light(im, m, .4, .5, 60, .35), "padel-courts")
+    save(light(im, m, .74, .7, 60, .35), "padel-courts")
 
 
 def emozu():
@@ -180,31 +186,40 @@ def emozu():
     save(light(im, place_mask(Image.open("_og/masks/emozu-wearable.png").convert("L"), box), .74, 1, 90, .6), "emozu")
 
 
+def tiles(name, items, tone):
+    """Whole real photos side by side on a plain backdrop. items: (image, x, width, light)"""
+    c = backdrop(tone)
+    for im, x, w, k in items:
+        h = round(im.height * w / im.width)
+        y = (H - h) // 2
+        c = shadow(c, (x, y, w, h), 18, 20, .28, 10)
+        im = im.resize((w, h), L)
+        c.paste(im if k == 1 else calm(im, k, .9), (x, y), rounded((w, h), 18))
+    save(c, name)
+
+
 def yourussia():
-    src = rgb("img/yourussia/collection.jpg")
-    m = Image.new("L", src.size, 0)
-    d = ImageDraw.Draw(m)
-    for box in ((60, 29, 385, 264), (149, 324, 440, 648), (414, 29, 827, 294), (503, 294, 827, 648)):
-        d.rectangle(box, fill=255)
-    area = (30, 5, 857, 672)
-    lit = Image.composite(src, calm(src, .5, .8), m).crop(area)
-    w = 690
-    h = round(lit.height * w / lit.width)
-    x, y = (W - w) // 2, (H - h) // 2
-    im = shadow(calm(cover(src), .2, .6, 50), (x, y, w, h), 16, 28, .5, 12)
-    im.paste(lit.resize((w, h), L), (x, y), rounded((w, h), 16))
-    save(im, "yourussia")
+    src = rgb("_og/src/yourussia-logo-tees.jpg")
+    white, black = src.crop((458, 31, 811, 404)), src.crop((452, 443, 812, 823))
+    # a catalogue badge covers the bare wall in the corner: the opposite corner of the same wall goes there
+    fix = white.crop((white.width - 50, white.height - 26, white.width, white.height)).transpose(Image.FLIP_LEFT_RIGHT)
+    white.paste(fix, (0, white.height - 26))
+    tiles("yourussia", [(white, 200, 394, 1), (black, 606, 394, 1)], (214, 214, 218))
+
+
+def wardrobe():
+    a, b, c = (rgb(f"_og/src/wardrobe-{i}.jpg") for i in ("W009", "W001", "W010"))
+    tiles("wardrobe", [(a, 14, 290, .86), (b, 318, 564, 1), (c, 896, 290, .86)], (222, 214, 203))
 
 
 ICONS = "b4 cropper english frontier gresco kettle nevod radar simple ua wnm".split()
 
 if __name__ == "__main__":
-    yury(); tv(); courts(); emozu(); yourussia()
+    yury(); tv(); courts(); emozu(); yourussia(); wardrobe()
     screen("padel-club-os", "img/padel-os.webp", (66, 136, 726, 298), 610, at=(600, 300), width=1000, lift=(60, 134, 740, 300), pad=(34, 34))
     screen("pearch", "img/pearch-site.jpg", (206, 262, 804, 402), 610, at=(600, 285), lift=(200, 260, 830, 620), pad=(40, 40))
     screen("synthius", "img/synthius-site.jpg", (210, 132, 1230, 244), 610, at=(600, 232), width=900, blur=2.5, lift=(160, 130, 1290, 470), pad=(70, 80))
     screen("groundtruth", "img/groundtruth.webp", (49, 518, 688, 799), 600, at=(600, 430), width=1000, lift=(40, 516, 690, 800))
-    screen("wardrobe", "CV-threads/assets/wardrobe-catalog.jpg", (326, 506, 1156, 748), 610, at=(595, 480), width=1060, dim=.6)
     for i in ICONS:
         studio(f"icon-{i}", f"img/ico/{i}.webp", (600, 600), None, alpha=False)
     for i in "full tile pipe walls small".split():
