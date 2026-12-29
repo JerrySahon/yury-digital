@@ -93,7 +93,7 @@ def shadow(canvas, box, r, blur, alpha, dy):
     return Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), canvas, s.filter(ImageFilter.GaussianBlur(blur)))
 
 
-def screen(name, path, part, part_w, at=(W // 2, H // 2), width=1040, dim=.38, blur=1.2, lift=None, pad=(0, 0)):
+def screen(name, path, part, part_w, at=(W // 2, H // 2), width=1040, dim=.6, blur=1.2, lift=None, pad=(0, 0)):
     """A real screen shown whole and calmer, its key part lifted forward and lit.
     part = (x0, y0, x1, y1) in source pixels. lift is the area the part leaves empty behind it."""
     src = rgb(path)
@@ -151,16 +151,16 @@ def yury():
     w = 1110
     box = (-62, -262, w)
     im = extend(src, box, 40, "symmetric", 7)
-    save(light(im, place_mask(Image.open("_og/masks/yury-helm.png").convert("L"), box), .6, .85, 80, .5), "yury")
+    save(light(im, place_mask(Image.open("_og/masks/yury-helm.png").convert("L"), box), .78, .95, 80, .5), "yury")
 
 
 def tv():
-    # the club TV with no player names, all four corners in frame
-    src = rgb("padel_club_OS/assets/tv-b-free.webp")
-    box = (90, 26, 1020)
-    im = extend(src, box, 30, blur=70)
-    m = poly([(46, 52), (1346, 28), (1330, 768), (101, 762)], box, src.width)
-    save(light(im, m, .4, .5, 60, .3), "club-tv")
+    # no player names; the whole TV in the wide crop, its headline inside the square one
+    src = rgb("padel-club-os/assets/club-tv.webp")
+    box = (-2, -304, 1250)
+    im = extend(src, box)
+    m = poly([(196, 304), (922, 295), (885, 696), (232, 673)], box, src.width)
+    save(light(im, m, .5, .7, 60, .3), "club-tv")
 
 
 def courts():

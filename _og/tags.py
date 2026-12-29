@@ -11,7 +11,7 @@ from PIL import Image
 SITE = "https://yury.digital/"
 ALT = {
     "yury": "Yury at the helm of a sailboat at sunset",
-    "club-tv": "The Padel Battle club TV showing which courts are open today",
+    "club-tv": "The Padel Battle club TV in the hall: the biggest padel club in Armenia",
     "padel-courts": "Rooftop padel courts of Padel Battle in Yerevan from above, one court is pink",
     "emozu": "Emozu soft band with a ladybug, concept render",
     "padel-club-os": "Padel Club OS homepage: every empty court hour is cash",
