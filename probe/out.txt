@@ -1,88 +1,12 @@
+0 Upper station Angline 2 - 2850m True mjpeg,3200,1800 
+1 Middle station Angeline 1-2 - 2100m True mjpeg,3200,1800 
+2 Bottom station Angeline 1 - 1950m False  [in#0 @ 0x55991ac2bc80] Error opening input: Server returned 404 Not Found
+Error opening input file https://livecam.myler.am/memfs/8d9130e4-e8d0-4114-ba84-ac85c6932b49.m3u8.
+Error opening input files: Server returned 404 Not Found
 
-== https://www.myler.am/robots.txt 200 7414 https://www.myler.am/robots.txt
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/myler-logo.svg" />
-
-    <link rel="preconnect" href="https://mc.yandex.ru" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Myler Mountain Resort</title>
-    <meta name="title" content="Myler Mountain Resort" />
-    <meta name="description" content="All-season mountain resort in Armenia. Skiing, dining, apartments, events, adventures and unforgettable experiences at Myler." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://myler.am/" />
-    <meta property="og:title" content="Myler Mountain Resort" />
-    <meta property="og:description" content="All-season mountain resort in Armenia.
-
-== https://www.myler.am/webcams 200 8528 https://www.myler.am/webcams
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/myler-logo.svg" />
-
-    <link rel="preconnect" href="https://mc.yandex.ru" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Myler Mountain Resort</title>
-    <meta name="title" content="Myler Mountain Resort" />
-    <meta name="descripti
-m3u8 in html 0 []
-2 ['/assets/index-CaMfk86c.js', 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092']
-
-== https://www.myler.am/cms/api/webcams?populate=* FAIL HTTP Error 404: Not Found Date: Wed, 30 Dec 2026 23:46:47 GMT
-Content-Type: application/json; charset=utf-8
-Content-Length: 94
-Connection: close
-content-security-policy: connect-src 'self' https: wss:;img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;default-src 'self';base-uri 'self';font-src 'self' http
-
-== https://www.myler.am/cms/api/webcam?populate=* 200 2043 https://www.myler.am/cms/api/webcam?populate=*
-{"data":{"id":145,"documentId":"ysxzrtux2xdneiq9tn1nz20q","createdAt":"2025-12-06T21:09:02.985Z","updatedAt":"2026-12-17T14:59:40.202Z","publishedAt":"2026-12-17T14:59:40.371Z","locale":"en","cam":[{"id":1163,"name":"Upper station Angline 2 - 2850m","type":"camera","url":"https://livecam.myler.am/memfs/df3063f4-e117-4951-8d9c-9f8426af3b01.m3u8","enabled":true},{"id":1164,"name":"Middle station Angeline 1-2 - 2100m","type":"camera","url":"https://livecam.myler.am/memfs/d04d453d-adee-4db5-9043-2fbb81438648.m3u8","enabled":true},{"id":1165,"name":"Bottom station Angeline 1 - 1950m","type":"camera","url":"https://livecam.myler.am/memfs/8d9130e4-e8d0-4114-ba84-ac85c6932b49.m3u8","enabled":false},{"id":1166,"name":"View of the slopes from Velvet - 2100m","type":"camera","url":"https://livecam.myler.am/memfs/92779c57-cd18-4414-b6ab-bb8e654849bd.m3u8","enabled":true},{"id":1167,"name":"Upper station Nare's Express - 2400m","type":"camera","url":"https://livecam.myler.am/memfs/693deb3d-94b1-4270-b7ae-6e4a918e0df2.m3u8","enabled":true},{"id":1168,"name":"Bottom station Nare's Express - 2000m","type":"camera","url":"https://livecam.myler.am/memfs/e6da4394-e92a-4270-bce7-b7829e661e32.m3u8","enabled":true},{"id":1169,"name":null,"type":"youtube","url":"https://www.youtube.com/watch?v=SSuRK18G7c0","enabled":true},{"id":1170,"name":null,"type":"youtube","url":"https://www.youtube.com/watch?v=opn1ZWXKcdU","enabled":true},{"id":1171,"name":null,"type":"youtube","url":"https://www.youtube.com/
-
-== https://www.myler.am/cms/api/cameras?populate=* FAIL HTTP Error 404: Not Found Date: Wed, 30 Dec 2026 23:46:49 GMT
-Content-Type: application/json; charset=utf-8
-Content-Length: 94
-Connection: close
-content-security-policy: connect-src 'self' https: wss:;img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;default-src 'self';base-uri 'self';font-src 'self' http
-
-== https://www.myler.am/cms/api/live-cameras?populate=* FAIL HTTP Error 404: Not Found Date: Wed, 30 Dec 2026 23:46:49 GMT
-Content-Type: application/json; charset=utf-8
-Content-Length: 94
-Connection: close
-content-security-policy: connect-src 'self' https: wss:;img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;default-src 'self';base-uri 'self';font-src 'self' http
-
-== https://www.myler.am/cms/api/webcams-page?populate=* FAIL HTTP Error 404: Not Found Date: Wed, 30 Dec 2026 23:46:50 GMT
-Content-Type: application/json; charset=utf-8
-Content-Length: 94
-Connection: close
-content-security-policy: connect-src 'self' https: wss:;img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;default-src 'self';base-uri 'self';font-src 'self' http
-
-== https://www.myler.am/cms/api/webcam-page?populate=* FAIL HTTP Error 404: Not Found Date: Wed, 30 Dec 2026 23:46:50 GMT
-Content-Type: application/json; charset=utf-8
-Content-Length: 94
-Connection: close
-content-security-policy: connect-src 'self' https: wss:;img-src 'self' data: blob: https:;media-src 'self' data: blob: https:;default-src 'self';base-uri 'self';font-src 'self' http
-
-== https://www.myler.am/cms/api/weather/current 200 2955 https://www.myler.am/cms/api/weather/current
-{"updatedAt":"2026-12-30T23:45:00.428Z","stations":[{"objectId":"2761","code":"gagat","name":"MYLER Gagat 2850m","date":"2026-12-31","time":"03:30:00","temperature_inside":"-4.5","temperature_outside":"-7","humidity_inside":"69","humidity_outside":"93","barometer":"716.763","wind_speed":"0","wind_speed_avg10":"0","wind_speed_avg2":"0","wind_guest10":"0","wind_direction_guest10":"201","wind_direction":"195","dew_point":"-7.77778","heat_index":"-7.22222","wind_chill":"-7.22222","thsw_index":"-8.33333","rain_rate":"0","uv":"0","solar_radiation":"0","storm_rain":"0","storm_start_date":"0000-00-00","rain_daily":"0","rain_last_15m":"0","rain_last_1h":"0","rain_last_24h":"0","et_daily":"0.0254","barometric_pressure_abs":"537.616","altimeter_setting":"537.616"},{"objectId":"2818","code":"sar_tegh","name":"MYLER Sar Tegh 2400m","date":"2026-12-31","time":"03:30:00","temperature_inside":"-1.83333","temperature_outside":"-4.61111","humidity_inside":"68","humidity_outside":"94","barometer":"753.336","wind_speed":"0","wind_speed_avg10":"0","wind_speed_avg2":"0","wind_guest10":"0","wind_direction_guest10":"66","wind_direction":"61","dew_point":"-5.55556","heat_index":"-4.44444","wind_chill":"-4.44444","thsw_index":"-5.55556","rain_rate":"0","uv":"0","solar_radiation":"0","storm_rain":"0","storm_start_date":"0000-00-00","rain_daily":"0.2","rain_last_15m":"0","rain_last_1h":"0","rain_last_24h":"0.2","et_daily":"0.1524","barometric_pressure_abs":"565.048","altimeter_setting":"565.048"},{"obje
-
-== https://liftstate.myler.tech/api/v1/lifts 200 420 https://liftstate.myler.tech/api/v1/lifts
-[{"id":"lift-angeline-1","name":"Angeline 1","state":"open","timestamp":"2026-12-19T04:47:42.190491Z"},{"id":"lift-angeline-2","name":"Angeline 2","state":"open","timestamp":"2026-12-19T04:47:42.190491Z"},{"id":"lift-magic-carpet","name":"Magic Carpet","state":"open","timestamp":"2026-12-20T05:42:30.297248Z"},{"id":"lift-nares-express","name":"Nare's Express","state":"open","timestamp":"2026-12-12T04:58:45.605267Z"}]
-
-== https://api.open-meteo.com/v1/forecast?latitude=40.51&longitude=44.46&elevation=2400&hourly=snowfall&forecast_days=1 200 832 https://api.open-meteo.com/v1/forecast?latitude=40.51&longitude=44.46&elevation=2400&hourly=snowfall&forecast_days=1
-{"latitude":40.518448,"longitude":44.51842,"generationtime_ms":0.041484832763671875,"utc_offset_seconds":0,"timezone":"GMT","timezone_abbreviation":"GMT","elevation":2400.0,"hourly_units":{"time":"iso
-
-== https://yandex.com/robots.txt 200 21141 https://yandex.com/robots.txt
-# yandex.c
-
-== https://yandex.com/weather/en?lat=40.51&lon=44.46 200 1182310 https://yandex.com/weather/en?lat=40.51&lon=44.46
-<!DOCTYPE html><html class="__className_cf1637 __variable_cf1637" data-scroll-behavior="smooth" data-theme="system" lang="en" dir="ltr"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"/><link rel="preload" as="image"
-False []
-
-== https://api.telegram.org/ 200 25026 https://core.telegram.org/bots
-<!DOCTYPE html>
-<html class="" data-theme="light">
-None /usr/bin/google-chrome /usr/local/bin/node
+3 View of the slopes from Velvet - 2100m True mjpeg,3200,1800 
+4 Upper station Nare's Express - 2400m True mjpeg,3200,1800 
+5 Bottom station Nare's Express - 2000m True mjpeg,2688,1520 
+['Disallow: /pogoda/0', 'Disallow: /weather/*', 'Disallow: /weather*', 'Disallow: /pogoda/*', 'Clean-Param: appsearch_header /pogoda', 'Disallow: /pogoda/0', 'Disallow: /weather/*', 'Disallow: /weather*', 'Disallow: /pogoda/*', 'Disallow: /weather/*', 'Disallow: /weather*', 'Disallow: /pogoda/*', 'Disallow: /weather/*', 'Disallow: /weather*', 'Disallow: /pogoda/*', 'Clean-param: z&ll&mapTypeRoute&slug&uuid&app&is_user_location&app_with_layers&app_soyuz&from&dateRoute&clid&via&city&amp&topic&lat&lon&lang&le_Lightning&from&utm_source&utm_campaign&utm_medium&utm_content&utm_term /pogoda/', 'Clean-param: z&ll&mapTypeRoute&slug&uuid&app&is_user_location&app_with_layers&app_soyuz&from&dateRoute&clid&via&city&amp&topic&lat&lon&lang&le_Lightning&from&utm_source&utm_campaign&utm_medium&utm_content&utm_term /weather/', 'Clean-param: from_pumpkin&le_WindParticles&nowcast&yw_preset&gen_time&for_date&morda_geolocation&retpath&acc_maps&le_TemperatureBalloons&request&le_Borders&elmt&may&source&ids&june&july&referrer&PAGEN_1&from_render_fallback&preset&to&august&appsearch_ys&region&tm&banner-test-tags /pogoda/', 'Clean-param: stat-id&format-type&actual-format&april&test-tag&adgroup&campaign_id&c&nowcast_header&detailsType&utm_from&bar_exp&march&november&bounds&game&text&city_id&february&september&january&no_turbo&october&ref&december&weather_url&build&lp_source&tab&geoid&cameras&day&thndr_onbrd /pogoda/', 'Clean-param: format-type&actual-format&april&test-tag&adgroup&campaign_id&c&nowcast_header&detailsType&utm_from&bar_exp&march&november&bounds&game&text&city_id&february&september&january&no_turbo&october&ref&december&weather_url&build&lp_source&tab&geoid&cameras&day&thndr_onbrd /hava/', 'Clean-param: from_pumpkin&le_WindParticles&nowcast&yw_preset&gen_time&for_date&morda_geolocation&retpath&acc_maps&le_TemperatureBalloons&request&le_Borders&elmt&may&source&ids&june&july&referrer&PAGEN_1&from_render_fallback&preset&to&august&appsearch_ys&region&tm&banner-test-tags&stat-id /weather/', 'Clean-param: format-type&actual-format&april&test-tag&adgroup&campaign_id&c&nowcast_header&detailsType&utm_from&bar_exp&march&november&bounds&game&text&city_id&february&september&january&no_turbo&october&ref&december&weather_url&build&lp_source&tab&geoid&cameras&day&thndr_onbrd /weather/']
+y 1176841
+n 681720
