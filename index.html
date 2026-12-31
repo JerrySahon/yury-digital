@@ -19,195 +19,116 @@
   <meta name="twitter:image" content="https://yury.digital/og/yury.jpg">
   <meta name="twitter:image:alt" content="Yury at the helm of a sailboat at sunset">
   <meta name="theme-color" content="#e6e5d9">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="audit.css?v=operations2">
-  <script src="audit.js?v=operations" defer></script>
+  <link rel="preload" href="CV/fonts/geist-regular-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <script src="/lead.js" defer></script>
+  <script src="home.js" defer></script>
 </head>
 <body id="top">
   <header class="topbar">
     <div class="wrap">
-      <a class="wordmark" href="#top">yury.digital<span>.</span></a>
+      <a class="wordmark" href="#top">yury.digital</a>
       <nav aria-label="Main navigation">
-        <a href="#work">AI work</a>
-        <a href="#bundles">Bundles</a>
+        <a href="#work">Work</a>
         <a href="/CV-threads/">CV</a>
-        <a class="header-audit" href="#audit" data-audit-topic="Free AI audit">Free AI audit</a>
+        <a href="#audit">Free audit</a>
       </nav>
     </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="offer-title">
       <div class="wrap hero-inner">
-        <div class="identity">
-          <div class="identity-top">
-            <img class="portrait" src="img/workbench-portrait.webp" width="420" height="500" alt="Yury Sakhonchyk at the helm of a sailboat" fetchpriority="high">
-            <div>
-              <p class="eyebrow identity-label">AI product builder · Yerevan</p>
-              <p id="name">Yury Sakhonchyk<span>.</span></p>
-            </div>
-          </div>
-          <h1 class="thesis" id="offer-title">Spend less time retyping <em>orders and quotes.</em></h1>
-          <p class="bio">I build AI workflows that turn emails, PDFs and forms into drafts your team can check in the tools they already use.</p>
-          <p class="audit-promise"><strong>Free 20-minute AI audit.</strong> Bring one example and I’ll suggest what to automate, what to keep under human review, and how to test it.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#audit" data-audit-topic="Free AI audit">Request a free AI audit <span aria-hidden="true">↗</span></a>
-            <a class="button" href="#examples">See an example <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="availability">Available for projects and consulting · Можно писать по-русски</p>
-        </div>
-        <div class="shelf" aria-labelledby="shelf-title">
-          <div class="shelf-title"><h2 id="shelf-title">What I’ve built</h2></div>
-          <div class="cards">
-            <a class="project-card" href="#padel">
-              <span class="card-image"><img src="padel-club-os/assets/club-tv.webp" width="1000" height="760" alt=""></span>
-              <span class="card-label"><strong>Padel Club OS</strong><small>Live at Padel Battle</small><span aria-hidden="true">↘</span></span>
-            </a>
-            <a class="project-card" href="#pearch">
-              <span class="card-image"><img src="img/workbench-pearch.webp" width="720" height="450" alt=""></span>
-              <span class="card-label"><strong>Pearch.AI</strong><small>AI search and benchmarking</small><span aria-hidden="true">↘</span></span>
-            </a>
-            <a class="project-card em-card" href="#emozu">
-              <span class="card-image"><img src="img/workbench-emozu.webp" width="429" height="379" alt=""></span>
-              <span class="card-label"><strong>Emozu</strong><small>Wearable research</small><span aria-hidden="true">↘</span></span>
-            </a>
-          </div>
+        <img class="portrait" src="img/workbench-portrait.webp" width="420" height="500" alt="Yury Sakhonchyk at the helm of a sailboat" fetchpriority="high">
+        <p class="who"><strong>Yury Sakhonchyk</strong><span>AI product builder, Yerevan</span></p>
+        <div class="pitch">
+          <h1 id="offer-title">I help teams stop retyping orders and quotes</h1>
+          <p class="lead">I build AI workflows that turn emails, PDFs and forms into drafts your team can check in the tools they already use.</p>
+          <a class="button" href="#audit">Get a free 20-minute AI audit</a>
+          <p class="note">Available for projects and consulting. <span lang="ru">Можно писать по-русски</span></p>
         </div>
       </div>
     </section>
 
-    <section class="examples" id="examples" aria-labelledby="examples-title">
+    <section class="work" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <div class="examples-heading">
-          <h2 id="examples-title">What would you like to stop retyping?</h2>
-          <p>Three examples we can use in an audit</p>
-        </div>
-        <ul class="example-grid">
-          <li id="orders"><h3>Orders from email</h3><p>Match items and quantities to your catalogue, flag unclear lines and give your team a draft order to review.</p><a class="source-link" href="#audit" data-audit-topic="Free AI audit" data-audit-example="Orders from email">Review this workflow ↗</a></li>
-          <li id="quotes"><h3>Quote requests from PDFs</h3><p>Pull the specs into one request, show what’s missing and pass it to the person who owns pricing.</p><a class="source-link" href="#audit" data-audit-topic="Free AI audit" data-audit-example="Quote requests from PDFs">Review this workflow ↗</a></li>
-          <li id="requests"><h3>Service requests from forms</h3><p>Capture the job details, suggest who should handle it and prepare a record your team can approve.</p><a class="source-link" href="#audit" data-audit-topic="Free AI audit" data-audit-example="Service requests from forms">Review this workflow ↗</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="work section" id="work" aria-labelledby="selected-work">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2 id="selected-work">What I’ve built and tested<span>.</span></h2>
-          <a class="source-link" href="https://github.com/JerrySahon/vibe-fixes">Open source on GitHub ↗</a>
-        </div>
-        <article class="feature-case" id="padel" aria-labelledby="padel-title">
-          <div class="case-summary">
-            <p class="eyebrow">Live operations · Yerevan</p>
-            <h3 id="padel-title">One schedule, several places to use it</h3>
-            <p>At Padel Battle, I built the software that connects bookings, staff tools, Telegram and club screens. When courts are free, players can see the same availability on the TV, in the bot and online.</p>
-            <p class="case-result"><strong>78 of 127</strong> group-training sign-ups in November were made by players themselves, with no staff and no promo.</p>
-            <div class="case-links">
-              <a class="button primary" href="padel-club-os/">See the Padel Club OS case <span aria-hidden="true">↗</span></a>
-              <a class="source-link" href="https://padelbattle.am/tv">Open the live club display ↗</a>
-            </div>
+        <h2 id="work-title">What I’ve built</h2>
+        <article class="feature" id="padel">
+          <img src="padel-club-os/assets/club-tv.webp" width="1000" height="760" alt="Club screen above the courts at Padel Battle, showing free court times" loading="lazy">
+          <div>
+            <h3>Padel Battle, Yerevan</h3>
+            <p class="result"><strong>78 of 127</strong> group-training sign-ups in November were made by players themselves, with no staff and no promo</p>
+            <p>I built the software that connects the club’s bookings, staff tools, Telegram bot and screens.</p>
+            <a href="padel-club-os/">See the Padel Club OS case</a>
           </div>
-          <figure class="mac">
-            <div class="mac-bezel">
-              <div class="crt">
-                <div class="crt-title"><span>PADEL BATTLE, YEREVAN</span><span>LIVE PILOT</span></div>
-                <img src="padel-club-os/assets/tv-free.webp" width="1400" height="788" alt="Padel Battle club display showing booked and open slots on six courts" loading="lazy">
-              </div>
-            </div>
-            <figcaption class="mac-caption">Open court slots from the club’s schedule</figcaption>
-          </figure>
         </article>
-        <div class="case-grid">
-          <article class="case" id="pearch">
-            <img class="paper-image" src="img/paper.jpg" width="700" height="466" alt="First page of the AI recruitment sourcing preprint showing Yury Sakhonchyk as a co-author" loading="lazy">
-            <div class="case-copy" id="bench">
-              <p class="eyebrow">Pearch.AI co-founder · arXiv co-author</p>
-              <h3>How I test AI quality</h3>
-              <p>At Pearch, I co-authored a study that used expert recruiters’ judgments to compare four sourcing tools. Pearch ranked first by Elo in that study. I use the same starting point for a pilot: agree on what a good result looks like, then test it on examples.</p>
-              <ul class="credentials" aria-label="Pearch.AI company track record">
-                <li><strong>$1M+</strong><span>raised at Pearch</span></li>
-                <li><strong>200+</strong><span>B2B customers</span></li>
-                <li><strong>30+</strong><span>countries</span></li>
-              </ul>
-              <div class="case-links"><a class="source-link" href="https://arxiv.org/abs/2504.02463">Read the preprint ↗</a><a class="source-link" href="https://github.com/Pearch-ai/ai-sourcing-benchmark">Code and data ↗</a></div>
-            </div>
+        <div class="pair">
+          <article id="pearch">
+            <h3>Pearch.AI, co-founder</h3>
+            <p class="result"><strong>200+ B2B customers</strong> in 30+ countries, $1M+ raised</p>
+            <p>I co-authored a study where expert recruiters compared four AI sourcing tools. Pearch ranked first in that study.</p>
+            <a href="https://arxiv.org/abs/2504.02463">Read the study on arXiv</a>
           </article>
-          <article class="case" id="emozu">
-            <img class="emozu-image" src="img/workbench-emozu.webp" width="429" height="379" alt="Emozu wearable concept with a ladybug shell" loading="lazy">
-            <div class="case-copy">
-              <p class="eyebrow">Founder · wearable research</p>
-              <h3>Emozu</h3>
-              <p>I started Emozu to explore whether wearables could help families notice early signs of overwhelm. We’re testing the research question with existing wearables and exploring what a child-friendly device could look like.</p>
-              <p class="case-result">Automated outreach to experts and investors: <strong>37 replies from 289 contacts</strong> (12.8%) and 30+ calls.</p>
-              <div class="case-links"><a class="source-link" href="https://emozu.kids/">Explore the research ↗</a></div>
-            </div>
+          <article id="emozu">
+            <h3>Emozu, founder</h3>
+            <p class="result"><strong>37 replies from 289 contacts</strong> with automated outreach to experts and investors</p>
+            <p>Research into whether wearables could help families notice early signs of overwhelm.</p>
+            <a href="https://emozu.kids/">Explore the research</a>
           </article>
         </div>
-        <div class="tools" id="prod">
-          <h3>AI tools and prototypes</h3>
-          <ul class="tool-grid">
-            <li><a href="p/frontier.html">Frontier</a><p>I built Frontier to break a task into parts and compare implementation options with links to the evidence.</p></li>
-            <li><a href="p/english.html">English Tutor</a><p>A language practice prototype with exercises and feedback.</p></li>
-            <li><a href="p/synthius.html">Synthius</a><p>Product experiments on an AI memory layer built by the Synthius team.</p></li>
-            <li><a href="p/kettle.html">Kettlebell CV</a><p>Early computer vision prototype for technique feedback.</p></li>
+        <p class="more"><a href="/CV-threads/">See more projects and my full CV</a></p>
+      </div>
+    </section>
+
+    <section class="audit" id="audit" aria-labelledby="audit-title">
+      <div class="wrap audit-inner" id="ct">
+        <div id="cal">
+          <h2 id="audit-title">Free 20-minute AI audit</h2>
+          <p>Bring one task your team does by hand. I’ll suggest:</p>
+          <ul>
+            <li>what to automate</li>
+            <li>what to keep under human review</li>
+            <li>how to test it</li>
           </ul>
+          <p class="reply">If I emailed you this link, you can also reply in that thread.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="bundles section" id="bundles" aria-labelledby="bundles-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2 id="bundles-title">Ways to work together<span>.</span></h2>
-          <p>Start with the free audit. If there’s a fit, I’ll quote the next step once we agree on the scope.</p>
-        </div>
-        <div class="bundle-grid">
-          <article class="bundle">
-            <p class="eyebrow">For teams that will build it</p>
-            <h3>Solution Blueprint</h3>
-            <p>You send the task. I prepare the design and walk you through the tools, build steps and test criteria. You get a written brief your team or LLM can use to build it.</p>
-            <a class="source-link" href="#audit" data-audit-topic="Solution Blueprint">Discuss a Blueprint ↗</a>
-          </article>
-          <article class="bundle">
-            <p class="eyebrow">For teams learning a workflow</p>
-            <h3>Team Workshop</h3>
-            <p>A hands-on session built around your process. Your team leaves with a setup it has tried and instructions it can reuse.</p>
-            <a class="source-link" href="#audit" data-audit-topic="Team Workshop">Discuss a workshop ↗</a>
-          </article>
-          <article class="bundle">
-            <p class="eyebrow">For teams that need it built</p>
-            <h3>Done-for-you Integration</h3>
-            <p>I build one agreed workflow, test it on real examples with your team, and hand it over with instructions for review and exceptions.</p>
-            <a class="source-link" href="#audit" data-audit-topic="Done-for-you Integration">Discuss an integration ↗</a>
-          </article>
-        </div>
-        <div class="bundle-options">
-          <div><a class="source-link" href="#audit" data-audit-topic="Implementation Support">Implementation Support ↗</a><p>Get reviews and troubleshooting as your team builds.</p></div>
-          <div><a class="source-link" href="#audit" data-audit-topic="Build Together">Build Together ↗</a><p>Have a clear buyer and a way to reach them? Let’s talk about what to build.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact section" id="audit" aria-labelledby="audit-request-title">
-      <div class="wrap contact-inner" id="ct">
-        <div>
-          <p class="eyebrow" id="cal"><a href="https://t.me/jerry_sahon?text=Hi%20Yury%2C%20I%E2%80%99d%20like%20a%20free%20AI%20audit." target="_blank" rel="noopener noreferrer">Talk to Yury</a></p>
-          <h2 id="audit-request-title" tabindex="-1">Request a free AI audit</h2>
-          <p id="audit-request-copy">Tell me what comes in and what your team does with it today. A couple of sentences is enough. If I emailed you this link, you can also reply in that thread.</p>
-        </div>
-        <div class="intake">
-          <div id="audit-intake" hidden>
-            <label for="audit-workflow">What workflow should we look at?</label>
-            <textarea id="audit-workflow" rows="3" maxlength="500" class="ym-hide-content" aria-describedby="audit-note" placeholder="For example, we copy emailed orders into our CRM."></textarea>
+        <div class="card">
+          <form id="lead-form" novalidate hidden>
+            <div class="field">
+              <label for="lead-contact">Email, phone or Telegram</label>
+              <p class="error" id="lead-contact-error" hidden>Enter an email, phone number or Telegram name so I can reply</p>
+              <input id="lead-contact" name="contact" type="text" maxlength="200" autocomplete="email" autocapitalize="off" spellcheck="false" required class="ym-hide-content" aria-describedby="lead-contact-error">
+            </div>
+            <div class="field">
+              <label for="lead-message">What would you like to automate?</label>
+              <p class="hint" id="lead-message-hint">For example, we copy emailed orders into our CRM</p>
+              <p class="error" id="lead-message-error" hidden>Describe the task in a few words</p>
+              <textarea id="lead-message" name="message" rows="4" maxlength="1000" required class="ym-hide-content" aria-describedby="lead-message-hint lead-message-error"></textarea>
+            </div>
+            <div class="failed" id="lead-failed" role="alert" tabindex="-1" hidden>
+              <p><strong>Your request didn’t send.</strong> Your text is still here. Try again, or send it to me in Telegram.</p>
+              <a id="lead-telegram" href="https://t.me/jerry_sahon" target="_blank" rel="noopener noreferrer">Open it in Telegram</a>
+            </div>
+            <button class="button" type="submit">Request my free audit</button>
+          </form>
+          <div class="done" id="lead-done" tabindex="-1" hidden>
+            <h3>Your request is in</h3>
+            <p>I’ll reply to <strong class="ym-hide-content" id="lead-done-contact"></strong></p>
+            <button class="link" id="lead-edit" type="button">Wrong contact? Correct it and send again</button>
           </div>
-          <a class="button primary" id="audit-telegram" href="https://t.me/jerry_sahon?text=Hi%20Yury%2C%20I%E2%80%99d%20like%20a%20free%20AI%20audit." target="_blank" rel="noopener noreferrer">Open Telegram draft <span aria-hidden="true">↗</span></a>
-          <p id="audit-note">Review and send your draft in Telegram. You can also <a href="https://www.linkedin.com/in/yu-ry">message me on LinkedIn</a>.</p>
+          <noscript><p>This form needs JavaScript. <a href="https://t.me/jerry_sahon">Write to me in Telegram</a> or <a href="https://www.linkedin.com/in/yu-ry">on LinkedIn</a>.</p></noscript>
         </div>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>Yury Sakhonchyk · <a href="/CV-threads/">CV</a></span><a href="#top">Back to top ↑</a></footer>
+  <footer class="wrap footer">
+    <span>Yury Sakhonchyk</span>
+    <nav aria-label="Contacts and profiles">
+      <a href="https://t.me/jerry_sahon">Telegram</a>
+      <a href="https://www.linkedin.com/in/yu-ry">LinkedIn</a>
+      <a href="https://github.com/JerrySahon/vibe-fixes">GitHub</a>
+      <a href="/CV-threads/">CV</a>
+    </nav>
+  </footer>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
