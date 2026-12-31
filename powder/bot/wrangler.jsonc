@@ -1,0 +1,8 @@
+{
+  "name": "powder-myler-bot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "kv_namespaces": [{ "binding": "DB", "id": "powder-myler-bot" }],
+  "triggers": { "crons": ["*/2 * * * *"] }
+}

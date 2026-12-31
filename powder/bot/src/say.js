@@ -8,7 +8,7 @@ export const W = {
     feel: { blown: 'сдует ветром', dry: 'сухой', dense: 'плотный', wet: 'тает' }, best: (d, p) => `Ближе всего ${d}, шанс ${p}%`, say: (w, k) => `${w} ${k}`, noData: 'Прогноз сейчас недоступен' },
   hy: { cm: 'սմ', near: ['Այսօր', 'Վաղը'], on: ['Կիրակի', 'Երկուշաբթի', 'Երեքշաբթի', 'Չորեքշաբթի', 'Հինգշաբթի', 'Ուրբաթ', 'Շաբաթ'], wd: ['կիր', 'երկ', 'երք', 'չրք', 'հնգ', 'ուրբ', 'շբթ'],
     mon: ['հունվարի', 'փետրվարի', 'մարտի', 'ապրիլի', 'մայիսի', 'հունիսի', 'հուլիսի', 'օգոստոսի', 'սեպտեմբերի', 'հոկտեմբերի', 'նոյեմբերի', 'դեկտեմբերի'], date: (n, m) => `${m} ${n}`,
-    kind: { powder: 'փաուդեր', snow: 'ձյուն', wet: 'թաց ձյուն', none: 'ձյուն չկա' }, dear: 'ցավդ տանեմ', none: 'Ձյուն դեռ չկա', maybe: p => `հավանականությունը՝ ${p}%`, by9: 'մինչև 9:00', chance: p => `հավանականությունը՝ ${p}%`,
+    kind: { powder: 'փաուդեր', snow: 'ձյուն', wet: 'թաց ձյուն', none: 'ձյուն չկա' }, dear: 'ցավդ տանեմ', none: 'Ձյուն դեռ չկա', maybe: p => `շանսը՝ ${p}%`, by9: 'մինչև 9:00', chance: p => `շանսը՝ ${p}%`,
     feel: { blown: 'քամին կքշի', dry: 'չոր', dense: 'խիտ', wet: 'հալվում է' }, best: (d, p) => `Ամենամոտը՝ ${d}, ${p}%`, say: (w, k) => `${w} ${k}`, noData: 'Կանխատեսումն այժմ հասանելի չէ' },
   en: { cm: 'cm', near: ['today', 'tomorrow'], on: ['on Sunday', 'on Monday', 'on Tuesday', 'on Wednesday', 'on Thursday', 'on Friday', 'on Saturday'], wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     mon: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], date: (n, m) => `${m} ${n}`,

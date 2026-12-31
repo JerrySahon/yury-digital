@@ -9,9 +9,6 @@ on:
     - cron: '37 15 * * *'
     - cron: '7 16 * * *'
   workflow_dispatch:
-  push:
-    branches: [powder]
-    paths: ['powder/engine/**', '.github/workflows/powder.yml']
 permissions: {contents: write, pages: write}
 concurrency: {group: powder}
 jobs:

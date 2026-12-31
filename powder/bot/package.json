@@ -1,0 +1,8 @@
+{
+  "name": "powder-myler-bot",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "test": "node test.js" },
+  "devDependencies": { "wrangler": "^4.50.0" },
+  "cloudflare": { "bindings": { "BOT_TOKEN": { "description": "Токен бота из @BotFather" }, "DB": { "description": "Настройки подписчиков: уровень снега, время, язык" } } }
+}
