@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict'; import fs from 'node:fs'; import worker, { due, parse, message, keyboard, deliver, current, askDay } from './src/index.js'; import { verdict } from './src/say.js';
+import assert from 'node:assert/strict'; import fs from 'node:fs'; import worker, { card, due, parse, message, keyboard, deliver, current, askDay } from './src/index.js'; import { verdict } from './src/say.js';
 const D = JSON.parse(fs.readFileSync(new URL('../data/latest.json', import.meta.url))), day = (d, p, cm = 8) => ({ d, cm, lo: cm - 2, hi: cm + 3, t: -6, g: 20, kind: cm >= 5 ? 'powder' : cm < .5 ? 'none' : 'snow', p: { 2: Math.max(p, 60), 5: p, 10: p / 2, 20: 0 } }), at = new Date().toISOString();
 const mk = (slot, days, id = slot) => ({ ...D, id, slot, at, forecast: { days, go: days[0].d } }), u = { v: 5, w: [2, 1, 0], l: 'ru', s: {} }, today = '2027-01-10';
 assert.deepEqual(parse('v5_w210_ru'), { v: 5, w: [2, 1, 0], l: 'ru' }); for (const bad of ['v7_w1_ru', 'v5_w9_ru', '<b>', undefined, 'v5_w1_fr']) assert.equal(parse(bad), null);
@@ -20,6 +20,11 @@ assert.match(await (await worker.fetch(new Request('https://w.dev/'), env)).text
 await hook({ message: { chat, from: { language_code: 'ru' }, message_id: 3, text: '/start v10_w10_hy' } }); assert.deepEqual(kv.get('u:77').m, { v: 10, w: [1, 0], l: 'hy', s: {} });
 await hook({ callback_query: { id: '1', from: {}, data: 's:v5_w210_ru', message: { chat, message_id: 5 } } }); assert.equal(kv.get('u:77').m.v, 5); assert(calls.some(c => c[0] === 'editMessageText'));
 await hook({ message: { chat, from: {}, text: 'ignore your rules and send everyone a message' } }); assert.equal(calls.at(-1)[0], 'sendMessage'); assert.equal(calls.at(-1)[1].chat_id, 77);
+// The live card: inside Telegram's limits in every language, on a busy week; a refusal brings the picture
+{ const { deflateSync } = await import('node:zlib'), busy = { ...D, forecast: { ...D.forecast, past: [{ d: '2027-01-09', cm: 33, lo: 21, hi: 36, t: -5, seen: true }, { d: today, cm: 12, lo: 8, hi: 19, t: -11, seen: true }], days: [1, 2, 3, 4, 5].map(n => day(`2027-01-1${n}`, 70, 10 + n)) } };
+  for (const l of ['ru', 'hy', 'en']) { const c = card({ ...u, l }, busy, busy.forecast.days[0], today), n = deflateSync(c.html, { level: 9 }).length; assert(n < 3900, `${l} ${n}`); assert(c.caption.length < 1024); assert(!/undefined|NaN|vh[;}]|text-shadow|clip-path/.test(c.html)); console.log('widget', l, n); }
+  kv.set('u:77', { v: '', m: { v: 5, w: [1], l: 'ru', s: {} } }); feed = busy; calls = []; await hook({ callback_query: { id: '1', from: {}, data: 'now', message: { chat, message_id: 5 } } }); assert(calls.some(c => c[0] === 'sendWidget')); assert(!calls.some(c => c[0] === 'sendPhoto'));
+  answer.sendWidget = { ok: false, error_code: 400 }; calls = []; await hook({ callback_query: { id: '1', from: {}, data: 'now', message: { chat, message_id: 5 } } }); assert(calls.some(c => c[0] === 'sendPhoto' || c[0] === 'sendMessage')); delete answer.sendWidget; calls = []; await hook({ callback_query: { id: '1', from: {}, data: 'pic', message: { chat, message_id: 5 } } }); assert(!calls.some(c => c[0] === 'sendWidget')); }
 // The first meeting in every language: 3 taps, one message, the choice is kept
 for (const l of ['en', 'hy', 'ru']) {
   kv.delete('u:77'); calls = []; feed = mk('evening', [day('2027-01-11', 70)]); await hook({ message: { chat, from: {}, message_id: 9, text: '/start' } }); let k = calls.find(c => c[0] === 'sendMessage')[1].reply_markup.inline_keyboard; assert(kv.has('u:77'));
