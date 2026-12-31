@@ -34,12 +34,12 @@ const start = async () => {
     ptr = ptr.map((x, i) => x + (aim[i] - x) * e); wave[2] += dt; yaw += ((calm ? 0 : ptr[0] * .03) - yaw) * e * .3;
     // one slow turn, then a long rest: a cosine has no jerk at either end
     if (!calm) { next -= busy ? 0 : dt; if (next < 0) { goal = 1 - goal; next = HOLD + TURN; go = 0; } go = Math.min(1, go + dt / TURN); const g = .5 - .5 * Math.cos(Math.PI * go); s = goal ? g : 1 - g; }
-    const m = k => A[k] + ((phone ? BP : B)[k] - A[k]) * s, C = A.c.map((x, i) => x + (B.c[i] - x) * s), a = m('a') + yaw, R = m('r') * (phone ? 1.15 : 1), M = mat([C[0] + Math.sin(a) * R, m('y'), C[2] + Math.cos(a) * R], C, .72, W / H, phone ? [.02 - .15 * s, -.10 + .45 * s] : [.34 - .074 * s, -.12 + .253 * s]);
+    const m = k => A[k] + ((phone ? BP : B)[k] - A[k]) * s, C = A.c.map((x, i) => x + (B.c[i] - x) * s), a = m('a') + yaw, R = m('r') * (phone ? 1.15 : 1), M = mat([C[0] + Math.sin(a) * R, m('y'), C[2] + Math.cos(a) * R], C, .72, W / H, phone ? [.02 - .15 * s, .17 + .18 * s] : [.34 - .074 * s, -.12 + .253 * s]);
     gl.uniformMatrix4fv(U.m, false, M); gl.uniform2f(U.ptr, ...ptr); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.t, t % 1000); gl.uniform1f(U.px, d * Math.max(.8, H / 900)); gl.uniform3f(U.wave, ...wave); gl.uniform3f(U.glow, ...mix());
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform1f(U.dots, 0); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0); gl.uniform1f(U.dots, 1); gl.drawArrays(gl.POINTS, 0, NX * NY);
     // a label stands on its summit and hides when it would touch the header, the edge or the text
     PEAKS.forEach(([el, p], i) => { const q = [0, 1, 3].map(k => M[k] * p[0] + M[k + 4] * p[1] + M[k + 8] * p[2] + M[k + 12]), x = (q[0] / q[2] * .5 + .5) * W, y = (.5 - q[1] / q[2] * .5) * H, w = el.offsetWidth, hd = el.offsetHeight, b = document.getElementById('say').getBoundingClientRect(), k = document.getElementById('git').getBoundingClientRect();
-      const off = z => z.width && x < z.right + 14 && x + w > z.left - 14 && y > z.top - 10 && y - hd < z.bottom + 10, show = q[2] > 0 && x > 12 && x + w < W - 12 && y - hd > 66 && !off(b) && !off(k) && (i ? s > .55 : true); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translateY(-100%)`; el.style.opacity = show ? 1 : 0; el.style.visibility = show ? 'visible' : 'hidden'; });
+      const off = z => z.width && x < z.right + 14 && x + w > z.left - 14 && y > z.top - 10 && y - hd < z.bottom + 10, show = q[2] > 0 && x > 12 && x + w < W - 12 && y - hd > (W < H ? 50 : 66) && !off(b) && !off(k) && (i ? s > .55 : true); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translateY(-100%)`; el.style.opacity = show ? 1 : 0; el.style.visibility = show ? 'visible' : 'hidden'; });
   };
   let queued = false, odd = false; const once = () => { if (calm && !queued) { queued = true; requestAnimationFrame(n => { queued = false; draw(n); }); } }, loop = n => { if (!seen) return; odd = !odd; if (scrollY < H * 1.1 && (W > H || odd)) draw(n); requestAnimationFrame(loop); };
   const spot = e => [e.clientX / W * 2 - 1, 1 - e.clientY / H * 2]; let idle;
@@ -51,7 +51,6 @@ const start = async () => {
 };
 if (gl) start().catch(e => console.log('background', e.message));
 
-for (const x of document.querySelectorAll('.best li')) x.addEventListener('pointermove', e => { const b = x.getBoundingClientRect(); x.style.setProperty('--gx', e.clientX - b.left + 'px'); x.style.setProperty('--gy', e.clientY - b.top + 'px'); }, { passive: true });
 
 // commits since October: who gets it, gets it
 const git = document.getElementById('git'), days = await fetch('/commits.json?v=2').then(r => r.json()).catch(() => []);

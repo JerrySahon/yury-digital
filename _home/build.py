@@ -96,7 +96,7 @@ def page(t):
 <section class="wrap"><details class="prev"><summary><h2>{t['ex']}</h2></summary><div class="two">{site(t['x1'])}{site(t['x2'], f'<p class="ua"><svg viewBox="0 0 24 24" aria-hidden="true">{ua}</svg>{t["ua"]}</p>')}</div></details></section>
 </main>
 <footer class="wrap end"><p class="big">{t['end']}</p><p class="acts"><a class="tg" href="{u(CALL)}">{t['call']}</a><a class="ln" href="https://t.me/jerry_sahon">{svg('telegram')}{t['tg']}</a></p>{soc('soc')}<p class="small"><a href="/CV/">CV</a><a href="/audit/">{t['audit']}</a></p></footer>
-<script type="module" src="/home.js?v=11"></script>
+<script type="module" src="/home.js?v=12"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "8c48b7a0a3a44b38b9c355faa1990082"}}'></script>
 </body>
 </html>
