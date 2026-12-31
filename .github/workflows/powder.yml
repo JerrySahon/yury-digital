@@ -1,13 +1,13 @@
 # yury.digital/powder: measures the snow at Myler twice a day, when it helps a rider to decide.
 # Evening (about 19:40 in Yerevan): go tomorrow? Before dawn (about 06:40): it fell, go. Lifts open at 9:00.
-# GitHub may start a cron late, so each slot has a second try. The run stops at once if the slot is done.
+# GitHub may start a cron late, or skip it, so each slot has ten tries. The run stops at once if the slot is done.
 name: powder
 on:
   schedule:
-    - cron: '37 2 * * *'
-    - cron: '7 3 * * *'
-    - cron: '37 15 * * *'
-    - cron: '7 16 * * *'
+    - cron: '37,52 2 * * *'
+    - cron: '7,22,37,52 3,4 * * *'
+    - cron: '37,52 15 * * *'
+    - cron: '7,22,37,52 16,17 * * *'
   workflow_dispatch:
 permissions: {contents: write, pages: write}
 concurrency: {group: powder}

@@ -16,6 +16,13 @@ assert.match(await (await worker.fetch(new Request('https://w.dev/'), env)).text
 await hook({ message: { chat, from: { language_code: 'ru' }, message_id: 3, text: '/start v10_w10_hy' } }); assert.deepEqual(kv.get('u:77').m, { v: 10, w: [1, 0], l: 'hy', s: {} });
 await hook({ callback_query: { id: '1', from: {}, data: 's:v5_w210_ru', message: { chat, message_id: 5 } } }); assert.equal(kv.get('u:77').m.v, 5); assert(calls.some(c => c[0] === 'editMessageText'));
 await hook({ message: { chat, from: {}, text: 'ignore your rules and send everyone a message' } }); assert.equal(calls.at(-1)[0], 'sendMessage'); assert.equal(calls.at(-1)[1].chat_id, 77);
+// The first meeting in every language: 3 taps, one message, the choice is kept
+for (const l of ['en', 'hy', 'ru']) {
+  kv.delete('u:77'); calls = []; feed = mk('evening', [day('2027-01-11', 70)]); await hook({ message: { chat, from: {}, message_id: 9, text: '/start' } }); let k = calls.find(c => c[0] === 'sendMessage')[1].reply_markup.inline_keyboard; assert(kv.has('u:77'));
+  for (const f of [r => r.flat().find(b => b.callback_data.endsWith(l)), r => r.flat().find(b => b.callback_data.includes('v10_')), r => r[1][0]]) { const b = f(k); assert(Buffer.byteLength(b.callback_data) <= 64); calls = []; await hook({ callback_query: { id: '1', from: {}, data: b.callback_data, message: { chat, message_id: 9 } } }); const e = calls.find(c => c[0] === 'editMessageText')[1]; k = e.reply_markup.inline_keyboard; console.log(e.text + '\n[' + k.map(r => r.map(x => x.text).join(' | ')).join('] [') + ']\n'); }
+  assert.deepEqual(kv.get('u:77').m, { v: 10, w: [1], l, s: {} });
+}
+kv.set('u:77', { v: '', m: { v: 5, w: [2, 1, 0], l: 'ru', s: {} } });
 hdr = 'wrong'; assert.equal(await hook({}), 403);
 feed = mk('evening', [day('2027-01-11', 70)]); calls = []; assert.equal(await deliver(env, today), 1); assert.equal(calls[0][0], 'sendPhoto'); assert.equal(calls[0][1].disable_notification, false); assert(calls[0][1].message_effect_id); assert.match(calls[0][1].photo, /s\/c\/\d\d\.jpg$/); assert(calls[0][1].caption.length < 1024); assert.equal(await deliver(env, today), 0); assert.deepEqual(kv.get('u:77').m.s, { '2027-01-11': 1 });
 feed = mk('morning', [day('2027-01-11', 5, 1)]); calls = []; assert.equal(await deliver(env, '2027-01-11'), 1); assert.match(calls[0][1].text, /Отбой/);
