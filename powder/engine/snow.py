@@ -22,16 +22,16 @@ def med(v):
 def seen(history, base):
     """What the camera measured, day by day: how much shorter every post got since the last picture of the day before.
     history: the records, oldest first. base: the lengths of the posts on day 0. Returns {date: cm, lo, hi, posts, since, at, moves, tracks}"""
-    ok = [r for r in history if (r.get('fence') or {}).get('points') and r['fence'].get('cm') is not None]; out = {}; size = lambda p: p[1][1] - p[0][1]
+    top_of = {}; ok = [r for r in history if (r.get('fence') or {}).get('points') and r['fence'].get('cm') is not None]; out = {}; size = lambda p: p[1][1] - p[0][1]
     def grown(a, b):
         v = [(size(p) - size(q)) / n['len'] * 160 for p, q, n in zip(a['fence']['points'], b['fence']['points'], base) if p and q and n]; v = [x for x in v if -40 < x < 120]; return v if len(v) >= 6 else None
     for d in sorted({r['at'][:10] for r in ok}):
-        day = [r for r in ok if r['at'][:10] == d]; before = [r for r in ok if r['at'][:10] < d]
-        if not before or datetime.fromisoformat(day[-1]['at']) - datetime.fromisoformat(before[-1]['at']) > timedelta(hours=30): continue
+        day = [r for r in ok if r['at'][:10] == d]; before = [r for r in ok if r['at'][:10] < d]; high = next((r for r in before if before and r['id'] == top_of.get(before[-1]['at'][:10])), None); before = before[:before.index(high) + 1] if high else before      # from the fullest reading of the day before: a weak last picture must not come back as new snow
+        if not before or datetime.fromisoformat(day[-1]['at']) - datetime.fromisoformat(before[-1]['at']) > timedelta(hours=40): continue
         # snow that fell does not un-fall: it settles, and at night the posts are harder to read. So the fullest reading of the day counts, not the last one
         read = [(float(np.median(v)), r, v) for r in day if (v := grown(before[-1], r))]
         if not read: continue
-        _, top, v = max(read, key=lambda q: q[0]); day = day[:day.index(top) + 1]
+        _, top, v = max(read, key=lambda q: q[0]); day = day[:day.index(top) + 1]; top_of[d] = top['id']
         lo, mid, hi = np.percentile(v, [25, 50, 75]); chain = [before[-1]] + day; moves = [dict(at=b['at'], cm=round(float(np.median(g)))) for a, b in zip(chain, chain[1:]) if (g := grown(a, b))]
         up = sum(max(0, m['cm']) for m in moves); moves = [dict(m, cm=round(max(0, m['cm']) * max(0, float(mid)) / up) if up else 0) for m in moves]      # medians do not add up by themselves
         out[d] = dict(cm=max(0, round(float(mid))), lo=max(0, round(float(lo))), hi=max(0, round(float(hi))), posts=len(v), since=before[-1]['at'], at=day[-1]['at'], moves=moves, tracks=any((z or {}).get('grade', 0) >= 2 for r in history if r['at'][:10] == d for z in (r.get('off') or {}).values()))
@@ -41,6 +41,10 @@ def lesson(history):
     """How much more snow the camera sees than the models promise, learned from every snowy day. It starts at 1 and moves with care: one day is one vote, and so is \"the models are right\"."""
     last = {r['at'][:10]: r['check'] for r in history if (r.get('check') or {}).get('by') == 'cam'}; v = [np.log(min(3, max(.4, c['cam']['cm'] / c['model']))) for c in last.values() if c['model'] >= 2 and c['cam']['cm'] >= 2][-12:]
     return round(float(min(2.2, max(.7, np.exp(sum(v) / (len(v) + 1))))), 2), len(v)
+
+def cuts(cam):
+    """What the camera has already counted for a day must not come back as the snow of the next one: day number -> the last hour that is taken."""
+    return {(date.fromisoformat(d) - EPOCH).days + 1: datetime.fromisoformat(c['at']).timestamp() for d, c in cam.items()}
 
 def settle(plan, now, cam, stations):
     """Put the checks together. The camera decides how much fell, if something else saw the snow too: the models or the old tracks. Else the models do."""
@@ -54,7 +58,7 @@ def settle(plan, now, cam, stations):
         add = round(more * .7); plan['depth'] = max(0, plan['depth'] + add); plan['level'] = {k: max(0, v + add) if k >= d else v for k, v in plan['level'].items()}
     return dict(by='cam' if x.get('seen') else 'models', cm=x['cm'], model=x['raw'], cam=c, cold=all(s['t'] < 0 for s in stations) if stations else None)
 
-def forecast(now, get, src, k=1):
+def forecast(now, get, src, k=1, cut={}):
     """k: how much the models fall short at Myler, see lesson()."""
     try: h = get(f'https://api.open-meteo.com/v1/forecast?{PLACE}&past_days=7&hourly=snowfall,temperature_2m,wind_gusts_10m,snow_depth&models=' + ','.join(MODELS))['hourly']; src('models', True, '')
     except Exception as e: src('models', False, type(e).__name__); h = None
@@ -73,12 +77,13 @@ def forecast(now, get, src, k=1):
         if not at or len(at) < 20: continue
         if d == today: at = at + [i for i in by.get(d + 1, []) if gone(h['time'][i])]
         if d == today + 1: at = [i for i in at if not gone(h['time'][i])]
+        if d in cut: at = [i for i in at if h['time'][i] > cut[d]] or at[-1:]
         t = across('temperature_2m', at, lambda v: sum(v) / len(v)); k = fluff(t)
         m = sorted(x * k for x in (total(h[q], at) for q in keys(h, 'snowfall')) if x is not None)
         if d <= today: past.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(med(m) or 0, 1), t=None if t is None else round(t, 1)))
         if d < first or not m: continue
         k *= K; m = [x * K for x in m]
-        q = sorted(x * k for x in (total(e[c], [i for i in eby[d] if d > today + 1 or not gone(e['time'][i])]) for c in members) if x is not None) if d in eby else []
+        q = sorted(x * k for x in (total(e[c], [i for i in eby[d] if (d > today + 1 or not gone(e['time'][i])) and e['time'][i] > cut.get(d, 0)]) for c in members) if x is not None) if d in eby else []
         near = d - today <= 4; w = (.6 if near else .35) if len(q) > 9 else 1; share = lambda v, lim: sum(x >= lim for x in v) / len(v)
         p = {str(l): int(round((share(m, l) * w + (share(q, l) * (1 - w) if w < 1 else 0)) * 20) * 5) for l in LEVELS}
         mix = lambda c: float(np.percentile(m, c)) * w + (float(np.percentile(q, c)) * (1 - w) if w < 1 else 0)

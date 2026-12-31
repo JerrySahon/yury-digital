@@ -101,14 +101,14 @@ def main():
     sources = {}
     src = lambda k, ok, note='': sources.__setitem__(k, dict(ok=bool(ok), note=note))
     DATA.mkdir(exist_ok=True)
-    cams, m = cameras(id_, slot, history, src); here = resort(src); k, votes = snow.lesson(history); plan = snow.forecast(now, get, src, k)
+    cams, m = cameras(id_, slot, history, src); here = resort(src); base = fence.read(cv2.imread(str(HERE / 'fence-base.jpg'))); k, votes = snow.lesson(history); plan = snow.forecast(now, get, src, k, snow.cuts({d: c for d, c in snow.seen(history, base).items() if d < str(now.date())}))
     if not plan and not any(c['state'] != 'off' for c in cams.values()): raise SystemExit('no camera and no forecast: nothing to publish')
     prev = next((r for r in reversed(history) if r.get('fence') and r['fence'].get('cm') is not None), None); f = m['fence']
     f = f and dict(cm=f['cm'], lo=f.get('lo'), hi=f.get('hi'), posts=f['posts'], of=f['of'], drift=f.get('drift', False), points=[p and [p['top'], p['foot']] for p in f['points']])
     if f and f['cm'] is not None and prev: f.update(change=f['cm'] - prev['fence']['cm'], since=prev['at'])
     rec = dict(id=id_, slot=slot, at=now.isoformat(timespec='seconds'), cams=cams, fence=f, off=m['off'], **here)
     if plan:
-        cam = snow.seen(history + [rec], fence.read(cv2.imread(str(HERE / 'fence-base.jpg')))); rec['check'] = snow.settle(plan, now, cam, here['stations'])
+        cam = snow.seen(history + [rec], base); rec['check'] = snow.settle(plan, now, cam, here['stations'])
         if rec['check']: rec['check'].update(k=k, votes=votes); print('check', rec['check'])
         t = (now.date() - datetime(1970, 1, 1).date()).days; near = next((x for x in plan['days'] if x['n'] == t + (now.hour >= 13)), None); fell = next((x for x in plan['past'] if x['n'] == t), None)
         rec['next'] = near and {k: near[k] for k in ('d', 'cm', 'lo', 'hi', 'p')}; rec['fell'] = fell and fell['cm']; rec['depth'] = plan['depth']
