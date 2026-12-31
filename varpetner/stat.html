@@ -9,4 +9,5 @@ $('s').textContent=(bad?'Счётчик ответил не на всё, час�
 const O=d=>T['order-base'][d]+T['order-one'][d];$('d').innerHTML=days.map(d=>`<tr><td>${d}</td><td>${T.visit[d]}</td><td>${T.lead[d]}</td><td>${O(d)}</td></tr>`).join('');
 let P={};try{P=await(await fetch('cycles.json',{cache:'no-store'})).json()}catch{}$('c').innerHTML=(P.cycles||[]).map(c=>`<p><b>${c.name}</b><br>${c.text}</p>`).join('');
 let r='';for(const v of[...(P.posts||[]).map(p=>p.id||p),...VS]){const a=[];for(const e of['visit','start','lead','order-base'])a.push(await g(e+'--v-'+v));if(a.some(Boolean))r+=`<tr><td>${VN[v]||v}</td>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`;$('v').innerHTML=r||'<tr><td colspan="5">Пока никто не пришёл по меченой ссылке</td></tr>'}})()
-</script></body></html>
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8c48b7a0a3a44b38b9c355faa1990082"}'></script>
+</body></html>
