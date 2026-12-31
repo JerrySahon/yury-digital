@@ -16,3 +16,4 @@ em{font-style:normal}h1,h2,h3{letter-spacing:-.035em}
 .intake textarea{background:#090b10;border:1px solid #ffffff2b;border-radius:14px;color:var(--ink);padding:14px 16px;min-height:110px}.intake textarea::placeholder,#audit-note{color:var(--soft)}#audit-note{font-size:15px}.footer{font:400 16px/1.4 Onest,sans-serif;color:var(--soft);padding-block:28px 40px;border-top:1px solid var(--rule)}
 @media(max-width:760px){.cards,.example-grid,.tool-grid{grid-template-columns:1fr;max-width:none}.card-image{aspect-ratio:1.7}.thesis{font-size:clamp(38px,11vw,56px)}.portrait{width:92px;height:115px}.hero-actions .button{font-size:17px;padding-inline:20px}.bio,.audit-promise{font-size:17px}.card-label strong{font-size:18px}}
 .case-summary .case-links{margin-top:18px}
+.em-card img{object-fit:cover;padding:0;object-position:70% center}.case img.emozu-image{object-fit:cover;object-position:center}
