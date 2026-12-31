@@ -39,3 +39,5 @@ export function verdict(latest, today, l) {
   if (!x) { const b = days.reduce((a, b) => (b.p['2'] > a.p['2'] ? b : a)); return { title: w.none, facts: b.p['2'] ? [w.best(shortOf(b.d, l), b.p['2'])] : [], day: null }; }
   return { title: headline(x, today, l), facts: facts(x, l), day: x };
 }
+/** The snow of the 3 days to 9:00 of day d: what fell already plus the forecast. The page, the bot and the picture all use it. */
+export function window3(latest, d) { const f = latest?.forecast, m = new Map([...(f?.days ?? []), ...(f?.past ?? [])].map(x => [x.d, x.cm])); let s = 0; for (let i = 0; i < 3; i++) s += m.get(new Date(Date.parse(d) - i * DAY).toISOString().slice(0, 10)) ?? 0; return s; }

@@ -4,85 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Паудер Майлер · когда ехать кататься</title>
-<meta name="description" content="Когда на Майлере свежий снег: прогноз по 6 моделям, замеры по веб-камерам дважды в день и уведомления в Telegram.">
-<meta name="theme-color" content="#d3cfd9">
+<meta name="description" content="Сколько снега нападало на Майлере за ночь и за 3 дня. Напишу в Telegram, когда будет паудер.">
+<meta name="theme-color" content="#7d9dbd">
 <link rel="canonical" href="https://yury.digital/powder/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://yury.digital/powder/">
-<meta property="og:title" content="Когда на Майлере паудер"><meta property="og:description" content="Замеры по веб-камерам дважды в день и уведомления в Telegram">
-<meta property="og:image" content="https://yury.digital/powder/data/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Когда на Майлере паудер"><meta property="og:description" content="Сколько нападало за ночь и за 3 дня. Напишу в Telegram, когда ехать">
+<meta property="og:image" content="https://yury.digital/powder/i/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="i/icon.svg" type="image/svg+xml">
 <link rel="preload" href="f/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <a class="name" href="./" data-t="name">Паудер Майлер</a>
-  <nav aria-label="Language"><button data-l="ru">RU</button><button data-l="hy">ՀԱՅ</button><button data-l="en">EN</button></nav>
-</header>
 <main>
 <section class="hero" id="top">
-  <div class="scene" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="i/hero.jpg" src="i/hero.mp4"></video></div>
-  <canvas id="flakes" aria-hidden="true"></canvas>
-  <div class="lead">
-    <div class="verdict" aria-live="polite">
-      <h1 id="title">&nbsp;</h1>
-      <ul id="facts"></ul>
-      <p id="proof"></p>
-    </div>
-    <form class="ask" id="ask">
-      <svg class="drift" id="drift" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
-      <fieldset><legend data-t="level"></legend><div class="row four" id="levels"></div></fieldset>
-      <fieldset><legend data-t="lead"></legend><div class="row four" id="leads"></div></fieldset>
-      <a class="cta" id="cta" target="_blank" rel="noopener"></a>
-      <p class="hint" id="hint"></p>
-    </form>
+  <picture class="poster"><source media="(max-aspect-ratio:1/1)" srcset="s/t/17.webp?v=1"><img src="s/w/17.webp?v=1" alt=""></picture>
+  <canvas id="stage" aria-hidden="true"></canvas><canvas id="live" aria-hidden="true"></canvas><canvas id="air" aria-hidden="true"></canvas><canvas id="lens" aria-hidden="true"></canvas>
+  <header><a class="name" href="./" data-t="name"></a><nav aria-label="Language"><button data-l="ru">RU</button><button data-l="hy">ՀԱՅ</button><button data-l="en">EN</button></nav></header>
+  <div class="say" aria-live="polite"><h1 id="title">&nbsp;</h1><p id="night"></p><p id="trend"></p></div>
+  <div class="dock">
+    <div class="gauge"><p id="level"><b id="cm"></b><span id="mood"></span></p><button type="button" id="now" data-t="now" hidden></button></div>
+    <input type="range" id="snow" min="0" max="450" step="1"><div class="ends"><span data-t="lo"></span><span data-t="hi"></span></div>
+    <div class="acts"><a class="cta" href="#ask" data-t="want"></a><button type="button" class="ghost" id="play" data-t="play"></button></div>
   </div>
+  <div class="game" id="game" hidden><p data-t="tip"></p><div><button type="button" id="more" data-t="moreSnow"></button><button type="button" id="done" data-t="done"></button></div></div>
 </section>
 
-<section class="wrap" id="days">
-  <h2 data-t="daysH"></h2>
-  <div class="card">
-    <div class="pick" id="pick" aria-live="polite"></div>
-    <div class="bars" id="bars" role="group"></div>
-    <p class="key"><span><i class="k-powder"></i><b data-t="kPowder"></b></span><span><i class="k-snow"></i><b data-t="kSnow"></b></span><span><i class="k-range"></i><b data-t="kRange"></b></span></p>
-  </div>
-</section>
+<section class="wrap" id="nights"><h2 data-t="nightsH"></h2><p class="soft" data-t="nightsS"></p><div class="card"><div class="pick" id="pick" aria-live="polite"></div><div class="bars" id="bars" role="group"></div><p class="key soft"><span><i class="k1"></i><b data-t="kPast"></b></span><span><i class="k2"></i><b data-t="kNext"></b></span></p></div></section>
 
-<section class="wrap" id="cams">
-  <h2 data-t="camsH"></h2>
-  <p class="sub" id="camsay"></p>
-  <div class="card view">
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <div class="cmp" id="cmp"><img id="imA" alt=""><img id="imB" alt=""><svg id="posts" viewBox="0 0 1565 600" preserveAspectRatio="none" aria-hidden="true"></svg><i class="line"></i>
-      <span class="tag a" id="tagA"></span><span class="tag b" id="tagB"></span><input type="range" id="slide" min="0" max="100" value="50"></div>
-    <div class="note"><p id="finding"></p><a href="https://www.myler.am/webcams" target="_blank" rel="noopener" data-t="live"></a></div>
-  </div>
-</section>
+<section class="wrap" id="ask"><h2 data-t="askH"></h2>
+  <form class="card" id="form"><fieldset><legend data-t="lvH"></legend><div class="row" id="levels"></div></fieldset><fieldset><legend data-t="ldH"></legend><div class="row" id="leads"></div></fieldset>
+  <a class="cta" id="cta" target="_blank" rel="noopener"></a><p class="soft" id="hint"></p></form></section>
 
-<section class="wrap" id="history">
-  <h2 data-t="histH"></h2>
-  <p class="sub" data-t="histS"></p>
-  <div class="card">
-    <div class="chart" id="chart"></div>
-    <div class="log" id="log"></div>
-    <div class="note"><button id="more" type="button" data-t="more"></button><a href="data/history.json" download="myler-powder-history.json" data-t="all"></a></div>
-  </div>
-</section>
 
-<section class="wrap" id="how">
-  <h2 data-t="howH"></h2>
-  <div class="how" id="howlist"></div>
-  <h3 data-t="srcH"></h3>
-  <div class="card src" id="src"></div>
-  <p class="limits" data-t="limits"></p>
-</section>
 
-<section class="wrap last">
-  <h2 data-t="lastH"></h2>
-  <a class="cta" href="#top" data-t="lastC"></a>
+<section class="wrap" id="proof"><h2 data-t="proofH"></h2><p class="soft" id="proofsay"></p>
+  <div class="shots" id="shots" role="group"></div><div class="cmp" id="cmp"><img id="imA" alt=""><img id="imB" alt=""><i class="line"></i><span class="tag a" id="tagA"></span><span class="tag b" id="tagB"></span><input type="range" id="slide" min="0" max="100" value="50"></div>
+  <details class="card"><summary data-t="howH"></summary><ul class="claims" id="claims"></ul><div class="pair" id="field"></div><div id="how"></div><p class="soft" id="src"></p></details>
 </section>
 </main>
-<footer class="wrap"><p data-t="foot"></p><p><a href="https://yury.digital/">yury.digital</a> · <a href="https://t.me/jerry_sahon">Telegram</a> · <a href="https://yury.digital/myler/" data-t="scene"></a></p><p class="cr">© OpenStreetMap contributors · NASA SRTM · Contains modified Copernicus Sentinel data (2026) · Open-Meteo (CC BY 4.0) · MET Norway (CC BY 4.0) · myler.am</p></footer>
+<footer class="wrap soft"><p data-t="foot"></p><p><a href="https://yury.digital/">yury.digital</a> · <a href="https://t.me/jerry_sahon">Telegram</a> · <a href="https://yury.digital/myler/" data-t="scene"></a></p><p class="cr">© OpenStreetMap contributors · NASA SRTM · Contains modified Copernicus Sentinel data (2026) · Open-Meteo (CC BY 4.0) · MET Norway (CC BY 4.0) · myler.am · Terrain Tiles, Mapzen</p></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,17 +1,19 @@
 // The Telegram bot of yury.digital/powder. Cloudflare Worker, free plan. It only reads /start and its own buttons: free text is never run or stored.
-import { LEVELS, LEADS, LANGS, headline, facts, verdict, yerevan, dateOf, whenOf, range } from './say.js';
+import { LEVELS, LEADS, LANGS, headline, facts, verdict, yerevan, dateOf, whenOf, range, window3, deg } from './say.js';
 const SITE = 'https://yury.digital/powder/', DAY = 86400000, BATCH = 40;   // a free Worker may make 50 calls in one run
+const VERSION = ' 2';   // raise it to send the profile, the commands and the menu again
 const T = {
-  ru: { lv: { 2: 'снег', 5: 'паудер', 10: 'глубокий', 20: 'снегопад' }, plus: n => `${n}+ см`, ld: { 3: 'За 3 дня', 2: 'За 2 дня', 1: 'Вечером накануне', 0: 'Утром к 7:00' }, set: (u, t) => `<b>Готово, слежу за Майлером</b>\n\nНапишу, если за ночь обещают ${u.v}+ см (${t.lv[u.v]})\nКогда: ${u.w.map(w => t.ld[w].toLowerCase()).join(', ') || 'пока никогда, выбери ниже'}`, fence: 'По камере на 2400 м снега у забора прибавилось', blind: 'Камеры сейчас недоступны, это прогноз и метеостанции', look: 'Посмотреть склон', tune: 'Настроить', now: 'Что сейчас', stop: 'Не писать мне', bye: 'Больше не пишу, настройки удалил. Вернуться можно командой /start', off: (d, r) => `<b>Отбой на ${d}</b>\nПрогноз сдулся: теперь ждём ${r}`, wait: 'Прогноз сейчас недоступен, попробуй чуть позже', say: { start: 'Подписаться', now: 'Когда ехать', settings: 'Уровень снега и время', stop: 'Не писать мне' }, about: 'Пишу, когда на Майлере будет паудер. Сам выбираешь, сколько сантиметров ждать и за сколько предупредить. Замеры по веб-камерам дважды в день' },
-  hy: { lv: { 2: 'ձյուն', 5: 'փաուդեր', 10: 'խոր', 20: 'բուք' }, plus: n => `${n}+ սմ`, ld: { 3: '3 օր առաջ', 2: '2 օր առաջ', 1: 'Նախորդ երեկոյան', 0: 'Առավոտյան 7:00-ին' }, set: (u, t) => `<b>Պատրաստ է, հետևում եմ Մայլեռին</b>\n\nԿգրեմ, եթե գիշերը սպասվի ${u.v}+ սմ (${t.lv[u.v]})\nԵրբ՝ ${u.w.map(w => t.ld[w].toLowerCase()).join(', ') || 'դեռ երբեք, ընտրիր ներքևում'}`, fence: 'Տեսախցիկով երևում է, որ 2400 մ-ում, ցանկապատի մոտ ձյունն ավելացել է', blind: 'Տեսախցիկներն այժմ հասանելի չեն, սա կանխատեսում է և եղանակային կայաններ', look: 'Տեսնել լանջը', tune: 'Կարգավորել', now: 'Ինչ կա հիմա', stop: 'Այլևս չգրել', bye: 'Այլևս չեմ գրի, կարգավորումները ջնջված են։ Վերադառնալու համար՝ /start', off: (d, r) => `<b>${d}. չեղարկվում է</b>\nԿանխատեսումը թուլացել է, հիմա սպասվում է ${r}`, wait: 'Կանխատեսումն այժմ հասանելի չէ, փորձիր մի փոքր ուշ', say: { start: 'Բաժանորդագրվել', now: 'Երբ գնալ', settings: 'Ձյան մակարդակ և ժամ', stop: 'Այլևս չգրել' }, about: 'Գրում եմ, երբ Մայլեռում փաուդեր է սպասվում։ Ինքդ ես ընտրում, թե քանի սանտիմետր և որքան շուտ' },
-  en: { lv: { 2: 'snow', 5: 'powder', 10: 'deep', 20: 'storm' }, plus: n => `${n}+ cm`, ld: { 3: '3 days ahead', 2: '2 days ahead', 1: 'The evening before', 0: 'That morning by 7:00' }, set: (u, t) => `<b>Done, I am watching Myler</b>\n\nI will write if a night should bring ${u.v}+ cm (${t.lv[u.v]})\nWhen: ${u.w.map(w => t.ld[w].toLowerCase()).join(', ') || 'never yet, pick below'}`, fence: 'The camera at 2400 m shows more snow at the fence', blind: 'The cameras are down now, this is the forecast and the weather stations', look: 'See the slope', tune: 'Settings', now: 'What is it like now', stop: 'Stop writing to me', bye: 'I will not write any more and your settings are deleted. /start brings me back', off: (d, r) => `<b>${d} is off</b>\nThe forecast faded: now ${r}`, wait: 'The forecast is not available now, try a bit later', say: { start: 'Subscribe', now: 'When to go', settings: 'Snow level and time', stop: 'Stop writing to me' }, about: 'I write when powder is coming to Myler. You pick how many centimetres and how early. Measured on the webcams twice a day' },
+  ru: { three: n => `За 3 дня ${n} см`, why: 'Почему так', reason: { posts: 'камера на 2400 м: снега у забора прибавилось', models: (a, b) => `снег дают ${a} из ${b} моделей погоды`, cold: t => `мороз на всех высотах, на вершине ${t}`, met: 'но норвежский прогноз ждёт заметно меньше' }, nowIs: 'Сейчас', undo: 'Вернуть уведомления', share: 'Позвать друга', shareText: 'Пишет, когда на Майлере паудер', open: 'Открыть склон', short: 'Напишу, когда на Майлере паудер. Прогноз, камеры, снег за 3 дня', quiet: 'Прогноз за 2–3 дня приходит без звука', lv: { 2: 'снег', 5: 'паудер', 10: 'глубокий', 20: 'снегопад' }, plus: n => `${n}+ см`, ld: { 3: 'За 3 дня', 2: 'За 2 дня', 1: 'Вечером накануне', 0: 'Утром к 7:00' }, set: (u, t) => `<b>Готово, слежу за Майлером</b>\n\nНапишу, если за ночь обещают ${u.v}+ см (${t.lv[u.v]})\nКогда: ${u.w.map(w => t.ld[w].toLowerCase()).join(', ') || 'пока никогда, выбери ниже'}`, fence: 'По камере на 2400 м снега у забора прибавилось', blind: 'Камеры сейчас недоступны, это прогноз и метеостанции', look: 'Посмотреть склон', tune: 'Настроить', now: 'Что сейчас', stop: 'Не писать мне', bye: 'Больше не пишу, настройки удалил. Вернуться можно командой /start', off: (d, r) => `<b>Отбой на ${d}</b>\nПрогноз сдулся: теперь ждём ${r}`, wait: 'Прогноз сейчас недоступен, попробуй чуть позже', say: { start: 'Подписаться', now: 'Когда ехать', settings: 'Уровень снега и время', stop: 'Не писать мне' }, about: 'Пишу, когда на Майлере будет паудер. Сам выбираешь, сколько сантиметров ждать и за сколько предупредить. Замеры по веб-камерам дважды в день' },
+  hy: { three: n => `3 օրում՝ ${n} սմ`, why: 'Ինչու՞', reason: { posts: '2400 մ-ի տեսախցիկ․ ցանկապատի մոտ ձյունն ավելացել է', models: (a, b) => `ձյուն է տալիս ${b} մոդելից ${a}-ը`, cold: t => `բոլոր բարձրություններում սառնամանիք է, գագաթին՝ ${t}`, met: 'բայց նորվեգական կանխատեսումը զգալիորեն քիչ է սպասում' }, nowIs: 'Հիմա', undo: 'Վերադարձնել ծանուցումները', share: 'Կանչել ընկերոջը', shareText: 'Գրում է, երբ Մայլեռում փաուդեր է', open: 'Բացել լանջը', short: 'Կգրեմ, երբ Մայլեռում փաուդեր լինի։ Կանխատեսում, տեսախցիկներ, 3 օրվա ձյունը', quiet: '2–3 օր առաջվա կանխատեսումը գալիս է առանց ձայնի', lv: { 2: 'ձյուն', 5: 'փաուդեր', 10: 'խոր', 20: 'բուք' }, plus: n => `${n}+ սմ`, ld: { 3: '3 օր առաջ', 2: '2 օր առաջ', 1: 'Նախորդ երեկոյան', 0: 'Առավոտյան 7:00-ին' }, set: (u, t) => `<b>Պատրաստ է, հետևում եմ Մայլեռին</b>\n\nԿգրեմ, եթե գիշերը սպասվի ${u.v}+ սմ (${t.lv[u.v]})\nԵրբ՝ ${u.w.map(w => t.ld[w].toLowerCase()).join(', ') || 'դեռ երբեք, ընտրիր ներքևում'}`, fence: 'Տեսախցիկով երևում է, որ 2400 մ-ում, ցանկապատի մոտ ձյունն ավելացել է', blind: 'Տեսախցիկներն այժմ հասանելի չեն, սա կանխատեսում է և եղանակային կայաններ', look: 'Տեսնել լանջը', tune: 'Կարգավորել', now: 'Ինչ կա հիմա', stop: 'Այլևս չգրել', bye: 'Այլևս չեմ գրի, կարգավորումները ջնջված են։ Վերադառնալու համար՝ /start', off: (d, r) => `<b>${d}. չեղարկվում է</b>\nԿանխատեսումը թուլացել է, հիմա սպասվում է ${r}`, wait: 'Կանխատեսումն այժմ հասանելի չէ, փորձիր մի փոքր ուշ', say: { start: 'Բաժանորդագրվել', now: 'Երբ գնալ', settings: 'Ձյան մակարդակ և ժամ', stop: 'Այլևս չգրել' }, about: 'Գրում եմ, երբ Մայլեռում փաուդեր է սպասվում։ Ինքդ ես ընտրում, թե քանի սանտիմետր և որքան շուտ' },
+  en: { three: n => `${n} cm in 3 days`, why: 'Why so', reason: { posts: 'the camera at 2400 m shows more snow at the fence', models: (a, b) => `${a} of ${b} weather models bring snow`, cold: t => `below zero at every height, ${t} at the top`, met: 'but the Norwegian forecast expects much less' }, nowIs: 'Now', undo: 'Bring alerts back', share: 'Invite a friend', shareText: 'It writes when there is powder at Myler', open: 'Open the slope', short: 'I write when there is powder at Myler. Forecast, cameras, snow of 3 days', quiet: 'Alerts 2 to 3 days ahead come without sound', lv: { 2: 'snow', 5: 'powder', 10: 'deep', 20: 'storm' }, plus: n => `${n}+ cm`, ld: { 3: '3 days ahead', 2: '2 days ahead', 1: 'The evening before', 0: 'That morning by 7:00' }, set: (u, t) => `<b>Done, I am watching Myler</b>\n\nI will write if a night should bring ${u.v}+ cm (${t.lv[u.v]})\nWhen: ${u.w.map(w => t.ld[w].toLowerCase()).join(', ') || 'never yet, pick below'}`, fence: 'The camera at 2400 m shows more snow at the fence', blind: 'The cameras are down now, this is the forecast and the weather stations', look: 'See the slope', tune: 'Settings', now: 'What is it like now', stop: 'Stop writing to me', bye: 'I will not write any more and your settings are deleted. /start brings me back', off: (d, r) => `<b>${d} is off</b>\nThe forecast faded: now ${r}`, wait: 'The forecast is not available now, try a bit later', say: { start: 'Subscribe', now: 'When to go', settings: 'Snow level and time', stop: 'Stop writing to me' }, about: 'I write when powder is coming to Myler. You pick how many centimetres and how early. Measured on the webcams twice a day' },
 };
 const code = u => `v${u.v}_w${u.w.join('') || 'x'}_${u.l}`;
 export const parse = s => { const m = /^v(\d{1,2})_w([0-3]{1,4}|x)_(ru|hy|en)$/.exec(s ?? ''); if (!m || !LEVELS.includes(+m[1])) return null; return { v: +m[1], w: LEADS.filter(n => m[2].includes(String(n))), l: m[3] }; };
 
+const app = l => ({ url: `${SITE}?l=${l}` }), share = l => ({ text: T[l].share, url: `https://t.me/share/url?url=${encodeURIComponent('https://t.me/myler_powder_bot')}&text=${encodeURIComponent(T[l].shareText)}` });
 export function keyboard(u) {
-  const t = T[u.l], b = (on, text, next) => ({ text: (on ? '✓ ' : '') + text, callback_data: 's:' + code(next) }), flip = n => ({ ...u, w: LEADS.filter(x => (x === n) !== u.w.includes(x)) }), lead = n => b(u.w.includes(n), t.ld[n], flip(n));
-  return { inline_keyboard: [LEVELS.map(v => b(v === u.v, t.plus(v), { ...u, v })), [lead(3), lead(2)], [lead(1), lead(0)], LANGS.map(l => b(l === u.l, { ru: 'Русский', hy: 'Հայերեն', en: 'English' }[l], { ...u, l })), [{ text: t.now, callback_data: 'now' }, { text: t.stop, callback_data: 'stop' }]] };
+  const t = T[u.l], b = (on, text, next) => ({ text: (on ? '✓ ' : '') + text, callback_data: 's:' + code(next), ...(on && { style: 'primary' }) }), flip = n => ({ ...u, w: LEADS.filter(x => (x === n) !== u.w.includes(x)) }), lead = n => b(u.w.includes(n), t.ld[n], flip(n));
+  return { inline_keyboard: [LEVELS.map(v => b(v === u.v, t.plus(v), { ...u, v })), [lead(3), lead(2)], [lead(1), lead(0)], LANGS.map(l => b(l === u.l, { ru: 'Русский', hy: 'Հայերեն', en: 'English' }[l], { ...u, l })), [{ text: t.now, callback_data: 'now', style: 'success' }], [share(u.l), { text: t.stop, callback_data: 'stop', style: 'danger' }]] };
 }
 /** What a rider gets from one measurement. Evening: 1 to 3 days ahead. Morning: today. Gone after a warning: a call-off. */
 export function due(u, D, today) {
@@ -24,19 +26,26 @@ export function due(u, D, today) {
   }
   return out;
 }
+/** Why the bot thinks so, folded: one tap opens it. */
+function why(D, x, l, today) {
+  const t = T[l].reason, out = [], n = x.models?.filter(c => c >= 1).length, S = D.stations ?? [], met = D.forecast.metno?.find?.(y => y.d === x.d);
+  if (n) out.push(t.models(n, x.models.length)); if (x.d === today && S.length && S.every(s => s.t < 0)) out.push(t.cold(deg(Math.min(...S.map(s => s.t))))); if (x.d === today && D.fence?.cm >= 3) out.push(t.posts); if (met && x.cm >= 3 && met.cm < x.cm * .6) out.push(t.met);
+  return out.length ? `\n\n<blockquote expandable><b>${T[l].why}</b>\n${out.map(s => '· ' + s).join('\n')}</blockquote>` : '';
+}
 export function message(u, D, x, today) {
-  const t = T[u.l], lines = [`<b>${headline(x, today, u.l)}</b>`, facts(x, u.l).join(' · ')], up = Object.values(D.cams ?? {}).some(c => c.state !== 'off');
-  if (!up) lines.push('', t.blind); else if (D.fence?.cm >= 3) lines.push('', t.fence);
-  return { photo: `${SITE}data/cards/${x.d}-${u.l}.jpg?v=${D.id}`, caption: lines.join('\n'), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: t.look, url: `${SITE}?l=${u.l}#cams` }, { text: t.tune, callback_data: 'tune' }]] } };
+  const t = T[u.l], sum = Math.round(window3(D, x.d)), up = Object.values(D.cams ?? {}).some(c => c.state !== 'off');
+  return { photo: `${SITE}s/c/${String(Math.min(45, sum)).padStart(2, '0')}.jpg`, caption: `<b>${headline(x, today, u.l)}</b>\n${facts(x, u.l).join(' · ')}\n${t.three(sum)}${up ? '' : '\n\n' + t.blind}${why(D, x, u.l, today)}`, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: t.open, web_app: app(u.l), style: 'primary' }], [{ text: t.tune, callback_data: 'tune' }, share(u.l)]] } };
 }
 
 async function tg(env, method, body) {
   const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({}));
   return { ok: !!j.ok, code: j.error_code ?? r.status, result: j.result, wait: j.parameters?.retry_after };
 }
-async function post(env, chat_id, m) {
-  let r = await tg(env, 'sendPhoto', { chat_id, ...m });
-  if (r.code === 400) r = await tg(env, 'sendMessage', { chat_id, text: m.caption, parse_mode: 'HTML', reply_markup: m.reply_markup });   // no card for this day: the words alone
+const FIRE = '5104841245755180586';   // Telegram's own flame effect, private chats only
+async function post(env, chat_id, m, { fire = false, silent = false } = {}) {
+  const base = { chat_id, disable_notification: silent }; let r = await tg(env, 'sendPhoto', { ...base, ...m, ...(fire && { message_effect_id: FIRE }) });
+  if (r.code === 400 && fire) r = await tg(env, 'sendPhoto', { ...base, ...m });
+  if (r.code === 400) r = await tg(env, 'sendMessage', { ...base, text: m.caption, parse_mode: 'HTML', reply_markup: m.reply_markup });   // no picture for this day: the words alone
   return r;
 }
 const key = id => `u:${id}`, save = (env, id, u) => env.DB.put(key(id), '', { metadata: { v: u.v, w: u.w, l: u.l, s: u.s ?? {} } });
@@ -46,9 +55,9 @@ const secret = async env => [...new Uint8Array(await crypto.subtle.digest('SHA-2
 async function update(env, up) {
   const q = up.callback_query, m = up.message, chat = (q?.message ?? m)?.chat; if (!chat || chat.type !== 'private') return;
   const id = chat.id, old = await read(env, id), own = (q ?? m).from?.language_code?.slice(0, 2), base = old ?? { v: 5, w: [2, 1, 0], l: own === 'hy' ? 'hy' : ['ru', 'be', 'uk', 'kk'].includes(own) ? 'ru' : 'en', s: {} };
-  const settings = u => ({ text: T[u.l].set(u, T[u.l]), parse_mode: 'HTML', reply_markup: keyboard(u) });
-  const now = async u => { const D = await latest(), v = D && verdict(D, yerevan(), u.l); if (!D?.forecast) return tg(env, 'sendMessage', { chat_id: id, text: T[u.l].wait }); return v.day ? post(env, id, message(u, D, v.day, yerevan())) : tg(env, 'sendMessage', { chat_id: id, text: [`<b>${v.title}</b>`, ...v.facts].join('\n'), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: T[u.l].look, url: `${SITE}?l=${u.l}#cams` }, { text: T[u.l].tune, callback_data: 'tune' }]] } }); };
-  const stop = async () => { await env.DB.delete(key(id)); await tg(env, 'sendMessage', { chat_id: id, text: T[base.l].bye }); };
+  const settings = (u, head = '') => ({ text: head + T[u.l].set(u, T[u.l]) + (u.w.some(w => w >= 2) ? `\n\n${T[u.l].quiet}` : ''), link_preview_options: { is_disabled: true }, parse_mode: 'HTML', reply_markup: keyboard(u) });
+  const now = async u => { await tg(env, 'sendChatAction', { chat_id: id, action: 'upload_photo' }); const D = await latest(), v = D && verdict(D, yerevan(), u.l); if (!D?.forecast) return tg(env, 'sendMessage', { chat_id: id, text: T[u.l].wait }); return v.day ? post(env, id, message(u, D, v.day, yerevan()), { fire: v.day.kind === 'powder' }) : tg(env, 'sendMessage', { chat_id: id, text: [`<b>${v.title}</b>`, ...v.facts].join('\n'), parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: T[u.l].open, web_app: app(u.l), style: 'primary' }], [{ text: T[u.l].tune, callback_data: 'tune' }]] } }); };
+  const stop = async () => { await env.DB.delete(key(id)); await tg(env, 'sendMessage', { chat_id: id, text: T[base.l].bye, reply_markup: { inline_keyboard: [[{ text: T[base.l].undo, callback_data: 's:' + code(base), style: 'primary' }]] } }); };
   if (q) {
     const set = q.data?.startsWith('s:') && parse(q.data.slice(2));
     if (set) { const u = { ...set, s: old?.s ?? {} }; await Promise.all([save(env, id, u), tg(env, 'editMessageText', { chat_id: id, message_id: q.message.message_id, ...settings(u) })]); }
@@ -61,8 +70,10 @@ async function update(env, up) {
   if (cmd === '/stop') return stop();
   if (cmd === '/now') return now(base);
   const u = { ...base, ...(cmd === '/start' && parse(arg)) };   // the page sends the choice along: ?start=v5_w210_ru
-  if (cmd === '/start') await save(env, id, u);
-  return tg(env, 'sendMessage', { chat_id: id, ...settings(u) });
+  if (cmd !== '/start') return tg(env, 'sendMessage', { chat_id: id, ...settings(u) });
+  // the first answer already carries the snow of today
+  await save(env, id, u); await tg(env, 'setMessageReaction', { chat_id: id, message_id: m.message_id, reaction: [{ type: 'emoji', emoji: '🔥' }] }); const D = await latest().catch(() => null), v = D?.forecast && verdict(D, yerevan(), u.l);
+  return tg(env, 'sendMessage', { chat_id: id, ...settings(u) , text: settings(u).text + (v ? `\n\n<blockquote><b>${T[u.l].nowIs}</b>: ${v.title}. ${T[u.l].three(Math.round(window3(D, yerevan())))}</blockquote>` : '') });
 }
 
 /** Every 2 minutes: is there a new measurement? Then 40 riders a run, so that the free plan carries it. */
@@ -75,7 +86,7 @@ export async function deliver(env, today = yerevan()) {
     if (!u) continue; const id = +name.slice(2), list = due(u, D, today).slice(0, 2); if (!list.length) continue;
     const s = Object.fromEntries(Object.entries(u.s ?? {}).filter(([d]) => d >= today)); let gone = false, hit = false;
     for (const { type, x, w } of list) {
-      const t = T[u.l], r = type === 'go' ? await post(env, id, message(u, D, x, today)) : await tg(env, 'sendMessage', { chat_id: id, text: t.off(dateOf(x.d, u.l), x.cm < .5 ? '0' : range(x, u.l)), parse_mode: 'HTML' });
+      const t = T[u.l], r = type === 'go' ? await post(env, id, message(u, D, x, today), { fire: w <= 1 && x.kind === 'powder', silent: w >= 2 }) : await tg(env, 'sendMessage', { chat_id: id, text: t.off(dateOf(x.d, u.l), x.cm < .5 ? '0' : range(x, u.l)), parse_mode: 'HTML' });
       if (r.code === 403) { gone = true; break; } if (r.ok) { hit = true; n++; if (type === 'go') s[x.d] = w; else delete s[x.d]; }
     }
     if (gone) await env.DB.delete(name); else if (hit) await save(env, id, { ...u, s });
@@ -84,10 +95,12 @@ export async function deliver(env, today = yerevan()) {
 }
 async function setup(env, origin) {
   const me = await tg(env, 'getMe', {}); if (!me.ok) return 'The bot token is wrong or missing';
-  if ((await env.DB.get('hook')) !== origin + me.result.username) {
+  if ((await env.DB.get('hook')) !== origin + me.result.username + VERSION) {
     const r = await tg(env, 'setWebhook', { url: origin + '/hook', secret_token: await secret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: false }); if (!r.ok) return 'Telegram refused the webhook';
-    for (const l of LANGS) { const x = l === 'en' ? {} : { language_code: l }; await tg(env, 'setMyCommands', { commands: Object.entries(T[l].say).map(([command, description]) => ({ command, description })), ...x }); await tg(env, 'setMyDescription', { description: T[l].about, ...x }); }
-    await env.DB.put('hook', origin + me.result.username);
+    for (const l of LANGS) { const x = l === 'en' ? {} : { language_code: l }; await tg(env, 'setMyCommands', { commands: Object.entries(T[l].say).map(([command, description]) => ({ command, description })), ...x }); await tg(env, 'setMyDescription', { description: T[l].about, ...x }); await tg(env, 'setMyShortDescription', { short_description: T[l].short, ...x }); }
+    await tg(env, 'setChatMenuButton', { menu_button: { type: 'web_app', text: 'Майлер', web_app: { url: SITE } } });
+    const pic = await fetch(SITE + 'i/avatar.jpg').catch(() => null); if (pic?.ok) { const f = new FormData(); f.set('photo', JSON.stringify({ type: 'static', photo: 'attach://a' })); f.set('a', await pic.blob(), 'a.jpg'); await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setMyProfilePhoto`, { method: 'POST', body: f }).catch(() => {}); }
+    await env.DB.put('hook', origin + me.result.username + VERSION);
   }
   return `Бот @${me.result.username} работает: https://t.me/${me.result.username}`;
 }
