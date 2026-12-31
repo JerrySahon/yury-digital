@@ -7,7 +7,7 @@ SOC = [('telegram', 'Telegram', 'https://t.me/jerry_sahon'), ('linkedin', 'Linke
 svg = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{I[k]}"/></svg>'
 T = {
 'en': dict(lang='en', path='/', other=('/ru/', 'RU', 'ru', 'По-русски'), who='Yury S.', title='Yury Sakhonchyk · AI product founder: product vision, GTM, AI integration', desc='Yury Sakhonchyk (Yury S.), founder and product lead in Yerevan. Co-founded Pearch.ai, builds Emozu and Padel Club OS. Helps teams with product vision, go-to-market and AI integration.', og='I combine approaches from fields that never talk to each other and convert them into a measured result',
-  role='Founder, product lead, <span class="nb">vibe-coded</span> to the bone', h1='I take what works in one field and ship it in another', hs=['I take what works in one field and ship it in another', 'I make different worlds work together', 'I build products between industries', 'I turn unlikely ideas into products people use', 'I connect things nobody connects', 'I build new products from old industries and AI', 'I bring AI to places it hasn’t been', 'I mix fields and ship products'],
+  role='Founder, product lead, <span class="nb">vibe-coded</span> to the bone', h1='I build products between industries',
   d1='I combine approaches from fields that never talk to each other and convert them into a measured result',
   d2='Full-stack founder in the literal sense: interviews, product, code, sales and launch. From construction to tech', by='Belarusian, based in Yerevan', git=('commits', 'October to December 2026', ('Oct', 'Nov', 'Dec')), off='Off work', offt='skiing, padel, captaining sailboats, road trips', call='Let’s talk', snow='snow today',
   ara='Aragats', myl='Myler', m='m', co='Companies', prob='Problem', did='What we did', web='Website', case='See the case',
@@ -19,7 +19,7 @@ T = {
   ex='Previous experience', x1=('Engineering and construction', 'Business partner', '$5M+', 'turnover in 2022', ('Handled suppliers, permits, city officials and commissioning end to end', 'Innovation: put offline face recognition on five sites. Output went up, and pay for ghost workers stopped')), x2=('BTL agency', 'Co-founder, ex-CTO', '13 stores', 'fitted out in 4 months', ('50+ people, night shifts in several cities at once', 'Worked directly with the brand’s office in Panama and adapted global window designs to local production')),
   sk='What I do best', s=('Product vision', 'GTM', 'AI integration'), ua='Exclusive partnership with Under Armour', end='Two things that don’t fit together? Let’s bring them together', tg='Message me on Telegram', audit='AI audit'),
 'ru': dict(lang='ru', path='/ru/', other=('/', 'EN', 'en', 'In English'), who='Юрий С.', title='Юрий Сахончик · фаундер ИИ-продуктов: продукт, GTM, внедрение ИИ', desc='Юрий Сахончик, фаундер и продакт в Ереване. Сооснователь Pearch.ai, делает Emozu и Padel Club OS. Помогает командам с продуктом, выходом на рынок и внедрением ИИ.', og='Соединяю подходы из областей, которые не разговаривают друг с другом, и превращаю их в измеримый результат',
-  role='Фаундер, продакт, навайбкожен на всю голову', h1='Беру то, что работает в одной сфере, и запускаю в другой', hs=['Беру то, что работает в одной сфере, и запускаю в другой', 'Соединяю разные миры в один продукт', 'Делаю продукты на стыке отраслей', 'Превращаю неожиданные идеи в продукты, которыми пользуются', 'Соединяю то, что никто не соединяет', 'Делаю новые продукты из старых отраслей и ИИ', 'Привожу ИИ туда, где его ещё не было', 'Смешиваю сферы и выпускаю продукты'],
+  role='Фаундер, продакт, навайбкожен на всю голову', h1='Делаю продукты на стыке отраслей',
   d1='Соединяю подходы из областей, которые не разговаривают друг с другом, и превращаю их в измеримый результат',
   d2='И швец, и жнец, и на дуде игрец: интервью, продукт, код, продажи и запуск. Со стройки в технологии', by='Беларус, живу в Ереване', git=('коммитов', 'октябрь–декабрь 2026', ('окт', 'ноя', 'дек')), off='Вне работы', offt='лыжи, падел, капитаню на яхтах, роуд-трипы', call='Поговорим', snow='снег сегодня',
   ara='Арагац', myl='Майлер', m='м', co='Компании', prob='Проблема', did='Что сделали', web='Сайт', case='Посмотреть кейс',
@@ -65,7 +65,7 @@ def page(t):
 <meta name="theme-color" content="#090b10">
 <link rel="canonical" href="https://yury.digital{t['path']}"><link rel="alternate" hreflang="en" href="https://yury.digital/"><link rel="alternate" hreflang="ru" href="https://yury.digital/ru/"><link rel="alternate" hreflang="x-default" href="https://yury.digital/">
 <meta property="og:type" content="profile"><meta property="og:url" content="https://yury.digital{t['path']}"><meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['og']}">
-<meta property="og:image" content="https://yury.digital/og/home-{t['lang']}.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://yury.digital/og/home-{t['lang']}.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090b10'/%3E%3Cpath d='M5 24l8-13 4 6 3-4 7 11z' fill='%23ff9dbb'/%3E%3C/svg%3E">
 <link rel="preload" href="/f/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{LD(t)}</script>
@@ -80,7 +80,7 @@ def page(t):
   <div class="top">{soc('soc')}<a class="lng" href="{t['other'][0]}" hreflang="{t['other'][2]}" lang="{t['other'][2]}" title="{t['other'][3]}">{t['other'][1]}</a></div>
   <div class="say" id="say">
     <div class="me"><img src="/img/home/yury.webp" alt="{t['who']}" width="640" height="800"><div><b>{t['who']}<a class="in" href="{u(LI)}" aria-label="LinkedIn" title="LinkedIn">{svg('linkedin')}</a></b><p>{t['role']}</p><p class="by">{t['by']}</p></div></div>
-    <h1 id="slogan" data-v="{H.escape(json.dumps(t['hs'], ensure_ascii=False))}">{t['h1']}</h1>
+    <h1>{t['h1']}</h1>
     <p class="d">{t['d1']}</p><p>{t['d2']}</p>
     <p class="off"><b>{t['off']}:</b> {t['offt']}</p>
     <p class="acts"><a class="tg" href="{u(CALL)}">{t['call']}</a></p>
@@ -96,7 +96,7 @@ def page(t):
 <section class="wrap"><details class="prev"><summary><h2>{t['ex']}</h2></summary><div class="two">{site(t['x1'])}{site(t['x2'], f'<p class="ua"><svg viewBox="0 0 24 24" aria-hidden="true">{ua}</svg>{t["ua"]}</p>')}</div></details></section>
 </main>
 <footer class="wrap end"><p class="big">{t['end']}</p><p class="acts"><a class="tg" href="{u(CALL)}">{t['call']}</a><a class="ln" href="https://t.me/jerry_sahon">{svg('telegram')}{t['tg']}</a></p>{soc('soc')}<p class="small"><a href="/CV/">CV</a><a href="/audit/">{t['audit']}</a></p></footer>
-<script type="module" src="/home.js?v=10"></script>
+<script type="module" src="/home.js?v=11"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "8c48b7a0a3a44b38b9c355faa1990082"}}'></script>
 </body>
 </html>
