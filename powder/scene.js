@@ -1,12 +1,16 @@
 // The first screen: Nare's Express under 0 to 45 cm of snow, one path-traced frame per centimetre, a looped layer with the lift and the riders,
 // live flakes in front (WebGL).
 const N = 46, MAX = 45, V = '?v=1', LIVE = false;   // raise V when the frames change; LIVE: s/<t|w>/live.mp4 is there
+// The frames are rendered with Russian on the blade. The other languages lie over it: s/<t|w>/<en|hy>/NN.webp, made by blade2d.py. Above LAST the snow hides the writing
+const BLADE = { w: [640, 700, 290, 90], t: [140, 985, 280, 85] }, LAST = 34;
 export function scene(stage, air, live) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, g = stage.getContext('2d'); let cm = 17, dirty = true, shown = true, wind = 0, aim = 0, kind = '', F = [];
+  let lang = 'en', O = {}; const own = i => lang === 'ru' || i > LAST, has = i => F[i] && (own(i) || O[lang + kind + i]);
+  const write = async i => { const l = lang, k = kind, id = l + k + i; if (own(i) || O[id]) return; const m = new Image(); m.src = new URL(`s/${k}/${l}/${String(i).padStart(2, '0')}.webp`, import.meta.url).href; try { await m.decode(); O[id] = m; dirty = true; } catch { O[id] = new Image(); } };
   let exact = [17], base = 1, ask = () => {};
   const pick = () => { const k = innerWidth <= innerHeight ? 't' : 'w'; if (k === kind) return; kind = k; F = Array(N).fill(null); ride(k); const want = [...exact, 0, 45, 24, 12, 36], step = k === 't' ? 4 : 2; for (let s = 8; s >= step; s >>= 1) for (let i = 0; i < N; i += s) want.push(i); const list = [...new Set(want)]; let n = 0, free = 0;
     // a part of the frames is enough: the scene blends neighbours. The rest comes when the scale is touched. The exact one always comes: the blade carries the number
-    base = list.length; const go = async () => { while (n < list.length && kind === k) { const i = list[n++], m = new Image(); m.src = new URL(`s/${k}/${String(i).padStart(2, '0')}.webp${V}`, import.meta.url).href; try { await m.decode(); if (kind === k) { F[i] = m; dirty = true; } } catch {} } free++; }, run = () => { if (free) { free--; go(); } }; go(); go(); go(); ask = more => { for (const i of more) if (!list.includes(i)) list.push(i); run(); run(); run(); }; };
+    base = list.length; const go = async () => { while (n < list.length && kind === k) { const i = list[n++], m = new Image(); m.src = new URL(`s/${k}/${String(i).padStart(2, '0')}.webp${V}`, import.meta.url).href; try { await Promise.all([m.decode(), write(i)]); if (kind === k) { F[i] = m; dirty = true; } } catch {} } free++; }, run = () => { if (free) { free--; go(); } }; go(); go(); go(); ask = more => { for (const i of more) if (!list.includes(i)) list.push(i); run(); run(); run(); }; };
   // ---- the crew on the groomer and the lifts: one video of four panels (crew colour, crew alpha, lift colour, lift alpha), placed over the frame on the GPU
   const BOX = { w: { W: 1600, H: 1000, w: 496, h: 1424, crew: [904, 260, 496, 492], lift: [1024, 232, 312, 220] }, t: { W: 860, H: 1400, w: 484, h: 1476, crew: [360, 602, 484, 442], lift: [564, 504, 252, 296] } };
   const v = document.createElement('video'), lg = live.getContext('webgl', { premultipliedAlpha: true, alpha: true }); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; let lu, ready = false, fail = !lg;
@@ -20,8 +24,8 @@ export function scene(stage, air, live) {
   const size = () => { const d = Math.min(2, devicePixelRatio || 1); for (const [c, q] of [[stage, Math.min(d, 1600 / Math.max(1, stage.clientWidth))], [air, Math.min(1.5, d)], [live, Math.min(d, 1600 / Math.max(1, stage.clientWidth))]]) { const w = Math.round(c.clientWidth * q), h = Math.round(c.clientHeight * q); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } } pick(); dirty = true; };
   // a phone is narrower than the frame: keep the groomer in view and lift it over the controls
   const FX = () => kind === 't' ? .62 : .5, ZOOM = () => kind === 't' ? 1.07 : 1;
-  const cover = (m, a) => { const W = stage.width, H = stage.height, s = Math.max(W / m.width, H / m.height) * ZOOM(), w = m.width * s, h = m.height * s; g.globalAlpha = a; g.drawImage(m, (W - w) * FX(), (H - h) * .9, w, h); };
-  const paint = () => { const p = Math.min(1, cm / MAX) * (N - 1); let a = Math.floor(p), b = Math.ceil(p); while (a >= 0 && !F[a]) a--; while (b < N && !F[b]) b++; if (a < 0 && b >= N) return; if (a < 0) a = b; if (b >= N) b = a; cover(F[a], 1); if (b !== a) cover(F[b], (p - a) / (b - a)); g.globalAlpha = 1; };
+  const cover = (i, a) => { const m = F[i], o = own(i) ? null : O[lang + kind + i]; const W = stage.width, H = stage.height, s = Math.max(W / m.width, H / m.height) * ZOOM(), w = m.width * s, h = m.height * s; g.globalAlpha = a; g.drawImage(m, (W - w) * FX(), (H - h) * .9, w, h); if (o?.width) { const [x, y, q, r] = BLADE[kind]; g.drawImage(o, (W - w) * FX() + x * s, (H - h) * .9 + y * s, q * s, r * s); } };
+  const paint = () => { const p = Math.min(1, cm / MAX) * (N - 1); let a = Math.floor(p), b = Math.ceil(p); while (a >= 0 && !has(a)) a--; while (b < N && !has(b)) b++; if (a < 0 && b >= N) return; if (a < 0) a = b; if (b >= N) b = a; cover(a, 1); if (b !== a) cover(b, (p - a) / (b - a)); g.globalAlpha = 1; };
   // ---- falling snow: every flake lives on the GPU, near ones are large and out of focus
   const gl = air.getContext('webgl', { premultipliedAlpha: true, alpha: true }); let P, U, COUNT = 4200;
   if (gl) {
@@ -34,5 +38,5 @@ export function scene(stage, air, live) {
   const tilt = e => { if (e.gamma != null) aim = Math.max(-1, Math.min(1, e.gamma / 35)); }; addEventListener('deviceorientation', tilt); stage.parentElement.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = (e.clientX / innerWidth - .5) * 1.6; });
   new IntersectionObserver(([e]) => { shown = e.isIntersecting; }).observe(stage); addEventListener('resize', size); size(); let then = performance.now();
   const loop = n => { const dt = Math.min(.05, (n - then) / 1000); then = n; if (shown && !document.hidden) { if (dirty) { paint(); dirty = false; } if (!calm) flakes(dt); riding(); } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-  return { next: LIVE, loaded: () => F.filter(Boolean).length / base, need(i) { exact = [i]; ask([i]); }, all() { ask(Array.from({ length: N }, (_, i) => i)); }, at(px, py) { const f = fit(); return [f.x(px), f.y(py), kind]; }, snow(v) { if (v !== cm) { cm = v; dirty = true; } } };
+  return { next: LIVE, loaded: () => F.filter(Boolean).length / base, speak(l) { if (l === lang) return; lang = l; F.forEach((m, i) => m && write(i)); dirty = true; }, need(i) { exact = [i]; ask([i]); }, all() { ask(Array.from({ length: N }, (_, i) => i)); }, at(px, py) { const f = fit(); return [f.x(px), f.y(py), kind]; }, snow(v) { if (v !== cm) { cm = v; dirty = true; } } };
 }

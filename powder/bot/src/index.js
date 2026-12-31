@@ -42,7 +42,7 @@ function why(D, x, l, today) {
 }
 export function message(u, D, x, today) {
   const t = T[u.l], sum = Math.round(window3(D, x.d)), up = Object.values(D.cams ?? {}).some(c => c.state !== 'off');
-  return { photo: `${SITE}s/c/${String(Math.min(45, sum)).padStart(2, '0')}.jpg`, caption: `<b>${headline(x, today, u.l)}</b>\n${facts(x, u.l).join(' · ')}\n${t.three(sum)}${D.spare ? '\n\n' + t.spare : up ? '' : '\n\n' + t.blind}${why(D, x, u.l, today)}`, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: t.open, web_app: app(u.l), style: 'primary' }], [{ text: t.tune, callback_data: 'tune' }, share(u.l)]] } };
+  return { photo: `${SITE}s/c/${u.l === 'ru' ? '' : u.l + '/'}${String(Math.min(45, sum)).padStart(2, '0')}.jpg`, caption: `<b>${headline(x, today, u.l)}</b>\n${facts(x, u.l).join(' · ')}\n${t.three(sum)}${D.spare ? '\n\n' + t.spare : up ? '' : '\n\n' + t.blind}${why(D, x, u.l, today)}`, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: t.open, web_app: app(u.l), style: 'primary' }], [{ text: t.tune, callback_data: 'tune' }, share(u.l)]] } };
 }
 
 async function tg(env, method, body) {

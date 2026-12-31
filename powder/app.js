@@ -1,5 +1,5 @@
 import { W, LEVELS, LEADS, LANGS, verdict, dateOf, shortOf, whenOf, yerevan, gap, window3, deg } from './bot/src/say.js';
-import { scene } from './scene.js?v=5';
+import { scene } from './scene.js?v=6';
 const BOT = 'myler_powder_bot', DAY = 864e5, $ = id => document.getElementById(id), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
 const TEST = new URLSearchParams(location.search).has('test');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -95,7 +95,7 @@ function proof() {
   $('claims').replaceChildren(...c); const o = tr?.pct != null && H.find(x => x.id === tr.ref); $('field').replaceChildren(...(o ? [o, r].map(x => { const g = el('figure'), m = el('img'); m.src = shot(x, 'field2100'); m.alt = ''; m.loading = 'lazy'; g.append(m, el('figcaption', '', at(x))); return g; }) : []));
   $('how').replaceChildren(...t.how.map(x => el('p', '', x))); $('src').replaceChildren(t.src + ': ', ...[['myler.am', 'https://www.myler.am/webcams'], ['Open-Meteo', 'https://open-meteo.com/en/docs'], ['MET Norway', 'https://www.yr.no/en/forecast/daily-table/40.51,44.46'], ['Yandex', 'https://yandex.com/weather/en/maps/nowcast?lat=40.51&lon=44.46&z=10'], ['JSON', 'data/history.json']].flatMap(([n, u], i) => { const l = el('a', '', n); l.href = u; l.target = '_blank'; l.rel = 'noopener'; return i ? [' · ', l] : [l]; }));
 }
-function paint() { const t = T[L]; document.documentElement.lang = L; document.title = t.title; for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t]; for (const b of document.querySelectorAll('[data-l]')) b.setAttribute('aria-pressed', b.dataset.l === L); $('snow').setAttribute('aria-label', t.slide); first(); board(); ask(); nights(); proof(); show(+$('snow').value / 10); if (stage.next) pins(); }
+function paint() { const t = T[L]; stage.speak(L); document.documentElement.lang = L; document.title = t.title; for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t]; for (const b of document.querySelectorAll('[data-l]')) b.setAttribute('aria-pressed', b.dataset.l === L); $('snow').setAttribute('aria-label', t.slide); first(); board(); ask(); nights(); proof(); show(+$('snow').value / 10); if (stage.next) pins(); }
 for (const b of document.querySelectorAll('[data-l]')) b.onclick = () => { L = b.dataset.l; store.set('pw-l', L); paint(); };
 $('snow').oninput = e => { touched = true; show(e.target.value / 10); }; $('now').onclick = () => { chosen = null; nights(); to(Math.min(45, three()), 900); $('snow').focus(); }; $('slide').oninput = e => $('cmp').style.setProperty('--x', e.target.value + '%'); $('form').onsubmit = e => e.preventDefault();
 const real = {}; const CASES = {
