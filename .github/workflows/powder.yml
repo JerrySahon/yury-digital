@@ -9,6 +9,8 @@ on:
     - cron: '37,52 15 * * *'
     - cron: '7,22,37,52 16,17 * * *'
   workflow_dispatch:
+  # GitHub skipped every cron on 31.12.2026, so an always-on server pushes the branch `tick` at the right time
+  push: {branches: [tick]}
 permissions: {contents: write, pages: write}
 concurrency: {group: powder}
 jobs:
@@ -17,12 +19,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
       - name: Is this slot done?
         id: due
         run: |
           h=$(TZ=Asia/Yerevan date +%H); s=evening; [ "$h" -lt 13 ] && s=morning; [ "$h" -lt 5 ] && s=night
           id=$(TZ=Asia/Yerevan date +%F)-$s
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && grep -q "\"id\":\"$id\"" powder/data/history.json; then echo "go=no" >> $GITHUB_OUTPUT; else echo "go=yes" >> $GITHUB_OUTPUT; fi
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && grep -q "\"id\":\"$id\"" powder/data/history.json; then echo "go=no" >> $GITHUB_OUTPUT; else echo "go=yes" >> $GITHUB_OUTPUT; fi
       - if: steps.due.outputs.go == 'yes'
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
@@ -36,4 +39,4 @@ jobs:
           git add powder/data && git commit -m "Powder: $(TZ=Asia/Yerevan date '+%F %H:%M')" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
           # a push by this token does not rebuild GitHub Pages by itself
-          [ "$GITHUB_REF_NAME" = main ] && gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
