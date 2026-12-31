@@ -41,7 +41,7 @@ const start = async () => {
     PEAKS.forEach(([el, p], i) => { const q = [0, 1, 3].map(k => M[k] * p[0] + M[k + 4] * p[1] + M[k + 8] * p[2] + M[k + 12]), x = (q[0] / q[2] * .5 + .5) * W, y = (.5 - q[1] / q[2] * .5) * H, w = el.offsetWidth, hd = el.offsetHeight, b = document.getElementById('say').getBoundingClientRect(), k = document.getElementById('git').getBoundingClientRect();
       const off = z => z.width && x < z.right + 14 && x + w > z.left - 14 && y > z.top - 10 && y - hd < z.bottom + 10, show = q[2] > 0 && x > 12 && x + w < W - 12 && y - hd > 66 && !off(b) && !off(k) && (i ? s > .55 : true); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translateY(-100%)`; el.style.opacity = show ? 1 : 0; el.style.visibility = show ? 'visible' : 'hidden'; });
   };
-  let queued = false; const once = () => { if (calm && !queued) { queued = true; requestAnimationFrame(n => { queued = false; draw(n); }); } }, loop = n => { if (!seen) return; if (scrollY < H * 1.1) draw(n); requestAnimationFrame(loop); };
+  let queued = false; const once = () => { if (calm && !queued) { queued = true; requestAnimationFrame(n => { queued = false; draw(n); }); } }, odd = false, loop = n => { if (!seen) return; odd = !odd; if (scrollY < H * 1.1 && (W > H || odd)) draw(n); requestAnimationFrame(loop); };
   const spot = e => [e.clientX / W * 2 - 1, 1 - e.clientY / H * 2]; let idle;
   addEventListener('pointermove', e => { if (e.target.closest?.('.say,.git')) { own = false; return; } own = true; aim = spot(e); clearTimeout(idle); idle = setTimeout(() => { own = false; }, e.pointerType === 'mouse' ? 6000 : 1500); once(); }, { passive: true });
   document.getElementById('top').addEventListener('click', e => { if (!calm && !e.target.closest('a')) wave = [...spot(e), 0]; }); for (const [el] of PEAKS) { el.addEventListener('pointerenter', () => { busy = true; }); el.addEventListener('pointerleave', () => { busy = false; }); el.hidden = false; }
@@ -50,6 +50,8 @@ const start = async () => {
   if (/[?&]myler/.test(location.search)) { s = goal = 1; next = 1e9; } size(); draw(performance.now()); cv.classList.add('on'); if (!calm) requestAnimationFrame(loop);
 };
 if (gl) start().catch(e => console.log('background', e.message));
+
+for (const x of document.querySelectorAll('.best li')) x.addEventListener('pointermove', e => { const b = x.getBoundingClientRect(); x.style.setProperty('--gx', e.clientX - b.left + 'px'); x.style.setProperty('--gy', e.clientY - b.top + 'px'); }, { passive: true });
 
 // commits since October: who gets it, gets it
 const git = document.getElementById('git'), days = await fetch('/commits.json?v=2').then(r => r.json()).catch(() => []);

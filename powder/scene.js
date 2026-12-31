@@ -3,9 +3,10 @@
 const N = 46, MAX = 45, V = '?v=1', LIVE = false;   // raise V when the frames change; LIVE: s/<t|w>/live.mp4 is there
 export function scene(stage, air, live) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, g = stage.getContext('2d'); let cm = 17, dirty = true, shown = true, wind = 0, aim = 0, kind = '', F = [];
-  const pick = () => { const k = innerWidth <= innerHeight ? 't' : 'w'; if (k === kind) return; kind = k; F = Array(N).fill(null); ride(k); const want = [17, 0, 45, 8, 26, 35]; for (let s = 8; s; s >>= 1) for (let i = 0; i < N; i += s) want.push(i); const list = [...new Set(want)]; let n = 0;
-    // the frames near the shown one first, the rest while the page is idle
-    const go = async () => { while (n < list.length && kind === k) { const i = list[n++], m = new Image(); m.src = new URL(`s/${k}/${String(i).padStart(2, '0')}.webp${V}`, import.meta.url).href; try { await m.decode(); if (kind === k) { F[i] = m; dirty = true; } } catch {} } }; go(); go(); go(); };
+  let exact = [17], base = 1, ask = () => {};
+  const pick = () => { const k = innerWidth <= innerHeight ? 't' : 'w'; if (k === kind) return; kind = k; F = Array(N).fill(null); ride(k); const want = [...exact, 0, 45, 24, 12, 36], step = k === 't' ? 4 : 2; for (let s = 8; s >= step; s >>= 1) for (let i = 0; i < N; i += s) want.push(i); const list = [...new Set(want)]; let n = 0, free = 0;
+    // a part of the frames is enough: the scene blends neighbours. The rest comes when the scale is touched. The exact one always comes: the blade carries the number
+    base = list.length; const go = async () => { while (n < list.length && kind === k) { const i = list[n++], m = new Image(); m.src = new URL(`s/${k}/${String(i).padStart(2, '0')}.webp${V}`, import.meta.url).href; try { await m.decode(); if (kind === k) { F[i] = m; dirty = true; } } catch {} } free++; }, run = () => { if (free) { free--; go(); } }; go(); go(); go(); ask = more => { for (const i of more) if (!list.includes(i)) list.push(i); run(); run(); run(); }; };
   // ---- the crew on the groomer and the lifts: one video of four panels (crew colour, crew alpha, lift colour, lift alpha), placed over the frame on the GPU
   const BOX = { w: { W: 1600, H: 1000, w: 496, h: 1424, crew: [904, 260, 496, 492], lift: [1024, 232, 312, 220] }, t: { W: 860, H: 1400, w: 484, h: 1476, crew: [360, 602, 484, 442], lift: [564, 504, 252, 296] } };
   const v = document.createElement('video'), lg = live.getContext('webgl', { premultipliedAlpha: true, alpha: true }); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; let lu, ready = false, fail = !lg;
@@ -33,5 +34,5 @@ export function scene(stage, air, live) {
   const tilt = e => { if (e.gamma != null) aim = Math.max(-1, Math.min(1, e.gamma / 35)); }; addEventListener('deviceorientation', tilt); stage.parentElement.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = (e.clientX / innerWidth - .5) * 1.6; });
   new IntersectionObserver(([e]) => { shown = e.isIntersecting; }).observe(stage); addEventListener('resize', size); size(); let then = performance.now();
   const loop = n => { const dt = Math.min(.05, (n - then) / 1000); then = n; if (shown && !document.hidden) { if (dirty) { paint(); dirty = false; } if (!calm) flakes(dt); riding(); } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-  return { next: LIVE, loaded: () => F.filter(Boolean).length / N, at(px, py) { const f = fit(); return [f.x(px), f.y(py), kind]; }, snow(v) { if (v !== cm) { cm = v; dirty = true; } } };
+  return { next: LIVE, loaded: () => F.filter(Boolean).length / base, need(i) { exact = [i]; ask([i]); }, all() { ask(Array.from({ length: N }, (_, i) => i)); }, at(px, py) { const f = fit(); return [f.x(px), f.y(py), kind]; }, snow(v) { if (v !== cm) { cm = v; dirty = true; } } };
 }

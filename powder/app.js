@@ -1,5 +1,5 @@
 import { W, LEVELS, LEADS, LANGS, verdict, dateOf, shortOf, whenOf, yerevan, gap, window3, deg } from './bot/src/say.js';
-import { scene } from './scene.js';
+import { scene } from './scene.js?v=5';
 const BOT = 'myler_powder_bot', DAY = 864e5, $ = id => document.getElementById(id), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
 const TEST = new URLSearchParams(location.search).has('test');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -23,6 +23,7 @@ const T = {
 };
 const qs = new URLSearchParams(location.search);
 let L = LANGS.find(l => l === qs.get('l')) ?? LANGS.find(l => l === store.get('pw-l')) ?? 'en', D = null, H = [], touched = false;
+let ready = false;   // the numbers have come
 let level = LEVELS.includes(+store.get('pw-v')) ? +store.get('pw-v') : 5, leads = new Set((store.get('pw-w') ?? '210').split('').map(Number).filter(n => LEADS.includes(n)));
 const today = () => yerevan(), hour = () => new Date(Date.now() + 144e5).getUTCHours(), stage = scene($('stage'), $('air'), $('live')); let chosen = null, shotId = null, touring = false;
 /** Every day has one number: the snow of the 24 hours to 9:00. */
@@ -41,7 +42,7 @@ function tour(end) {
   const wait = performance.now(), go = () => { if (touched) return; stage.loaded() > .4 || performance.now() - wait > 3500 ? requestAnimationFrame(step) : setTimeout(go, 80); }; go();
 }
 function first() {
-  const t = T[L], v = D ? verdict(D, today(), L) : { title: W[L].noData }, p = settled(), x = p.at(-1); $('title').textContent = v.title;
+  const t = T[L], v = !ready ? { title: '\u00a0' } : D ? verdict(D, today(), L) : { title: W[L].noData }, p = settled(), x = p.at(-1); $('title').textContent = v.title;
   $('night').textContent = x ? `${t.night(x.d, Math.round(x.cm), x.d === today() && hour() < 9)}. ${t.three(Math.round(three()))}` : '';
   const ahead = (D?.forecast?.days ?? []).filter(y => x && y.d > x.d), n = ahead.find(y => y.cm >= 2 && y.p['2'] >= 40), w = n && whenOf(n.d, today(), L), wd = w && (L === 'en' ? w : w[0].toLowerCase() + w.slice(1)), big = three() >= 6; const late = D && Date.now() - Date.parse(D.at) > 20 * 36e5; $('trend').textContent = late ? t.old : !x || !ahead.length ? '' : n ? (big && gap(n.d, x.d) <= 2 ? t.trend.more : t.trend.wait)(wd, Math.round(n.cm)) : big ? t.trend.dry : t.trend.none;
 }
@@ -50,12 +51,13 @@ let tab = 0;
 const risen = () => { const can = H.filter(x => seen(x, 'c2400')), r = can.at(-1), a = can.find(x => x !== r), len = p => p[1][1] - p[0][1]; return { r, live: seen(H.at(-1), 'c2400'), of: r?.fence?.of ?? 9, up: r?.fence?.points && a?.fence?.points ? r.fence.points.filter((p, i) => p && a.fence.points[i] && len(p) < len(a.fence.points[i])).length : 0 }; };
 function board() {
   const t = T[L], x = settled().at(-1), F = [], add = (v, s) => F.push([v, s]), S = D?.stations ?? [], ahead = (D?.forecast?.days ?? []).filter(y => x && y.d > x.d), n = ahead.find(y => y.cm >= 2 && y.p['2'] >= 40); $('panel').classList.toggle('bare', !D);
+  if (!ready) for (const k of ['day', 'three', 'next', 'top', 'lifts', 'runs']) add('\u00a0', t.fact[k]);
   if (x) { add(`${Math.round(x.cm)} ${t.cm}`, t.fact.day); add(`${Math.round(three())} ${t.cm}`, t.fact.three); n ? add(`${Math.round(n.cm)} ${t.cm}`, `${t.fact.next}, ${shortOf(n.d, L).replace(' ', '\u00a0')}`) : add('0', t.fact.dry); }
   if (S.length) add(deg(S[0].t), `${t.fact.top}, ${S[0].alt}\u00a0${{ ru: 'м', hy: 'մ', en: 'm' }[L]}`); if (D?.lifts?.length) add(t.of(D.lifts.filter(q => q.open).length, D.lifts.length), t.fact.lifts); if (D?.runs) add(t.of(...D.runs), t.fact.runs);
   $('facts').replaceChildren(...F.map(([v, s]) => { const e = el('div'); e.append(el('dt', '', s), el('dd', '', v)); return e; })); $('upd').textContent = D ? t.upd(`${shortOf(D.at.slice(0, 10), L)}, ${D.at.slice(11, 16)}`) : '';
   $('tabs').replaceChildren(...t.tab.map((s, i) => { const b = el('button', '', s); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === tab); b.onclick = () => { tab = i; board(); $('tabs').children[i].focus(); }; return b; }));
   const g = $('fig'), say = s => el('p', '', s); g.replaceChildren();
-  if (tab === 0) { const day = D?.forecast?.days?.find(y => y.d === x?.d) ?? D?.forecast?.days?.[0], m = day?.models; if (!m?.length) return g.append(say(W[L].noData)); const s = [...m].sort((a, b) => a - b), k = s.length / 2, mid = s.length % 2 ? s[k | 0] : (s[k - 1] + s[k]) / 2, top = Math.max(5, Math.ceil(s.at(-1) / 5) * 5), ax = el('div', 'axis');
+  if (tab === 0) { const day = D?.forecast?.days?.find(y => y.d === x?.d) ?? D?.forecast?.days?.[0], m = day?.models; if (!m?.length) return g.append(say(ready ? W[L].noData : '\u00a0')); const s = [...m].sort((a, b) => a - b), k = s.length / 2, mid = s.length % 2 ? s[k | 0] : (s[k - 1] + s[k]) / 2, top = Math.max(5, Math.ceil(s.at(-1) / 5) * 5), ax = el('div', 'axis');
     for (const v of s) { const d = el('i'); d.style.left = v / top * 100 + '%'; ax.append(d); } const c = el('b', '', `${Math.round(mid)} ${t.cm}`); c.style.left = mid / top * 100 + '%'; ax.append(c, el('span', '', '0'), el('span', '', `${top} ${t.cm}`)); g.append(ax, say(t.models(m.length, Math.round(mid)))); }
   if (tab === 1) { const q = risen(); if (!q.r) return g.append(say(t.proof.no)); const im = el('img'); im.src = shot(q.r, 'fence2400'); im.alt = ''; g.append(im, say(!q.live ? t.proof.no : q.up ? t.camUp(q.up, q.of) : t.proof.same)); }
   if (tab === 2) { if (!S.length) return g.append(say(t.airNo)); const w = el('div', 'air'); for (const q of S) { const e = el('div'); e.append(el('b', '', deg(q.t)), el('span', '', `${q.alt} ${{ ru: 'м', hy: 'մ', en: 'm' }[L]}`)); w.append(e); } g.append(w, say(S.every(q => q.t < 0) ? t.airOk : t.airWarm)); }
@@ -101,7 +103,7 @@ const real = {}; const CASES = {
   'Камеры упали': (f, d, h) => { for (const r of [d, h.at(-1)]) { for (const c of Object.values(r.cams)) c.state = 'off'; r.fence = null; r.off = {}; } }, 'Замер устарел': (f, d, h) => { d.at = h.at(-1).at = new Date(Date.now() - 30 * 36e5 + 144e5).toISOString().slice(0, 19) + '+04:00'; }, 'Нет прогноза': (f, d) => { d.forecast = null; } };
 function set(f, past, next) { const n = f.past.length; past.forEach((cm, i) => { f.past[n - 3 + i].cm = cm; }); const last = f.past[n - 1].d; let i = 0; for (const x of f.days) { const cm = x.d <= last ? past[2] : next[i++] ?? 0; Object.assign(x, { cm, lo: cm * .8, hi: cm * 1.25, kind: cm >= 5 ? 'powder' : cm < .5 ? 'none' : 'snow', p: Object.fromEntries([2, 5, 10, 15, 20].map(l => [l, cm >= l * 1.2 ? 90 : cm >= l ? 60 : cm >= l * .6 ? 20 : 0])) }); } f.go = f.days.find(x => x.kind === 'powder')?.d ?? f.days.find(x => x.cm >= 2)?.d ?? null; }
 function bench() { document.body.classList.add('testing'); const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m); const box = el('div', 'lab'), row = el('div'); box.append(el('p', '', 'Тест: цифры выдуманы, кроме «Как есть»'), row); for (const [k, f] of Object.entries(CASES)) { const b = el('button', '', k); b.type = 'button'; b.setAttribute('aria-pressed', k === 'Как есть'); b.onclick = () => { D = structuredClone(real.D); H = structuredClone(real.H); if (D) f(D.forecast, D, H); chosen = shotId = null; for (const c of row.children) c.setAttribute('aria-pressed', c === b); paint(); to(D?.forecast ? Math.min(45, three()) : 0, 900); }; row.append(b); } document.body.append(box); }
-paint(); const load = u => fetch(u + '?t=' + Math.floor(Date.now() / 3e5)).then(r => { if (!r.ok) throw r.status; return r.json(); }), [d, h] = await Promise.allSettled([load('data/latest.json'), load('data/history.json')]); D = d.value ?? null; H = h.value ?? [];
+paint(); const load = u => fetch(u + '?t=' + Math.floor(Date.now() / 3e5)).then(r => { if (!r.ok) throw r.status; return r.json(); }), [d, h] = await Promise.allSettled([load('data/latest.json'), load('data/history.json')]); D = d.value ?? null; H = h.value ?? []; ready = true;
 // No measurement for half a day: the bot's own server gives the forecast, the pictures stay from the last one
 if (!TEST && !(D && Date.now() - Date.parse(D.at) < 14 * 36e5)) { const s = await fetch('https://powder-myler-bot.emozu.workers.dev/spare').then(r => r.ok ? r.json() : null).catch(() => null); if (s?.forecast) D = { ...D, ...s, stations: [], cams: D?.cams ?? {} }; }
- if (TEST) { Object.assign(real, { D: structuredClone(D), H: structuredClone(H) }); bench(); } paint(); if (D?.forecast) tour(Math.min(45, three()));
+ if (TEST) { Object.assign(real, { D: structuredClone(D), H: structuredClone(H) }); bench(); } paint(); if (D?.forecast) { stage.need(Math.round(Math.min(45, three()))); tour(Math.min(45, three())); } addEventListener('pointerdown', () => stage.all(), { once: true }); addEventListener('keydown', () => stage.all(), { once: true });
