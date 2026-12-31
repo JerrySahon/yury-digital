@@ -1,5 +1,5 @@
 import { W, LEVELS, LEADS, LANGS, verdict, facts, headline, range, whenOf, dateOf, shortOf, yerevan, gap, deg, oddsOf } from './bot/src/say.js';
-const BOT = '';   // the bot's @name without @. Empty: the button says that the bot opens soon
+const BOT = 'myler_powder_bot';   // the bot's @name without @. Empty: the button says that the bot opens soon
 const $ = id => document.getElementById(id), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const TG = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#141a2b" d="M21.6 3.3 2.9 10.6c-1 .4-1 1.7.1 2l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.6 4.8 3.5c.7.5 1.6.1 1.8-.7L23.4 4.8c.2-1.1-.8-1.9-1.8-1.5ZM9.3 13.600l8.800-5.900-6.900 7.200-.3 3.100z"/></svg>';
