@@ -8,8 +8,9 @@ export function count(h, slot, now) {
   const by = new Map(); h.time.forEach((t, i) => { const d = morning(t); by.has(d) ? by.get(d).push(i) : by.set(d, [i]); });
   const today = Math.floor((now + 4 * 3600000) / DAY), days = [], past = [], keys = f => Object.keys(h).filter(k => k.startsWith(f + '_')), row = (k, at) => at.map(i => h[k][i]).filter(x => x != null);
   const across = (f, at, pick) => pct(keys(f).map(k => row(k, at)).filter(v => v.length).map(pick), .5);
+  const gone = t => slot === 'evening' && t <= now / 1000;   // by the evening the snow of the day belongs to today
   for (let d = today - 2; d <= today + 3; d++) {
-    const at = by.get(d); if (!at || at.length < 20) continue;
+    let at = by.get(d); if (!at || at.length < 20) continue; if (d === today) at = at.concat((by.get(d + 1) ?? []).filter(i => gone(h.time[i]))); if (d === today + 1) at = at.filter(i => !gone(h.time[i]));
     const t = across('temperature_2m', at, v => v.reduce((a, b) => a + b, 0) / v.length) ?? -2, k = 1 + Math.min(1, Math.max(0, -t / 10));
     const m = keys('snowfall').map(q => row(q, at)).filter(v => v.length >= at.length * .75).map(v => v.reduce((a, b) => a + b, 0) * k).sort((a, b) => a - b); if (!m.length) continue;
     const cm = pct(m, .5), iso = new Date(d * DAY).toISOString().slice(0, 10); if (d <= today) past.push({ d: iso, cm: r1(cm) }); if (d < today + (slot === 'evening')) continue;

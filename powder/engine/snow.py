@@ -7,7 +7,6 @@ LEVELS = (2, 5, 10, 15, 20)
 MODELS = ['ecmwf_ifs', 'dwd_icon_seamless', 'ncep_gfs_seamless', 'ukmo_seamless', 'meteofrance_seamless', 'cmc_gem_seamless']
 PLACE = 'latitude=40.51&longitude=44.46&elevation=2400&forecast_days=12&timeformat=unixtime&timezone=GMT'
 EPOCH = date(1970, 1, 1)
-WHO = dict(ecmwf='eu', dwd='de', ncep='us', ukmo='gb', meteofrance='fr', cmc='ca')       # whose weather service it is
 
 def fluff(t):
     """The models count 0.7 cm of snow for 1 mm of water. Cold snow is lighter: x1 at 0 C, x2 at -10 C and below."""
@@ -20,7 +19,41 @@ def total(row, at):
 def med(v):
     v = [x for x in v if x is not None]; return float(np.median(v)) if v else None
 
-def forecast(now, get, src):
+def seen(history, base):
+    """What the camera measured, day by day: how much shorter every post got since the last picture of the day before.
+    history: the records, oldest first. base: the lengths of the posts on day 0. Returns {date: cm, lo, hi, posts, since, at, moves, tracks}"""
+    ok = [r for r in history if (r.get('fence') or {}).get('points') and r['fence'].get('cm') is not None]; out = {}; size = lambda p: p[1][1] - p[0][1]
+    def grown(a, b):
+        v = [(size(p) - size(q)) / n['len'] * 160 for p, q, n in zip(a['fence']['points'], b['fence']['points'], base) if p and q and n]; v = [x for x in v if -40 < x < 120]; return v if len(v) >= 6 else None
+    for d in sorted({r['at'][:10] for r in ok}):
+        day = [r for r in ok if r['at'][:10] == d]; before = [r for r in ok if r['at'][:10] < d]
+        if not before or datetime.fromisoformat(day[-1]['at']) - datetime.fromisoformat(before[-1]['at']) > timedelta(hours=30): continue
+        v = grown(before[-1], day[-1])
+        if not v: continue
+        lo, mid, hi = np.percentile(v, [25, 50, 75]); chain = [before[-1]] + day; moves = [dict(at=b['at'], cm=round(float(np.median(g)))) for a, b in zip(chain, chain[1:]) if (g := grown(a, b))]
+        up = sum(max(0, m['cm']) for m in moves); moves = [dict(m, cm=round(max(0, m['cm']) * max(0, float(mid)) / up) if up else 0) for m in moves]      # medians do not add up by themselves
+        out[d] = dict(cm=max(0, round(float(mid))), lo=max(0, round(float(lo))), hi=max(0, round(float(hi))), posts=len(v), since=before[-1]['at'], at=day[-1]['at'], moves=moves, tracks=any((z or {}).get('grade', 0) >= 2 for r in day for z in (r.get('off') or {}).values()))
+    return out
+
+def lesson(history):
+    """How much more snow the camera sees than the models promise, learned from every snowy day. It starts at 1 and moves with care: one day is one vote, and so is \"the models are right\"."""
+    last = {r['at'][:10]: r['check'] for r in history if (r.get('check') or {}).get('by') == 'cam'}; v = [np.log(min(3, max(.4, c['cam']['cm'] / c['model']))) for c in last.values() if c['model'] >= 2 and c['cam']['cm'] >= 2][-12:]
+    return round(float(min(2.2, max(.7, np.exp(sum(v) / (len(v) + 1))))), 2), len(v)
+
+def settle(plan, now, cam, stations):
+    """Put the checks together. The camera decides how much fell, if something else saw the snow too: the models or the old tracks. Else the models do."""
+    d = str(now.date()); x = next((x for x in plan['past'] if x['d'] == d), None)
+    for p in plan['past']:
+        c = cam.get(p['d']); raw = p['raw'] = p['cm']
+        if c and (raw >= 1 or c['tracks'] or c['cm'] < 3): p.update(cm=round((c['cm'] + raw) / 2, 1) if c['cm'] < 3 and raw >= 5 else c['cm'], lo=c['lo'], hi=c['hi'], seen=True)
+    if not x: return None
+    c = cam.get(d); more = x['cm'] - x['raw']
+    if more and plan.get('depth') is not None:                  # the ground got as much more as the camera saw over the models; new snow settles
+        add = round(more * .7); plan['depth'] = max(0, plan['depth'] + add); plan['level'] = {k: max(0, v + add) if k >= d else v for k, v in plan['level'].items()}
+    return dict(by='cam' if x.get('seen') else 'models', cm=x['cm'], model=x['raw'], cam=c, cold=all(s['t'] < 0 for s in stations) if stations else None)
+
+def forecast(now, get, src, k=1):
+    """k: how much the models fall short at Myler, see lesson()."""
     try: h = get(f'https://api.open-meteo.com/v1/forecast?{PLACE}&past_days=7&hourly=snowfall,temperature_2m,wind_gusts_10m,snow_depth&models=' + ','.join(MODELS))['hourly']; src('models', True, '')
     except Exception as e: src('models', False, type(e).__name__); h = None
     try: e = get(f'https://ensemble-api.open-meteo.com/v1/ensemble?{PLACE}&past_days=1&hourly=snowfall&models=ecmwf_ifs025_ensemble,ncep_gefs_seamless,dwd_icon_seamless_eps')['hourly']; src('ensemble', True, '')
@@ -31,17 +64,19 @@ def forecast(now, get, src):
     for i, t in enumerate(h['time']): by.setdefault(morning(t), []).append(i)
     if e:
         for i, t in enumerate(e['time']): eby.setdefault(morning(t), []).append(i)
-    today = (now.date() - EPOCH).days; first = today if now.hour < 13 else today + 1; days, past = [], []; members = keys(e, 'snowfall') if e else []
+    today = (now.date() - EPOCH).days; first = today if now.hour < 13 else today + 1; days, past = [], []; gone = lambda t: now.hour >= 13 and t <= now.timestamp(); K = k; members = keys(e, 'snowfall') if e else []
     def across(field, at, pick): return med([pick([h[k][i] for i in at if h[k][i] is not None]) if any(h[k][i] is not None for i in at) else None for k in keys(h, field)])
     for d in range(today - 6, today + 11):
         at = by.get(d)
         if not at or len(at) < 20: continue
+        if d == today: at = at + [i for i in by.get(d + 1, []) if gone(h['time'][i])]
+        if d == today + 1: at = [i for i in at if not gone(h['time'][i])]
         t = across('temperature_2m', at, lambda v: sum(v) / len(v)); k = fluff(t)
         m = sorted(x * k for x in (total(h[q], at) for q in keys(h, 'snowfall')) if x is not None)
-        who = {WHO[q.split('snowfall_')[-1].split('_')[0]]: round(x * k, 1) for q in keys(h, 'snowfall') if (x := total(h[q], at)) is not None and q.split('snowfall_')[-1].split('_')[0] in WHO}
-        if d <= today: past.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(med(m) or 0, 1), t=None if t is None else round(t, 1), who=who))
+        if d <= today: past.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(med(m) or 0, 1), t=None if t is None else round(t, 1)))
         if d < first or not m: continue
-        q = sorted(x * k for x in (total(e[c], eby[d]) for c in members) if x is not None) if d in eby else []
+        k *= K; m = [x * K for x in m]
+        q = sorted(x * k for x in (total(e[c], [i for i in eby[d] if d > today + 1 or not gone(e['time'][i])]) for c in members) if x is not None) if d in eby else []
         near = d - today <= 4; w = (.6 if near else .35) if len(q) > 9 else 1; share = lambda v, lim: sum(x >= lim for x in v) / len(v)
         p = {str(l): int(round((share(m, l) * w + (share(q, l) * (1 - w) if w < 1 else 0)) * 20) * 5) for l in LEVELS}
         mix = lambda c: float(np.percentile(m, c)) * w + (float(np.percentile(q, c)) * (1 - w) if w < 1 else 0)
@@ -49,7 +84,7 @@ def forecast(now, get, src):
         lifts = [i for i in by.get(d + 1, []) if (h['time'][i] - 1 + 14400) % 86400 / 3600 >= 9 and (h['time'][i] - 1 + 14400) % 86400 / 3600 < 17]
         day = med([x * k for x in (total(h[c], lifts) for c in keys(h, 'snowfall')) if x is not None]) if lifts else None
         kind = 'none' if cm < .5 else 'wet' if t > -1 else 'powder' if cm >= 5 else 'snow'
-        days.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(cm, 1), lo=round(min(mix(25), cm), 1), hi=round(max(mix(75), cm), 1), p=p, t=round(t, 1), g=round(g or 0), day=round(day or 0, 1), kind=kind, models=[round(x, 1) for x in m], who=who))
+        days.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(cm, 1), lo=round(min(mix(25), cm), 1), hi=round(max(mix(75), cm), 1), p=p, t=round(t, 1), g=round(g or 0), day=round(day or 0, 1), kind=kind, models=[round(x, 1) for x in m]))
     if not days: return backup(now, met) if met else None
     i0 = min(range(len(h['time'])), key=lambda i: abs(h['time'][i] - now.timestamp())); depth = med([h[k][i0] for k in keys(h, 'snow_depth')])
     # the snow on the ground at each 9:00: the models start from different depths, so take the middle of their changes from now
