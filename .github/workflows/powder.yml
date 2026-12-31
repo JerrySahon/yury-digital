@@ -32,11 +32,12 @@ jobs:
           pip -q install opencv-python-headless==4.10.0.84 numpy==1.26.4
           python3 powder/engine/run.py --force
           if [ -f powder/engine/cards.mjs ]; then node powder/engine/cards.mjs; fi
+          python3 _home/commits.py || true   # the commit strip on the home page
       - if: steps.due.outputs.go == 'yes'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           git config user.name "powder-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add powder/data && git commit -m "Powder: $(TZ=Asia/Yerevan date '+%F %H:%M')" || exit 0
+          git add powder/data commits.json && git commit -m "Powder: $(TZ=Asia/Yerevan date '+%F %H:%M')" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
           # a push by this token does not rebuild GitHub Pages by itself
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
