@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://yury.digital/powder/i/og.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="i/icon.svg" type="image/svg+xml">
 <link rel="preload" href="f/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <main>
@@ -24,13 +24,11 @@
   <div class="dock"><div class="panel" id="panel">
     <div class="see"><p id="level"><b id="cm"></b><span id="mood"></span></p>
       <input type="range" id="snow" min="0" max="450" step="1"><div class="ends"><span data-t="lo"></span><button type="button" id="now" data-t="now" hidden></button><span data-t="hi"></span></div>
-      <a class="cta" href="#ask" data-t="want"></a></div>
-    <div class="board"><p class="cap"><b data-t="boardH"></b><span id="upd"></span></p><dl id="facts"></dl></div>
+      <dl id="here"></dl><a class="cta" href="#ask" data-t="want"></a></div>
+    <div class="board"><p class="cap"><b id="boardH"></b><span id="upd"></span></p><dl id="facts"></dl><div class="days" id="days" role="group" aria-labelledby="boardH"></div><p class="legend" id="legend"></p><p class="day" id="day" aria-live="polite"></p></div>
     <div class="count" id="count"><p class="cap"><b data-t="countH"></b></p><div class="tabs" id="tabs" role="tablist"></div><div class="fig" id="fig" role="tabpanel"></div></div>
   </div></div>
 </section>
-
-<section class="wrap" id="nights"><h2 data-t="nightsH"></h2><p class="soft" data-t="nightsS"></p><div class="card"><div class="pick" id="pick" aria-live="polite"></div><div class="bars" id="bars" role="group"></div><p class="key soft"><span><i class="k1"></i><b data-t="kPast"></b></span><span><i class="k2"></i><b data-t="kNext"></b></span></p></div></section>
 
 <section class="wrap" id="ask"><h2 data-t="askH"></h2>
   <ol class="steps" id="steps"></ol>
@@ -45,7 +43,7 @@
 </section>
 </main>
 <footer class="wrap soft"><p data-t="foot"></p><p><a href="https://yury.digital/">yury.digital</a> · <a href="https://t.me/jerry_sahon">Telegram</a> · <a href="https://yury.digital/myler/" data-t="scene"></a></p><p class="cr">© OpenStreetMap contributors · NASA SRTM · Contains modified Copernicus Sentinel data (2026) · Open-Meteo (CC BY 4.0) · MET Norway (CC BY 4.0) · myler.am · Terrain Tiles, Mapzen</p></footer>
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=10"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8c48b7a0a3a44b38b9c355faa1990082"}'></script>
 </body>
 </html>

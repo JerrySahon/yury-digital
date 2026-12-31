@@ -7,6 +7,7 @@ LEVELS = (2, 5, 10, 15, 20)
 MODELS = ['ecmwf_ifs', 'dwd_icon_seamless', 'ncep_gfs_seamless', 'ukmo_seamless', 'meteofrance_seamless', 'cmc_gem_seamless']
 PLACE = 'latitude=40.51&longitude=44.46&elevation=2400&forecast_days=12&timeformat=unixtime&timezone=GMT'
 EPOCH = date(1970, 1, 1)
+WHO = dict(ecmwf='eu', dwd='de', ncep='us', ukmo='gb', meteofrance='fr', cmc='ca')       # whose weather service it is
 
 def fluff(t):
     """The models count 0.7 cm of snow for 1 mm of water. Cold snow is lighter: x1 at 0 C, x2 at -10 C and below."""
@@ -37,7 +38,8 @@ def forecast(now, get, src):
         if not at or len(at) < 20: continue
         t = across('temperature_2m', at, lambda v: sum(v) / len(v)); k = fluff(t)
         m = sorted(x * k for x in (total(h[q], at) for q in keys(h, 'snowfall')) if x is not None)
-        if d <= today: past.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(med(m) or 0, 1)))
+        who = {WHO[q.split('snowfall_')[-1].split('_')[0]]: round(x * k, 1) for q in keys(h, 'snowfall') if (x := total(h[q], at)) is not None and q.split('snowfall_')[-1].split('_')[0] in WHO}
+        if d <= today: past.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(med(m) or 0, 1), t=None if t is None else round(t, 1), who=who))
         if d < first or not m: continue
         q = sorted(x * k for x in (total(e[c], eby[d]) for c in members) if x is not None) if d in eby else []
         near = d - today <= 4; w = (.6 if near else .35) if len(q) > 9 else 1; share = lambda v, lim: sum(x >= lim for x in v) / len(v)
@@ -47,11 +49,18 @@ def forecast(now, get, src):
         lifts = [i for i in by.get(d + 1, []) if (h['time'][i] - 1 + 14400) % 86400 / 3600 >= 9 and (h['time'][i] - 1 + 14400) % 86400 / 3600 < 17]
         day = med([x * k for x in (total(h[c], lifts) for c in keys(h, 'snowfall')) if x is not None]) if lifts else None
         kind = 'none' if cm < .5 else 'wet' if t > -1 else 'powder' if cm >= 5 else 'snow'
-        days.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(cm, 1), lo=round(min(mix(25), cm), 1), hi=round(max(mix(75), cm), 1), p=p, t=round(t, 1), g=round(g or 0), day=round(day or 0, 1), kind=kind, models=[round(x, 1) for x in m]))
+        days.append(dict(n=d, d=str(EPOCH + timedelta(d)), cm=round(cm, 1), lo=round(min(mix(25), cm), 1), hi=round(max(mix(75), cm), 1), p=p, t=round(t, 1), g=round(g or 0), day=round(day or 0, 1), kind=kind, models=[round(x, 1) for x in m], who=who))
     if not days: return backup(now, met) if met else None
     i0 = min(range(len(h['time'])), key=lambda i: abs(h['time'][i] - now.timestamp())); depth = med([h[k][i0] for k in keys(h, 'snow_depth')])
+    # the snow on the ground at each 9:00: the models start from different depths, so take the middle of their changes from now
+    level = {}
+    for d in range(today - 1, today + 7):
+        i = next((i for i, t in enumerate(h['time']) if t == d * 86400 + 32400 - 14400), None)
+        if i is None or depth is None: continue
+        c = med([h[k][i] - h[k][i0] for k in keys(h, 'snow_depth') if h[k][i] is not None and h[k][i0] is not None])
+        if c is not None: level[str(EPOCH + timedelta(d))] = max(0, round((depth + c) * 100))
     hours = [dict(t=h['time'][i], cm=round((med([h[k][i] for k in keys(h, 'snowfall')]) or 0) * fluff(med([h[k][i] for k in keys(h, 'temperature_2m')])), 2)) for i in range(i0, min(i0 + 36, len(h['time'])))]
-    return dict(days=days, past=past, depth=round(depth * 100) if depth is not None else None, hours=hours, go=when(days), basis='models', metno=met)
+    return dict(days=days, past=past, depth=round(depth * 100) if depth is not None else None, hours=hours, level=level, go=when(days), basis='models', metno=met)
 
 def when(days):
     """The first likely powder. Else the next snowfall, or a clearly bigger one within 3 days after it."""
