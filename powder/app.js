@@ -1,5 +1,5 @@
 import { W, LEVELS, LEADS, LANGS, verdict, dateOf, shortOf, whenOf, yerevan, gap, window3, deg } from './bot/src/say.js';
-import { scene } from './scene.js?v=8';
+import { scene } from './scene.js?v=9';
 const BOT = 'myler_powder_bot', DAY = 864e5, $ = id => document.getElementById(id), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
 const TEST = new URLSearchParams(location.search).has('test');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -31,7 +31,7 @@ const settled = () => (D?.forecast?.past ?? []).filter(x => x.d <= today()), thr
 
 // the two bases where the lifts go, with the air there right now
 const PINS = [[2850, { w: [1117, 246], t: [617, 536] }], [2400, { w: [1298, 288], t: [781, 584] }]];
-function pins() { const u = { ru: 'м', hy: 'մ', en: 'm' }[L]; $('pins').replaceChildren(...PINS.flatMap(([alt, at]) => { const k = stage.at(0, 0)[2], [x, y] = stage.at(...at[k]), s = D?.stations?.find(q => q.alt === alt); if (x < .06 || x > .94) return []; const e = el('span', '', `${alt} ${u}${s ? ' ' + deg(s.t) : ''}`); e.style.left = x * 100 + '%'; e.style.top = y * 100 + '%'; return [e]; })); }
+function pins() { const u = { ru: 'м', hy: 'մ', en: 'm' }[L]; $('pins').replaceChildren(...PINS.flatMap(([alt, at]) => { const k = stage.at(0, 0)[2], [x, y] = stage.at(...at[k]), s = D?.stations?.find(q => q.alt === alt); if (x < .06 || x > .94 || y * innerHeight < 120) return []; const e = el('span', '', `${alt} ${u}${s ? ' ' + deg(s.t) : ''}`); e.style.left = x * 100 + '%'; e.style.top = y * 100 + '%'; return [e]; })); }
 addEventListener('resize', () => stage.next && requestAnimationFrame(pins));
 function show(cm) { $('pins').style.opacity = Math.max(0, 1 - Math.max(0, cm - 24) / 9); const t = T[L], here = D?.forecast && Math.abs(cm - Math.min(45, three())) < .8; $('cm').textContent = `${Math.round(cm)} ${t.cm}`; $('mood').textContent = t.moods[mood(cm, here ? settled().at(-1)?.cm : 0)]; $('snow').style.setProperty('--p', cm / .45 + '%'); $('snow').setAttribute('aria-valuetext', `${Math.round(cm)} ${t.cm}, ${$('mood').textContent}`); $('now').hidden = !D?.forecast || here || (touring && !touched); $('level').hidden = !D?.forecast && !touched; stage.snow(cm); }
 /** The first seconds: the page shows where the numbers come from, source by source, while the snow rises. */
