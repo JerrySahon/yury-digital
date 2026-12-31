@@ -157,7 +157,7 @@ export default {
       const up = await req.json(); ctx.waitUntil(update(env, up).catch(e => console.log('update', e.message))); return new Response('ok');
     }
     if (url.pathname === '/') return new Response(env.BOT_TOKEN ? await setup(env, url.origin) : 'BOT_TOKEN is not set', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
-    if (url.pathname === '/spare') { const s = await spare('morning').catch(e => ({ error: e.message })); return Response.json(s, { status: s.error ? 502 : 200, headers: { 'cache-control': 'max-age=600' } }); }   // is the second road open?
+    if (url.pathname === '/spare') { const s = await spare(new Date(Date.now() + 144e5).getUTCHours() < 13 ? 'morning' : 'evening').catch(e => ({ error: e.message })); return Response.json(s, { status: s.error ? 502 : 200, headers: { 'cache-control': 'max-age=600', 'access-control-allow-origin': 'https://yury.digital' } }); }   // the page takes it when the measurement is late
     if (url.pathname === '/score') { const all = (await env.DB.get('score', 'json')) ?? []; return new Response(['Был ли паудер в дни, когда мы звали', '', ...(all.length ? all.map(x => `${x.d}: обещали ${x.cm} см. Спросили ${x.asked}: да ${x.yes}, нет ${x.no}, не катались ${x.away}`) : ['Ответов пока нет'])].join('\n'), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'max-age=300' } }); }
     return new Response('not found', { status: 404 });
   },

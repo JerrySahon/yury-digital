@@ -218,7 +218,6 @@ if __name__ == "__main__":
     yury(); tv(); courts(); emozu(); yourussia(); wardrobe()
     screen("padel-club-os", "img/padel-os.webp", (66, 136, 726, 298), 610, at=(600, 300), width=1000, lift=(60, 134, 740, 300), pad=(34, 34))
     screen("pearch", "img/pearch-site.jpg", (206, 262, 804, 402), 610, at=(600, 285), lift=(200, 260, 830, 620), pad=(40, 40))
-    screen("synthius", "img/synthius-site.jpg", (210, 132, 1230, 244), 610, at=(600, 232), width=900, blur=2.5, lift=(160, 130, 1290, 470), pad=(70, 80))
     screen("groundtruth", "img/groundtruth.webp", (49, 518, 688, 799), 600, at=(600, 430), width=1000, lift=(40, 516, 690, 800))
     for i in ICONS:
         studio(f"icon-{i}", f"img/ico/{i}.webp", (600, 600), None, alpha=False)
