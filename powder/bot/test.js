@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'; import fs from 'node:fs'; import worker
 const D = JSON.parse(fs.readFileSync(new URL('../data/latest.json', import.meta.url))), day = (d, p, cm = 8) => ({ d, cm, lo: cm - 2, hi: cm + 3, t: -6, g: 20, kind: cm >= 5 ? 'powder' : cm < .5 ? 'none' : 'snow', p: { 2: Math.max(p, 60), 5: p, 10: p / 2, 20: 0 } }), at = new Date().toISOString();
 const mk = (slot, days, id = slot) => ({ ...D, id, slot, at, forecast: { days, go: days[0].d } }), u = { v: 5, w: [2, 1, 0], l: 'ru', s: {} }, today = '2027-01-10';
 assert.deepEqual(parse('v5_w210_ru'), { v: 5, w: [2, 1, 0], l: 'ru' }); for (const bad of ['v7_w1_ru', 'v5_w9_ru', '<b>', undefined, 'v5_w1_fr']) assert.equal(parse(bad), null);
-assert.deepEqual(due(u, mk('evening', [day('2027-01-11', 70), day('2027-01-12', 45), day('2027-01-13', 90)]), today).map(x => x.w), [1, 2]);          // 3 days ahead is not chosen
+assert.deepEqual(due(u, mk('evening', [day('2027-01-11', 70), day('2027-01-12', 45), day('2027-01-13', 90)]), today).map(x => x.w), [1]); assert.deepEqual(due(u, mk('evening', [day('2027-01-11', 10), day('2027-01-12', 45)]), today).map(x => x.w), [2]);          // 3 days ahead is not chosen
 assert.equal(due(u, mk('evening', [day('2027-01-11', 45)]), today).length, 0); assert.equal(due({ ...u, v: 10 }, mk('evening', [day('2027-01-11', 70)]), today).length, 0);   // too low a chance, too high a level
 assert.equal(due({ ...u, s: { '2027-01-11': 1 } }, mk('evening', [day('2027-01-11', 70)]), today).length, 0);                                       // never twice
 assert.deepEqual(due({ ...u, s: { '2027-01-10': 1 } }, mk('morning', [day('2027-01-10', 80)]), today).map(x => x.w), [0]);

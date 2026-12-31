@@ -31,7 +31,7 @@ export function due(u, D, today) {
     if (u.w.includes(w) && p >= (w >= 2 ? 40 : 50) && !(sent[x.d] <= w)) out.push({ type: 'go', x, w });
     else if (w <= 1 && sent[x.d] >= 1 && p <= 20) out.push({ type: 'off', x, w });
   }
-  return out;
+  return out.some(o => o.type === 'go' && o.w === 1) ? out.filter(o => o.w <= 1) : out;   // in a long storm one message an evening: tomorrow. The later day gets its own evening
 }
 /** Why the bot thinks so, folded: one tap opens it. */
 function why(D, x, l, today) {
