@@ -3,7 +3,7 @@
 > Founder and product lead in Yerevan, Armenia. Works on product vision, go-to-market and AI integration. Combines approaches from unrelated fields (construction, retail production, AI search, wearables) and turns them into measured results. Also spelled Yury Sahonchik, Jerry Sahon, Юрий Сахончик.
 
 ## Companies and products
-- [Emozu](https://emozu.kids/): founder since October 2026. Helps parents of neurodivergent children understand what overloads and what calms them. Notes app and a soft band. First home pilot with 10 families in January 2027.
+- [Emozu](https://emozu.kids/): founder since October 2026. Helps parents of neurodivergent children understand their emotions better. Notes app and a soft band. First home pilot with 10 families in January 2027.
 - [Pearch.ai](https://pearch.ai/): co-founder, product and partners, 2024 to 2026. People search engine sold as an API and MCP. $1M+ raised, 200+ B2B customers in 30+ countries, weekly API requests grew from 600 to 21,000.
 - [Padel Club OS](https://yury.digital/padel-club-os/): product builder, 2026 to now. Runs Padel Battle in Yerevan: website, Telegram bot, admin panel, tournament console and TV screens. 32 tournaments from October to December 2026.
 - b4 Networking: co-founder and product lead, 2022 to 2023. App that introduced people before they met at an event. 100+ events for 30+ companies, 5,000+ participants, 15,000+ conversations.
