@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://yury.digital/powder/i/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="i/icon.svg" type="image/svg+xml">
 <link rel="preload" href="f/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
@@ -20,12 +20,14 @@
   <picture class="poster"><source media="(max-aspect-ratio:1/1)" srcset="s/t/17.webp?v=1"><img src="s/w/17.webp?v=1" alt=""></picture>
   <canvas id="stage" aria-hidden="true"></canvas><canvas id="live" aria-hidden="true"></canvas><canvas id="air" aria-hidden="true"></canvas><div class="pins" id="pins"></div>
   <header><a class="name" href="./" data-t="name"></a><nav aria-label="Language"><button data-l="en">EN</button><button data-l="hy">ՀԱՅ</button><button data-l="ru">RU</button></nav></header>
-  <div class="say" aria-live="polite"><h1 id="title">&nbsp;</h1><p id="night"></p><p id="trend"></p></div>
-  <div class="dock">
-    <div class="gauge"><p id="level"><b id="cm"></b><span id="mood"></span></p><button type="button" id="now" data-t="now" hidden></button></div>
-    <input type="range" id="snow" min="0" max="450" step="1"><div class="ends"><span data-t="lo"></span><span data-t="hi"></span></div>
-    <div class="acts"><a class="cta" href="#ask" data-t="want"></a></div>
-  </div>
+  <div class="say"><p class="what" data-t="tag"></p><div aria-live="polite"><h1 id="title">&nbsp;</h1><p id="night"></p><p id="trend"></p></div></div>
+  <div class="dock"><div class="panel" id="panel">
+    <div class="see"><p id="level"><b id="cm"></b><span id="mood"></span></p>
+      <input type="range" id="snow" min="0" max="450" step="1"><div class="ends"><span data-t="lo"></span><button type="button" id="now" data-t="now" hidden></button><span data-t="hi"></span></div>
+      <a class="cta" href="#ask" data-t="want"></a></div>
+    <div class="board"><p class="cap"><b data-t="boardH"></b><span id="upd"></span></p><dl id="facts"></dl></div>
+    <div class="count" id="count"><p class="cap"><b data-t="countH"></b></p><div class="tabs" id="tabs" role="tablist"></div><div class="fig" id="fig" role="tabpanel"></div></div>
+  </div></div>
 </section>
 
 <section class="wrap" id="nights"><h2 data-t="nightsH"></h2><p class="soft" data-t="nightsS"></p><div class="card"><div class="pick" id="pick" aria-live="polite"></div><div class="bars" id="bars" role="group"></div><p class="key soft"><span><i class="k1"></i><b data-t="kPast"></b></span><span><i class="k2"></i><b data-t="kNext"></b></span></p></div></section>
@@ -43,7 +45,7 @@
 </section>
 </main>
 <footer class="wrap soft"><p data-t="foot"></p><p><a href="https://yury.digital/">yury.digital</a> · <a href="https://t.me/jerry_sahon">Telegram</a> · <a href="https://yury.digital/myler/" data-t="scene"></a></p><p class="cr">© OpenStreetMap contributors · NASA SRTM · Contains modified Copernicus Sentinel data (2026) · Open-Meteo (CC BY 4.0) · MET Norway (CC BY 4.0) · myler.am · Terrain Tiles, Mapzen</p></footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=4"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8c48b7a0a3a44b38b9c355faa1990082"}'></script>
 </body>
 </html>
