@@ -1,80 +1,42 @@
-// Lead form on the home page. window.sendLead comes from /lead.js and resolves to true or false.
-const form = document.querySelector('#lead-form');
-const contact = form.elements.contact;
-const message = form.elements.message;
-const submit = form.querySelector('[type="submit"]');
-const failed = document.querySelector('#lead-failed');
-const done = document.querySelector('#lead-done');
-const telegram = document.querySelector('#lead-telegram');
-const submitLabel = submit.textContent;
-const TIMEOUT = 20000;
-let sending = false;
+// Mount Aragats out of light: 288 x 223 real heights (Terrain Tiles, SRTM). The pointer is a lamp, a click sends a wave.
+const NX = 288, NY = 223, cv = document.getElementById('sky'), gl = cv.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'low-power' }), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const start = async () => {
+  const r = await fetch('f/aragats.bin'); if (!r.ok) return; const h = new Uint16Array(await r.arrayBuffer()), v = new Float32Array(NX * NY * 4);
+  const at = (i, j) => h[Math.min(NY - 1, Math.max(0, j)) * NX + Math.min(NX - 1, Math.max(0, i))] / 65535;
+  // x: west to east, z: north to south, y: height; the 4th number is how much a slope turns to the evening sun
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = (j * NX + i) * 4, dx = at(i + 1, j) - at(i - 1, j), dz = at(i, j + 1) - at(i, j - 1); v[k] = (i / (NX - 1) - .5) * 2; v[k + 1] = at(i, j); v[k + 2] = (j / (NY - 1) - .5) * 1.55; v[k + 3] = Math.max(0, Math.min(1, .42 + dx * 9 - dz * 5)); }
+  const idx = new Uint16Array((NX - 1) * (NY - 1) * 6); let n = 0; for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) { const a = j * NX + i; idx.set([a, a + NX, a + 1, a + 1, a + NX, a + NX + 1], n); n += 6; }
+  const V = `attribute vec4 p;uniform mat4 m;uniform vec2 ptr;uniform float asp,t,px,dots;uniform vec3 wave;varying float lit,sun,far,hi,crest;
+  void main(){vec3 q=vec3(p.x,p.y*.62,p.z);vec4 c=m*vec4(q,1.);vec2 s=c.xy/c.w;vec2 d=(s-ptr)*vec2(asp,1.);lit=exp(-dot(d,d)*5.5);
+  vec2 e=(s-wave.xy)*vec2(asp,1.);float R=length(e)-wave.z*1.1;crest=exp(-R*R*90.)*max(0.,1.-wave.z/1.9);
+  q.y+=lit*.012*sin(t*1.7+p.x*42.+p.z*31.)+crest*.055;c=m*vec4(q,1.);far=smoothstep(1.05,2.75,c.w);sun=p.w;hi=p.y;gl_Position=c;if(dots>.5)gl_Position.z-=.0012*c.w;gl_PointSize=px*mix(2.5,1.15,far)*(1.+lit*.55+crest);}`;
+  const F = `precision mediump float;uniform vec3 glow;uniform float dots;varying float lit,sun,far,hi,crest;const vec3 bg=vec3(.035,.043,.063);
+  void main(){float edge=1.;if(dots>.5){vec2 u=gl_PointCoord-.5;edge=smoothstep(.5,.28,length(u));}
+  vec3 cold=mix(vec3(.20,.27,.40),vec3(.80,.87,1.),smoothstep(.35,.92,hi));float a=(.22+.98*sun)*(.42+.80*smoothstep(.12,.85,hi));vec3 c=cold*a;c+=glow*(lit*(.42+sun*1.35)+crest*1.3);
+  if(dots<.5)c=c*.13;c=mix(bg+c,bg,far*far);gl_FragColor=vec4(mix(bg,c,1.),1.)*edge;}`;
+  const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }, P = gl.createProgram();
+  gl.attachShader(P, sh(gl.VERTEX_SHADER, V.replace(/uniform float asp,t,px,dots/, 'uniform mediump float asp,t,px,dots'))); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, F)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(P)); gl.useProgram(P);
+  const buf = (k, d) => { gl.bindBuffer(k, gl.createBuffer()); gl.bufferData(k, d, gl.STATIC_DRAW); }; buf(gl.ARRAY_BUFFER, v); buf(gl.ELEMENT_ARRAY_BUFFER, idx); const l = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 0, 0);
+  const U = Object.fromEntries(['m', 'ptr', 'asp', 't', 'px', 'dots', 'wave', 'glow'].map(k => [k, gl.getUniformLocation(P, k)])); gl.clearColor(.035, .043, .063, 1); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-form.hidden = false;
-
-function check(field) {
-  const bad = !field.value.trim();
-  document.querySelector(`#${field.id}-error`).hidden = !bad;
-  if (bad) field.setAttribute('aria-invalid', 'true');
-  else field.removeAttribute('aria-invalid');
-  return !bad;
-}
-
-// Anything but a clear "true" (no script, an error, silence) counts as not sent.
-async function send(lead) {
-  let timer;
-  try {
-    const silence = new Promise(resolve => { timer = setTimeout(resolve, TIMEOUT, false); });
-    return await Promise.race([window.sendLead(lead), silence]) === true;
-  } catch {
-    return false;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function updateTelegram() {
-  const text = `Hi Yury, I’d like a free AI audit.\n\nWhat to automate: ${message.value.trim()}\n\nMy contact: ${contact.value.trim()}`;
-  telegram.href = `https://t.me/jerry_sahon?text=${encodeURIComponent(text)}`;
-}
-
-[contact, message].forEach(field => field.addEventListener('input', () => {
-  if (field.hasAttribute('aria-invalid')) check(field);
-  updateTelegram();
-}));
-
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (sending) return;
-  const bad = [contact, message].filter(field => !check(field));
-  if (bad.length) { bad[0].focus(); return; }
-
-  sending = true;
-  failed.hidden = true;
-  contact.readOnly = message.readOnly = true;
-  submit.setAttribute('aria-disabled', 'true');
-  submit.textContent = 'Sending…';
-  const lead = { source: 'yury-digital', contact: contact.value.trim(), message: message.value.trim() };
-  const ok = await send(lead);
-  sending = false;
-  contact.readOnly = message.readOnly = false;
-  submit.removeAttribute('aria-disabled');
-  submit.textContent = submitLabel;
-
-  if (ok) {
-    document.querySelector('#lead-done-contact').textContent = lead.contact;
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
-  } else {
-    updateTelegram();
-    failed.hidden = false;
-    failed.focus();
-  }
-});
-
-document.querySelector('#lead-edit').addEventListener('click', () => {
-  done.hidden = true;
-  form.hidden = false;
-  contact.focus();
-});
+  const HOME = [1, .698, .478]; let W = 0, H = 0, d = 1, aim = [.42, .28], ptr = [...aim], own = false, wave = [0, 0, 9], glow = [...HOME], want = HOME, top = false, yaw = 0, seen = true, last = 0;
+  const size = () => { d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height); };
+  const mat = (eye, to, fov, asp, shift) => { const f = 1 / Math.tan(fov / 2), N = .05, Z = 6, s = (a, b) => a.map((x, i) => x - b[i]), u = a => { const q = Math.hypot(...a); return a.map(x => x / q); }, X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], D = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; const z = u(s(eye, to)), x = u(X([0, 1, 0], z)), y = X(z, x), a = (Z + N) / (N - Z), b = 2 * Z * N / (N - Z), k = f / asp, T = [-D(x, eye), -D(y, eye), -D(z, eye)], o = [];
+    const col = (X_, Y_, Z_, w) => o.push(k * X_ - shift[0] * Z_, f * Y_ - shift[1] * Z_, a * Z_ + b * w, -Z_); col(x[0], y[0], z[0], 0); col(x[1], y[1], z[1], 0); col(x[2], y[2], z[2], 0); col(T[0], T[1], T[2], 1); return new Float32Array(o); };
+  const draw = now => {
+    const t = now / 1000, dt = Math.min(.05, t - last || .016); last = t; const phone = W < H, e = calm ? 1 : 1 - Math.exp(-dt * 6);
+    if (top) aim = phone ? [.1, .5] : [.44, .42]; else if (!own && !calm) aim = [(phone ? 0 : .38) + Math.sin(t * .31) * (phone ? .6 : .42), (phone ? .34 : .22) + Math.sin(t * .47) * .2];
+    ptr = ptr.map((x, i) => x + (aim[i] - x) * e); glow = glow.map((x, i) => x + (want[i] - x) * e * .8); wave[2] += dt; yaw += (((calm ? 0 : Math.sin(t * .09) * .10) + ptr[0] * .07) - yaw) * e * .4;
+    const R = phone ? 1.62 : 1.42, a = .30 + yaw, C = [.17, .30, -.03], eye = [C[0] + Math.sin(a) * R, .80, C[2] + Math.cos(a) * R];
+    gl.uniformMatrix4fv(U.m, false, mat(eye, C, .72, W / H, phone ? [.42, .02] : [.66, .04])); gl.uniform2f(U.ptr, ...ptr); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.t, t % 1000); gl.uniform1f(U.px, d * Math.max(.8, H / 900)); gl.uniform3f(U.wave, ...wave); gl.uniform3f(U.glow, ...glow);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform1f(U.dots, 0); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0); gl.uniform1f(U.dots, 1); gl.drawArrays(gl.POINTS, 0, NX * NY);
+  };
+  let queued = false; const once = () => { if (calm && !queued) { queued = true; requestAnimationFrame(n => { queued = false; draw(n); }); } }, loop = n => { if (!seen) return; draw(n); requestAnimationFrame(loop); };
+  const spot = e => [e.clientX / W * 2 - 1, 1 - e.clientY / H * 2]; let idle;
+  addEventListener('pointermove', e => { own = true; aim = spot(e); clearTimeout(idle); idle = setTimeout(() => { own = false; }, e.pointerType === 'mouse' ? 6000 : 1500); once(); }, { passive: true });
+  addEventListener('pointerdown', e => { if (!calm) wave = [...spot(e), 0]; aim = spot(e); once(); }, { passive: true });
+  for (const x of document.querySelectorAll('.row')) { const c = getComputedStyle(x).getPropertyValue('--c').trim(), q = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255); for (const [on, val] of [['pointerenter', q], ['focus', q], ['pointerleave', HOME], ['blur', HOME]]) x.addEventListener(on, () => { want = val; top = val !== HOME; once(); }); }
+  addEventListener('resize', () => { size(); once(); }); document.addEventListener('visibilitychange', () => { const was = seen; seen = !document.hidden; if (seen && !was && !calm) requestAnimationFrame(loop); });
+  size(); draw(performance.now()); cv.classList.add('on'); if (!calm) requestAnimationFrame(loop);
+};
+if (gl) start().catch(e => console.log('background', e.message));

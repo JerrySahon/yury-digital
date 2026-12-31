@@ -1,7 +1,7 @@
 /* Home page only. The country pages use audit.css. */
 @font-face {
   font-family: "Geist";
-  src: url("CV/fonts/geist-regular-variable.woff2") format("woff2");
+  src: url("/CV/fonts/geist-regular-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }

@@ -1,147 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yury Sakhonchyk · AI Audits &amp; Integrations</title>
-  <meta name="description" content="Yury Sakhonchyk builds AI workflows for orders, quotes and requests. Bring one example to a free 20-minute audit and get a practical first test.">
-  <link rel="canonical" href="https://yury.digital/">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Yury Sakhonchyk · AI Audits &amp; Integrations">
-  <meta property="og:description" content="Spend less time retyping orders and quotes. Bring one example to a free 20-minute AI audit with Yury Sakhonchyk.">
-  <meta property="og:url" content="https://yury.digital/">
-  <meta property="og:image" content="https://yury.digital/og/yury.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yury at the helm of a sailboat at sunset">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://yury.digital/og/yury.jpg">
-  <meta name="twitter:image:alt" content="Yury at the helm of a sailboat at sunset">
-  <meta name="theme-color" content="#e6e5d9">
-  <link rel="preload" href="CV/fonts/geist-regular-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css">
-  <script src="/lead.js" defer></script>
-  <script src="home.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>if (/^#(audit|bundles|examples|work|pearch|padel|emozu)$/.test(location.hash)) location.replace('/audit/' + location.hash)</script>
+<title>Yury Sakhonchyk · founder and product builder</title>
+<meta name="description" content="Emozu, Synthius and varpetner, the products I work on. Side project: software for Padel Battle in Yerevan.">
+<meta name="theme-color" content="#090b10">
+<link rel="canonical" href="https://yury.digital/">
+<meta property="og:type" content="profile"><meta property="og:url" content="https://yury.digital/">
+<meta property="og:title" content="Yury Sakhonchyk"><meta property="og:description" content="Emozu, Synthius, varpetner. Side project: Padel Battle">
+<meta property="og:image" content="https://yury.digital/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090b10'/%3E%3Cpath d='M5 24l8-13 4 6 3-4 7 11z' fill='%23ffb27a'/%3E%3C/svg%3E">
+<link rel="preload" href="f/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/aragats.bin" as="fetch" crossorigin>
+<style>
+@font-face{font-family:Onest;src:url(f/onest-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#090b10;--ink:#f2f3f6;--soft:#a9b0bf;--line:#ffffff1f;--glow:#ffb27a}
+*{box-sizing:border-box}html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;color:var(--ink);font:400 17px/1.45 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,p,ul{margin:0;padding:0;list-style:none}a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--glow);outline-offset:4px;border-radius:6px}
+#sky{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s}#sky.on{opacity:1}
+body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#090b10d9,#090b1080 38%,#090b1000 66%),linear-gradient(0deg,#090b10e6,#090b1000 34%)}
+main{position:relative;z-index:2;min-height:100svh;max-width:1440px;margin:0 auto;padding:clamp(28px,5vh,56px) clamp(20px,5vw,72px) calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;pointer-events:none}main a{pointer-events:auto}
+h1{font-weight:640;font-size:clamp(46px,min(6.6vw,12vh),108px);line-height:1.03;letter-spacing:-.045em}
+.who{margin-top:clamp(14px,2vh,22px);color:var(--soft);font-size:clamp(17px,1.5vw,21px)}
+.list{margin-top:auto;padding-top:clamp(56px,9vh,200px);width:min(100%,720px)}
+h2{font-weight:500;font-size:15px;color:var(--soft);margin-bottom:6px}.side{margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,230px) 1fr 24px;gap:4px 20px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+.row b{font-weight:600;font-size:clamp(28px,2.4vw,36px);line-height:1.1;letter-spacing:-.03em;transition:color .25s}.row span{color:var(--soft);transition:color .25s}.row i{font-style:normal;font-size:22px;color:var(--soft);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s}
+.row:hover,.row:focus-visible{padding-left:14px}.row:hover b,.row:focus-visible b,.row:hover i{color:var(--c)}.row:hover span,.row:focus-visible span{color:var(--ink)}.row:hover i{transform:translate(4px,-4px)}
+.net{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:clamp(18px,3vh,40px)}.net a{display:inline-flex;align-items:center;min-height:44px;font-weight:550;transition:color .2s}.net a:hover{color:var(--glow)}.net .q{color:var(--soft);font-weight:400}.net .q:first-of-type{margin-left:auto}
+@media(max-width:760px){.row{grid-template-columns:1fr 24px}.row span{grid-row:2;grid-column:1/-1}.row i{grid-row:1;grid-column:2}.net .q:first-of-type{margin-left:0}.list{padding-top:36vh}body:before{background:linear-gradient(0deg,#090b10f2,#090b10b3 48%,#090b1000 74%),linear-gradient(180deg,#090b1099,#090b1000 30%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<body id="top">
-  <header class="topbar">
-    <div class="wrap">
-      <a class="wordmark" href="#top">yury.digital</a>
-      <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="/CV-threads/">CV</a>
-        <a href="#audit">Free audit</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="offer-title">
-      <div class="wrap hero-inner">
-        <picture class="portrait">
-          <source media="(min-width: 860px)" srcset="img/home-portrait.webp" width="640" height="640">
-          <img src="img/workbench-portrait.webp" width="420" height="500" alt="Yury Sakhonchyk at the helm of a sailboat" fetchpriority="high">
-        </picture>
-        <p class="who"><strong>Yury Sakhonchyk</strong><span>AI product builder, Yerevan</span></p>
-        <div class="pitch">
-          <h1 id="offer-title">Spend less time retyping orders and quotes</h1>
-          <p class="lead">I build AI workflows that turn emails, PDFs and forms into drafts your team can check in the tools they already use</p>
-          <a class="button" href="#audit">Get a free 20-minute AI audit</a>
-          <p class="note">Available for projects and consulting · <span lang="ru">Можно писать по-русски</span></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <h2 id="work-title">What I’ve built</h2>
-        <article class="feature" id="padel">
-          <img src="padel-club-os/assets/club-tv.webp" width="1000" height="760" alt="Club screen above the courts at Padel Battle, showing free court times" loading="lazy">
-          <div>
-            <h3>Padel Battle, Yerevan</h3>
-            <p class="result"><strong>78 of 127</strong> group-training sign-ups in November were made by players themselves, with no staff and no promo</p>
-            <p>I built the software that connects the club’s bookings, staff tools, Telegram bot and screens</p>
-            <a href="padel-club-os/">See the Padel Club OS case</a>
-          </div>
-        </article>
-        <div class="pair">
-          <article id="pearch">
-            <h3>Pearch.AI, co-founder</h3>
-            <p class="result"><strong>200+ B2B customers</strong> in 30+ countries, $1M+ raised</p>
-            <p>I co-authored a study where expert recruiters compared four AI sourcing tools. Pearch ranked first in that study</p>
-            <a href="https://arxiv.org/abs/2504.02463">Read the study on arXiv</a>
-          </article>
-          <article id="emozu">
-            <h3>Emozu, founder</h3>
-            <p class="result"><strong>37 replies from 289 contacts</strong> with automated outreach to experts and investors</p>
-            <p>Research into whether wearables could help families notice early signs of overwhelm</p>
-            <a href="https://emozu.kids/">Explore the research</a>
-          </article>
-        </div>
-        <p class="more"><a href="/CV-threads/">See more projects and my full CV</a></p>
-      </div>
-    </section>
-
-    <section class="audit" id="audit" aria-labelledby="audit-title">
-      <div class="wrap audit-inner" id="ct">
-        <div id="cal">
-          <h2 id="audit-title">Free 20-minute AI audit</h2>
-          <p>Bring one task your team does by hand. I’ll suggest:</p>
-          <ul>
-            <li>what to automate</li>
-            <li>what to keep under human review</li>
-            <li>how to test it</li>
-          </ul>
-          <p class="reply">If I emailed you this link, you can also reply in that thread</p>
-        </div>
-        <div class="card">
-          <form id="lead-form" novalidate hidden>
-            <div class="field">
-              <label for="lead-contact">Email, phone or Telegram</label>
-              <p class="error" id="lead-contact-error" hidden>Enter an email, phone number or Telegram name so I can reply</p>
-              <input id="lead-contact" name="contact" type="text" maxlength="200" autocomplete="email" autocapitalize="off" spellcheck="false" required class="ym-hide-content" aria-describedby="lead-contact-error">
-            </div>
-            <div class="field">
-              <label for="lead-message">What would you like to automate?</label>
-              <p class="hint" id="lead-message-hint">For example, we copy emailed orders into our CRM</p>
-              <p class="error" id="lead-message-error" hidden>Describe the task in a few words</p>
-              <textarea id="lead-message" name="message" rows="4" maxlength="1000" required class="ym-hide-content" aria-describedby="lead-message-hint lead-message-error"></textarea>
-            </div>
-            <div class="failed" id="lead-failed" role="alert" tabindex="-1" hidden>
-              <p><strong>Your request didn’t send.</strong> Your text is still here. Try again, or send it to me in Telegram</p>
-              <a id="lead-telegram" href="https://t.me/jerry_sahon" target="_blank" rel="noopener noreferrer">Open it in Telegram</a>
-            </div>
-            <button class="button" type="submit">Request my free audit</button>
-          </form>
-          <div class="done" id="lead-done" tabindex="-1" hidden>
-            <h3>Your request is in</h3>
-            <p>I’ll reply to <strong class="ym-hide-content" id="lead-done-contact"></strong></p>
-            <button class="link" id="lead-edit" type="button">Wrong contact? Correct it and send again</button>
-          </div>
-          <noscript><p>This form needs JavaScript. <a href="https://t.me/jerry_sahon">Write to me in Telegram</a> or <a href="https://www.linkedin.com/in/yu-ry">on LinkedIn</a></p></noscript>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap footer">
-    <span>Yury Sakhonchyk</span>
-    <nav aria-label="Contacts and profiles">
-      <a href="https://t.me/jerry_sahon">Telegram</a>
-      <a href="https://www.linkedin.com/in/yu-ry">LinkedIn</a>
-      <a href="https://github.com/JerrySahon/vibe-fixes">GitHub</a>
-      <a href="/CV-threads/">CV</a>
-    </nav>
-  </footer>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-   (window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113703480', 'ym');
-   ym(113703480, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/113703480" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <h1>Yury<br>Sakhonchyk</h1>
+  <p class="who">Founder and product builder in Yerevan</p>
+  <section class="list">
+    <h2>Companies</h2>
+    <a class="row" style="--c:#ffb27a" href="https://emozu.kids/"><b>Emozu</b><span>Helps families see what calms a child</span><i aria-hidden="true">↗</i></a>
+    <a class="row" style="--c:#a99bff" href="https://synthius.ai/"><b>Synthius</b><span>A memory of you that AI agents can use</span><i aria-hidden="true">↗</i></a>
+    <a class="row" style="--c:#6fd3ff" href="/varpetner/"><b>varpetner</b><span>Home repair in Yerevan, priced in a minute</span><i aria-hidden="true">↗</i></a>
+    <h2 class="side">Side project</h2>
+    <a class="row" style="--c:#c8f05a" href="https://padelbattle.am/"><b>Padel Battle</b><span>Software that runs a padel club in Yerevan</span><i aria-hidden="true">↗</i></a>
+  </section>
+  <nav class="net" aria-label="Contacts">
+    <a href="https://t.me/jerry_sahon">Telegram</a><a href="https://www.instagram.com/yury.digital">Instagram</a><a href="https://www.linkedin.com/in/yu-ry">LinkedIn</a><a href="https://www.youtube.com/@Mr.Yu_ry">YouTube</a><a href="https://www.twitch.tv/yuriy_yuru">Twitch</a><a href="https://github.com/JerrySahon">GitHub</a><a class="q" href="/CV/">CV</a><a class="q" href="/audit/">AI audit</a>
+  </nav>
+</main>
+<script type="module" src="home.js"></script>
 </body>
 </html>
