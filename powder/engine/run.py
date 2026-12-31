@@ -96,7 +96,9 @@ def main():
     now = datetime.now(YVN); slot = os.environ.get('SLOT') or ('night' if now.hour < 5 else 'morning' if now.hour < 13 else 'evening'); id_ = now.strftime('%Y-%m-%d-') + slot
     hist = DATA / 'history.json'; history = json.loads(hist.read_text()) if hist.exists() else []
     if '--force' not in sys.argv and any(r['id'] == id_ for r in history): print('done already:', id_); return
-    history = [r for r in history if r['id'] != id_]; sources = {}
+    for r in history:                                    # a second run of the same slot keeps the first reading under its own name
+        if r['id'] == id_: r['id'] = f"{id_}-{r['at'][11:16].replace(':', '')}"; (SHOTS / id_).exists() and not (SHOTS / r['id']).exists() and (SHOTS / id_).rename(SHOTS / r['id'])
+    sources = {}
     src = lambda k, ok, note='': sources.__setitem__(k, dict(ok=bool(ok), note=note))
     DATA.mkdir(exist_ok=True)
     cams, m = cameras(id_, slot, history, src); here = resort(src); k, votes = snow.lesson(history); plan = snow.forecast(now, get, src, k)

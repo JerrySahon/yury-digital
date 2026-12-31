@@ -28,11 +28,13 @@ def seen(history, base):
     for d in sorted({r['at'][:10] for r in ok}):
         day = [r for r in ok if r['at'][:10] == d]; before = [r for r in ok if r['at'][:10] < d]
         if not before or datetime.fromisoformat(day[-1]['at']) - datetime.fromisoformat(before[-1]['at']) > timedelta(hours=30): continue
-        v = grown(before[-1], day[-1])
-        if not v: continue
+        # snow that fell does not un-fall: it settles, and at night the posts are harder to read. So the fullest reading of the day counts, not the last one
+        read = [(float(np.median(v)), r, v) for r in day if (v := grown(before[-1], r))]
+        if not read: continue
+        _, top, v = max(read, key=lambda q: q[0]); day = day[:day.index(top) + 1]
         lo, mid, hi = np.percentile(v, [25, 50, 75]); chain = [before[-1]] + day; moves = [dict(at=b['at'], cm=round(float(np.median(g)))) for a, b in zip(chain, chain[1:]) if (g := grown(a, b))]
         up = sum(max(0, m['cm']) for m in moves); moves = [dict(m, cm=round(max(0, m['cm']) * max(0, float(mid)) / up) if up else 0) for m in moves]      # medians do not add up by themselves
-        out[d] = dict(cm=max(0, round(float(mid))), lo=max(0, round(float(lo))), hi=max(0, round(float(hi))), posts=len(v), since=before[-1]['at'], at=day[-1]['at'], moves=moves, tracks=any((z or {}).get('grade', 0) >= 2 for r in day for z in (r.get('off') or {}).values()))
+        out[d] = dict(cm=max(0, round(float(mid))), lo=max(0, round(float(lo))), hi=max(0, round(float(hi))), posts=len(v), since=before[-1]['at'], at=day[-1]['at'], moves=moves, tracks=any((z or {}).get('grade', 0) >= 2 for r in history if r['at'][:10] == d for z in (r.get('off') or {}).values()))
     return out
 
 def lesson(history):
