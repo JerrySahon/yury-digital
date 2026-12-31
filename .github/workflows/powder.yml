@@ -23,7 +23,7 @@ jobs:
       - name: Is this slot done?
         id: due
         run: |
-          h=$(TZ=Asia/Yerevan date +%H); s=evening; [ "$h" -lt 13 ] && s=morning
+          h=$(TZ=Asia/Yerevan date +%H); s=evening; [ "$h" -lt 13 ] && s=morning; [ "$h" -lt 5 ] && s=night
           id=$(TZ=Asia/Yerevan date +%F)-$s
           if [ "$GITHUB_EVENT_NAME" = schedule ] && grep -q "\"id\":\"$id\"" powder/data/history.json; then echo "go=no" >> $GITHUB_OUTPUT; else echo "go=yes" >> $GITHUB_OUTPUT; fi
       - if: steps.due.outputs.go == 'yes'

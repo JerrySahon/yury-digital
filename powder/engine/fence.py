@@ -46,4 +46,4 @@ def measure(im, base):
     out = dict(posts=len(ok), of=len(BASE), points=now, each=cm)
     if len(ok) < 4: return dict(out, cm=None, why='posts_hidden')
     q = np.percentile(ok, [25, 50, 75]); out.update(lo=round(float(q[0])), hi=round(float(q[2])))
-    return dict(out, cm=round(float(q[1])), drift=bool(q[2] - q[0] > 14))
+    return dict(out, cm=round(float(q[1])), drift=bool(q[2] - q[0] > 9))

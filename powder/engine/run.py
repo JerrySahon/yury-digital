@@ -66,8 +66,8 @@ def cameras(id_, slot, history, src):
         if cam not in ims: continue
         z = crop(ims[cam], ZONES[zone]); save(z, shots / f'{zone}.jpg', 900, 70)
         if zone == 'wild2000': m['off'][zone] = snow.cover(z); continue
-        # the old tracks against the picture of the same hour, 1 to 3 days before: the same lamps, the same light
-        for r in reversed([r for r in history if r['slot'] == slot][-3:]):
+        # the old tracks against the last picture in the same light: the evening before, else the same hour of a day before
+        for r in reversed([r for r in history if r['slot'] != 'night'][-4:]):
             p = SHOTS / r['id'] / f'{zone}.jpg'
             if not p.exists(): continue
             t = snow.tracks(cv2.imread(str(shots / f'{zone}.jpg')), cv2.imread(str(p)))
@@ -93,7 +93,7 @@ def resort(src):
     return out
 
 def main():
-    now = datetime.now(YVN); slot = os.environ.get('SLOT') or ('morning' if now.hour < 13 else 'evening'); id_ = now.strftime('%Y-%m-%d-') + slot
+    now = datetime.now(YVN); slot = os.environ.get('SLOT') or ('night' if now.hour < 5 else 'morning' if now.hour < 13 else 'evening'); id_ = now.strftime('%Y-%m-%d-') + slot
     hist = DATA / 'history.json'; history = json.loads(hist.read_text()) if hist.exists() else []
     if '--force' not in sys.argv and any(r['id'] == id_ for r in history): print('done already:', id_); return
     history = [r for r in history if r['id'] != id_]; sources = {}
@@ -106,7 +106,7 @@ def main():
     if f and f['cm'] is not None and prev: f.update(change=f['cm'] - prev['fence']['cm'], since=prev['at'])
     rec = dict(id=id_, slot=slot, at=now.isoformat(timespec='seconds'), cams=cams, fence=f, off=m['off'], **here)
     if plan:
-        t = (now.date() - datetime(1970, 1, 1).date()).days; near = next((x for x in plan['days'] if x['n'] == t + (slot == 'evening')), None); fell = next((x for x in plan['past'] if x['n'] == t), None)
+        t = (now.date() - datetime(1970, 1, 1).date()).days; near = next((x for x in plan['days'] if x['n'] == t + (now.hour >= 13)), None); fell = next((x for x in plan['past'] if x['n'] == t), None)
         rec['next'] = near and {k: near[k] for k in ('d', 'cm', 'lo', 'hi', 'p')}; rec['fell'] = fell and fell['cm']; rec['depth'] = plan['depth']
     history = (history + [rec])[-400:]
     latest = dict(rec, forecast=plan, sources=sources, count=len(history))
