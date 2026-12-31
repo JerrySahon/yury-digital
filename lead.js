@@ -11,7 +11,7 @@
    While the key is empty nothing is sent: sendLead keeps the lead and answers false. */
 (() => {
   const KEYS = {
-    default: '',            // the mailbox named in varpetner/ru/katalog/#usloviya
+    default: '679f3385-bb6a-4d10-b303-18356cc29138',  // the mailbox named in varpetner/ru/katalog/#usloviya
     // 'yury-digital': '',  // another mailbox for the home page
   };
   const API = 'https://api.web3forms.com/submit', BOX = 'leadBox', KEEP = 10, WAIT = 12e3, SETTLE = 60e3;
