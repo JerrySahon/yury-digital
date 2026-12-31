@@ -52,10 +52,14 @@ const start = async () => {
 if (gl) start().catch(e => console.log('background', e.message));
 
 
-// commits since October: who gets it, gets it
-const git = document.getElementById('git'), days = await fetch('/commits.json?v=2').then(r => r.json()).catch(() => []);
+// commits day by day, laid out as on GitHub: a week is a column, brighter means more
+const git = document.getElementById('git'), days = await fetch('/commits.json?v=3').then(r => r.json()).catch(() => []);
 if (days.length) {
-  const off = (new Date(days[0][0] + 'T00:00Z').getUTCDay() + 6) % 7, P = 23, LV = [[1, '#4a3350'], [4, '#a0587f'], [9, '#ff9dbb'], [18, '#e9d27a'], [30, '#d6ff4a']], col = n => LV.reduce((c, [m, v]) => n >= m ? v : c, '#2a3040'), W = Math.ceil((days.length + off) / 7) * P - 4, names = git.dataset.m.split(','); let b = '', m = -1;
-  days.forEach(([d, n], i) => { const j = i + off, x = (j / 7 | 0) * P; b += `<rect x="${x}" y="${j % 7 * P}" width="19" height="19" rx="5" fill="${col(n)}"/>`; const k = +d.slice(5, 7); if (k !== m) { m = k; const t = names[k - 10]; if (t) b += `<text x="${x + (d.slice(8) === '01' && j % 7 ? P : 0)}" y="${7 * P + 14}">${t}</text>`; } });
-  git.insertAdjacentHTML('beforeend', `<svg width="${W}" height="${7 * P + 18}" viewBox="0 0 ${W} ${7 * P + 18}" aria-hidden="true">${b}</svg>`); document.getElementById('gitn').textContent = days.reduce((a, d) => a + d[1], 0).toLocaleString(document.documentElement.lang === 'ru' ? 'ru' : 'en'); git.hidden = false;
+  const phone = matchMedia('(max-width:860px)'), [less, more] = git.dataset.k.split(','), wd = git.dataset.w.split(','), loc = document.documentElement.lang === 'ru' ? 'ru' : 'en', date = d => new Date(d + 'T00:00Z'), fmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', timeZone: 'UTC' }), mon = new Intl.DateTimeFormat(loc, { month: 'short', timeZone: 'UTC' });
+  const LV = [[1, '#36451f'], [5, '#66862a'], [12, '#9ec435'], [24, '#d6ff4a']], NO = '#262c3a', col = n => LV.reduce((c, [m, v]) => n >= m ? v : c, NO), off = (new Date(days[0][0] + 'T00:00Z').getUTCDay() + 6) % 7, all = Math.ceil((days.length + off) / 7), cols = Math.min(18, all);   // the last 18 weeks fit the plate
+  const plot = () => { const small = phone.matches, P = small ? (innerWidth < 380 ? 8.5 : 10) : 15, q = small ? P - 2 : 12, L = small ? 0 : 30, T = small ? 14 : 19, W = L + cols * P - (P - q), H = T + 7 * P - (P - q) + (small ? 0 : 27); let b = '';
+    days.forEach(([d, n], i) => { const j = i + off, c = (j / 7 | 0) - all + cols; if (c < 0) return; b += `<rect x="${L + c * P}" y="${T + j % 7 * P}" width="${q}" height="${q}" rx="${small ? 2 : 2.5}" fill="${col(n)}"><title>${fmt.format(date(d))}: ${n}</title></rect>`; if (d.slice(8) === '01') b += `<text x="${L + (j % 7 ? c + 1 : c) * P}" y="${T - 7 + (small ? 2 : 0)}">${mon.format(date(d)).slice(0, 3)}</text>`; });
+    if (!small) { [0, 2, 4].forEach((r, i) => { b += `<text x="0" y="${T + r * P + 10}">${wd[i]}</text>`; }); const y = H - 12, R = W - more.length * 7.2 - 6 - 5 * P; b += `<text x="${R - 8}" y="${y + 10}" text-anchor="end">${less}</text>` + [NO, ...LV.map(l => l[1])].map((c, i) => `<rect x="${R + i * P}" y="${y}" width="${q}" height="${q}" rx="2.5" fill="${c}"/>`).join('') + `<text x="${W}" y="${y + 10}" text-anchor="end">${more}</text>`; }
+    git.querySelector(':scope>svg')?.remove(); git.insertAdjacentHTML('beforeend', `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${b}</svg>`); };
+  plot(); phone.addEventListener('change', plot); document.getElementById('gitn').textContent = days.reduce((a, d) => a + d[1], 0).toLocaleString(loc); git.hidden = false;
 }
