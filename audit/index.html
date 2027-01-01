@@ -20,8 +20,10 @@
   <meta name="twitter:image:alt" content="Yury at the helm of a sailboat at sunset">
   <meta name="theme-color" content="#e6e5d9">
   <link rel="stylesheet" href="/audit.css?v=operations2">
-  <link rel="stylesheet" href="night.css?v=2">
+  <link rel="stylesheet" href="night.css?v=3">
   <script src="/audit.js?v=operations" defer></script>
+  <script src="/lead.js" defer></script>
+  <script src="form.js" defer></script>
 </head>
 <body id="top">
   <header class="topbar">
@@ -197,8 +199,12 @@
           <div id="audit-intake" hidden>
             <label for="audit-workflow">What workflow should we look at?</label>
             <textarea id="audit-workflow" rows="3" maxlength="500" class="ym-hide-content" aria-describedby="audit-note" placeholder="For example, we copy emailed orders into our CRM."></textarea>
+            <label for="audit-contact">Your email or Telegram</label>
+            <input id="audit-contact" type="text" maxlength="200" class="ym-hide-content" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="audit-status">
+            <button class="button primary" id="audit-send" type="button">Send request</button>
+            <p id="audit-status" role="status" hidden></p>
           </div>
-          <a class="button primary" id="audit-telegram" href="https://t.me/jerry_sahon?text=Hi%20Yury%2C%20I%E2%80%99d%20like%20a%20free%20AI%20audit." target="_blank" rel="noopener noreferrer">Open Telegram draft <span aria-hidden="true">↗</span></a>
+          <a class="button" id="audit-telegram" href="https://t.me/jerry_sahon?text=Hi%20Yury%2C%20I%E2%80%99d%20like%20a%20free%20AI%20audit." target="_blank" rel="noopener noreferrer">Open Telegram draft <span aria-hidden="true">↗</span></a>
           <p id="audit-note">Review and send your draft in Telegram. You can also <a href="https://www.linkedin.com/in/yu-ry">message me on LinkedIn</a>.</p>
         </div>
       </div>
