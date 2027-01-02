@@ -1,11 +1,8 @@
-/* ПРОДАЖА СПИСКА МАСТЕРОВ. Всё включается в этих четырёх строках, больше нигде.
-   url: адрес товара вида https://ИМЯ.gumroad.com/l/КОД. Пусто = на сайте нет ни кнопки, ни цены.
-   n: сколько мастеров в файле. 0 = число не показываем. */
-const BUY={
-  url:'',
-  usd:'2.99',
-  amd:1080,
-  n:0
+/* ПОДБОР: 3 мастера. Включается здесь и больше нигде.
+   tg: имя Telegram-аккаунта без @. Пусто = на сайте нет ни предложения, ни цены, ни кнопки. */
+const PODBOR={
+  tg:'',
+  amd:1000
 };
 const F=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0'),QS=new URLSearchParams(location.search);
 const ST={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -15,14 +12,15 @@ HIT('visit',1);
 document.addEventListener('DOMContentLoaded',()=>{const q=ST.get('vpQ'),h=document.documentElement.lang=='hy';if(!q||!q.sum||/quiz|moy|kat/.test(document.body.dataset.p)||SELL&&document.body.dataset.p=='home')return;try{if(sessionStorage.nb)return}catch{}
 const d=document.createElement('div');d.className='back';d.innerHTML=`<span></span><a class="bt" href="${document.body.dataset.r}moy/?l=${h?'hy':'ru'}">${h?'Բացել':'Открыть'}</a><button class="x" aria-label="${h?'Փակել':'Закрыть'}">×</button>`;d.querySelector('span').textContent=(h?'Ձեր հաշվարկը՝ ':'Ваш расчёт: ')+q.sum;d.querySelector('.x').onclick=()=>{d.remove();try{sessionStorage.nb=1}catch{}};document.body.append(d)});
 
-/* продажа: включает <template data-sale>, ставит цену, число и ссылку с меткой источника */
-const SELL=/^https:\/\/\S+$/.test(BUY.url),LN3=()=>({hy:'hy',en:'en'})[document.documentElement.lang]||'ru';
+/* включает <template data-sale>, ставит цену и ссылку на переписку с готовым черновиком */
+const SELL=/^[A-Za-z]\w{3,31}$/.test(PODBOR.tg),LN3=()=>({hy:'hy',en:'en'})[document.documentElement.lang]||'ru';
 if(SELL)document.documentElement.classList.add('sale');
-const BURL=()=>{const u=new URL(BUY.url);for(const[k,v]of[['utm_source',V||'direct'],['utm_medium','site'],['utm_campaign','varpetner']])u.searchParams.set(k,v);return u.href};
-const PRICE=()=>`$${BUY.usd} (${{ru:'около',hy:'մոտ',en:'about'}[LN3()]} ${F(BUY.amd)}\u00a0֏)`;
-const FILL=r=>{r.querySelectorAll('[data-price]').forEach(e=>e.textContent=PRICE());r.querySelectorAll('[data-usd]').forEach(e=>e.textContent='$'+BUY.usd);r.querySelectorAll('[data-amd]').forEach(e=>e.textContent=F(BUY.amd)+'\u00a0֏');r.querySelectorAll('[data-n]').forEach(e=>BUY.n?e.querySelector('b').textContent=F(BUY.n):e.remove());r.querySelectorAll('a[data-buy]').forEach(e=>e.href=BURL());return r};
+const PRICE=()=>F(PODBOR.amd)+'\u00a0֏';
+const DRAFT=(job='',when='')=>({ru:`Здравствуйте! Нужны контакты 3 мастеров (${PRICE()}).\nРемонт: ${job}\nРайон: \nКогда: ${when}`,hy:`Բարև ձեզ։ Ինձ պետք են 3 վարպետի կոնտակտներ (${PRICE()})։\nԱշխատանքը՝ ${job}\nԹաղամասը՝ \nԵրբ՝ ${when}`,en:`Hello! I need contacts of 3 pros (${PRICE()}).\nJob: ${job}\nDistrict: \nWhen: ${when}`})[LN3()];
+const WURL=d=>`https://t.me/${PODBOR.tg}?text=${encodeURIComponent(d||DRAFT())}`;
+const FILL=(r,d)=>{r.querySelectorAll('[data-price]').forEach(e=>e.textContent=PRICE());r.querySelectorAll('a[data-write]').forEach(e=>e.href=WURL(d));return r};
 const SALE=()=>{document.querySelectorAll('template[data-sale]').forEach(t=>SELL?t.replaceWith(FILL(t.content)):t.remove());if(!SELL)return;document.querySelectorAll('[data-free]').forEach(e=>e.remove());document.querySelectorAll('h1[data-h]').forEach(h=>{const n=document.createElement('h2');n.innerHTML=h.innerHTML;h.replaceWith(n)})};
-/* блок покупки для квиза, «Моего ремонта», статей и каталога; пусто, пока продажа не включена */
-const OFFER=(b='bt',extra='')=>{if(!SELL)return'';const l=LN3(),t={ru:['Список мастеров с телефонами','Имена, работы, районы и номера одним файлом. Собрано из открытых объявлений, качество работ не проверяли.','Мастеров в списке: ','Купить список','Что в файле и пример'],hy:['Վարպետների ցանկը՝ հեռախոսահամարներով','Անունները, աշխատանքները, թաղամասերը և հեռախոսահամարները՝ մեկ ֆայլում։ Հավաքել ենք հրապարակված հայտարարություններից, աշխատանքի որակը չենք ստուգել։','Վարպետների թիվը ցանկում՝ ','Գնել ցանկը','Դիտել ֆայլի բովանդակությունը և օրինակը'],en:['The list of pros with phone numbers','Names, jobs, districts and numbers in one file. Collected from public listings. We have not checked the quality of their work.','Pros in the list: ','Buy the list','What is in the file, with an example (in Russian)']}[l],d=document.createElement('div');d.innerHTML=`<h2>${t[0]}</h2><p>${t[1]}</p>${extra?`<p>${extra}</p>`:''}<p data-n>${t[2]}<b></b></p><p class="pay"><b data-price></b><a class="${b}" data-buy>${t[3]}</a></p><p class="m"><a href="${document.body.dataset.r}${l=='hy'?'':'ru/'}#spisok">${t[4]}</a></p>`;return`<div class="inq box offer">${FILL(d).innerHTML}</div>`};
-document.addEventListener('click',e=>{if(e.target.closest('a[data-buy]'))HIT('buy',1)});
+/* блок предложения для квиза, «Моего ремонта», статей и каталога; пусто, пока подбор не включён */
+const OFFER=(b='bt',extra='',draft='')=>{if(!SELL)return'';const l=LN3(),t={ru:['3 мастера под твой ремонт','Напиши нам, что за ремонт, район и когда. Платишь, только когда трое подходят и согласны на звонок. Не нашли троих: денег не берём.','Контакты из открытых объявлений, качество работ не проверяли.','Написать в Telegram','Как это работает'],hy:['3 վարպետ ձեր վերանորոգման համար','Գրեք մեզ, թե ինչ աշխատանք է պետք անել, որ թաղամասում և երբ։ Կվճարեք, երբ գտնենք երեք հարմար վարպետ, որոնք համաձայն են, որ զանգեք իրենց։ Եթե երեք վարպետ չգտնենք, գումար չենք վերցնի։','Կոնտակտները հրապարակված հայտարարություններից են, աշխատանքի որակը չենք ստուգել։','Գրել Telegram-ով','Ինչպե՞ս է սա աշխատում'],en:['3 pros for your renovation','Tell us the job, the district and when. You pay only when three pros fit and agree to a call. If we do not find three, we take no money.','Contacts come from public listings. We have not checked the quality of their work.','Write on Telegram','How it works (in Russian)']}[l],d=document.createElement('div');d.innerHTML=`<h2>${t[0]}</h2><p>${t[1]}</p>${extra?`<p>${extra}</p>`:''}<p class="pay"><b><span data-price></span> ${{ru:'за контакты 3 мастеров',hy:'3 վարպետի կոնտակտների համար',en:'for 3 contacts'}[l]}</b><a class="${b}" data-write>${t[3]}</a></p><p class="m">${t[2]} <a href="${document.body.dataset.r}${l=='hy'?'':'ru/'}#podbor">${t[4]}</a></p>`;return`<div class="inq box offer">${FILL(d,draft).innerHTML}</div>`};
+document.addEventListener('click',e=>{if(e.target.closest('a[data-write]'))HIT('write',1)});
 document.addEventListener('DOMContentLoaded',()=>{SALE();document.querySelectorAll('[data-offer]').forEach(e=>e.innerHTML=OFFER())});
